@@ -1,0 +1,115 @@
+.contact-section {
+  position: relative;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.contact-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.contact-card:hover {
+  border-color: var(--border-light);
+  transform: translateY(-2px);
+}
+
+.primary-contact-card {
+  border-color: var(--border-light);
+}
+
+.contact-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.contact-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.contact-icon-wrapper.email-icon {
+  color: var(--accent);
+}
+
+.contact-type-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.contact-channel-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact-channel-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.email-action-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: var(--radius-md);
+}
+
+.email-display {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--secondary-light);
+  word-break: break-all;
+}
+
+.email-btns-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-link-bottom {
+  margin-top: auto;
+}
+
+.channel-btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .contact-card {
+    padding: 22px;
+  }
+}

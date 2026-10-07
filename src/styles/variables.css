@@ -1,0 +1,66 @@
+:root {
+  /* ==========================================================================
+     B47 Tech Brand Design System
+     Derived directly from B47-logo and B47-banner branding assets
+     ========================================================================== */
+
+  /* Core Brand Colors */
+  --primary: #ffffff;
+  --primary-dark: #e2e8f0;
+  --primary-subtle: rgba(255, 255, 255, 0.06);
+  --secondary: #94a3b8;
+  --secondary-light: #cbd5e1;
+  --secondary-dark: #64748b;
+  
+  /* Brand Accent - Derived from B47 Tech green logo highlights */
+  --accent: #10b981;
+  --accent-light: #34d399;
+  --accent-dark: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.15);
+
+  /* Background & Surface Palette - Derived from B47 obsidian banner background */
+  --background: #090a0e;
+  --background-secondary: #0e1017;
+  --surface: #12141c;
+  --surface-raised: #181b24;
+  --surface-hover: #1e222e;
+  --surface-active: #252a38;
+
+  /* Typography Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #090a0e;
+
+  /* Hairline Borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-active: rgba(255, 255, 255, 0.25);
+  --border-accent: rgba(16, 185, 129, 0.35);
+
+  /* Professional Controlled Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.65);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Border Radius System */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Layout Spacing */
+  --container-max: 1200px;
+  --header-height: 70px;
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+  --transition-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
