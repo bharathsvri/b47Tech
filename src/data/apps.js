@@ -39,6 +39,12 @@ import ctShot3 from '../assets/apps/color-tap/Screenshot_20260827_123142.png';
 import ctShot4 from '../assets/apps/color-tap/Screenshot_20260827_123227.png';
 import ctShot5 from '../assets/apps/color-tap/Screenshot_20260827_125202.png';
 
+// Distance Alarm Assets
+import daLogo from '../assets/apps/distance-alarm/app-logo.png';
+import daBanner from '../assets/apps/distance-alarm/app-banner.png';
+import daShot1 from '../assets/apps/distance-alarm/02.png';
+import daShot2 from '../assets/apps/distance-alarm/01.png';
+
 export const organization = {
   name: "B47 Tech",
   shortName: "B47",
@@ -122,6 +128,72 @@ export const applications = [
       { id: 4, src: mmShot4, alt: "B47 Money Manager Multi-Accounts", title: "Account Management", caption: "Cash wallets, bank accounts, and dedicated savings accounts" },
       { id: 5, src: mmShot5, alt: "B47 Money Manager Budgets", title: "Monthly Budgets", caption: "Category-level spending limits with progress indicators" },
       { id: 6, src: mmShot6, alt: "B47 Money Manager Preferences", title: "Security & Preferences", caption: "AMOLED dark mode, biometric fallback, and data export settings" }
+    ]
+  },
+  {
+    id: "distance-alarm",
+    name: "Distance Alarm",
+    shortName: "Distance Alarm",
+    category: "Travel & Navigation",
+    platform: "Android",
+    status: "Available",
+    featured: false,
+    packageName: "com.b47tech.distancealarm",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.distancealarm",
+    githubUrl: "https://github.com/bharathsvri",
+    icon: daLogo,
+    banner: daBanner,
+    badgeText: "Transit & Travel",
+    tagline: "Smart GPS Distance Arrival Alerts. Never Miss Your Stop!",
+    description: "Distance Alarm is an intelligent, privacy-first transit location alarm engineered for commuters, travelers, and transit passengers. Set multi-stage arrival thresholds, relax with your screen locked, and receive progressive haptic vibrations and sound alerts well before reaching your bus stop, train station, or destination.",
+    architecture: [
+      "100% Offline & Private",
+      "Foreground Service",
+      "Google Maps & GPS",
+      "Jetpack Compose",
+      "Room SQLite"
+    ],
+    features: [
+      {
+        title: "Progressive Distance Milestones",
+        description: "Receive advance heads-up alerts as you draw closer to your stop (e.g., 500m, 300m, 100m) with plenty of time to prepare."
+      },
+      {
+        title: "Reliable Screen-Off Tracking",
+        description: "Engineered with an optimized Android Foreground Service to track distance continuously with zero interruptions when your screen is locked."
+      },
+      {
+        title: "Anti-Jitter GPS Protection",
+        description: "Smart hysteresis logic prevents repeated or false alarms caused by natural GPS signal drift and stationary traffic pauses."
+      },
+      {
+        title: "Interactive Map & Landmark Search",
+        description: "Pinpoint destination coordinates effortlessly via search bar autofill or by tapping directly on the high-contrast map."
+      },
+      {
+        title: "Customizable Alarm Profiles",
+        description: "Configure sound alerts, tactile vibration patterns, and alarm ring durations from 5 seconds up to continuous ring."
+      },
+      {
+        title: "100% On-Device Privacy",
+        description: "Zero external tracking. All GPS calculations run in-memory on your phone with no account required and no cloud coordinate uploads."
+      }
+    ],
+    screenshots: [
+      { 
+        id: 1, 
+        src: daShot1, 
+        alt: "Distance Alarm Active Tracking Dashboard", 
+        title: "Active Tracking Dashboard", 
+        caption: "Live remaining distance hero indicator, active tracking status, GPS accuracy precision badge, and alert point threshold selection" 
+      },
+      { 
+        id: 2, 
+        src: daShot2, 
+        alt: "Distance Alarm Preferences & Settings", 
+        title: "Alarm Settings & Preferences", 
+        caption: "Sound alerts, tactile haptics, strong arrival alerts, ring duration controls, and AMOLED dark mode" 
+      }
     ]
   },
   {

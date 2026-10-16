@@ -69,7 +69,7 @@ export default function About() {
               </p>
 
               <p>
-                From private personal finance tracking in <em>B47 Money Manager</em> to responsive sports scoring in <em>B47 Cricket Score</em> and accessible reflex gaming in <em>Color Tap Challenge</em>, our products are built with modern Android engineering standards, including Kotlin, Jetpack Compose, Room SQLite, and Material Design 3.
+                From private personal finance tracking in <em>B47 Money Manager</em> and smart transit arrival alerts in <em>Distance Alarm</em> to responsive sports scoring in <em>B47 Cricket Score</em> and accessible reflex gaming in <em>Color Tap Challenge</em>, our products are built with modern Android engineering standards, including Kotlin, Jetpack Compose, Room SQLite, and Material Design 3.
               </p>
 
               <p>
