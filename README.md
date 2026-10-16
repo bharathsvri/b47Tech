@@ -49,30 +49,34 @@ All application metadata, screenshots, and links are managed in [`src/data/apps.
 1. **B47 Money Manager** (Flagship Showcase)
    - **Package ID:** `com.b47tech.moneymanager`
    - **Category:** Personal Finance & Productivity
+   - **Status:** Closed Testing (Google Play)
    - **Architecture:** 100% Offline-First, Jetpack Compose, Room SQLite, Material 3
    - **Screenshots:** 6 verified screenshots included
-   - **Play Store Link:** Configured for production release
+   - **Play Store Link:** Configured for closed testing release
 
 2. **Distance Alarm**
    - **Package ID:** `com.b47tech.distancealarm`
    - **Category:** Travel & Navigation
+   - **Status:** Closed Testing (Google Play)
    - **Architecture:** 100% Offline & Private, Foreground Service, Google Maps & GPS, Jetpack Compose, Room SQLite
    - **Screenshots:** 2 verified screenshots included
-   - **Play Store Link:** Configured for production release
+   - **Play Store Link:** Configured for closed testing release
 
 3. **B47 Cricket Score**
    - **Package ID:** `com.b47tech.cricketscore`
    - **Category:** Sports & Match Utilities
+   - **Status:** Closed Testing (Google Play)
    - **Architecture:** Offline Native Android, Material 3, Haptic Feedback Engine
    - **Screenshots:** 8 verified screenshots included
-   - **Play Store Link:** Configured in `src/data/apps.js`
+   - **Play Store Link:** Configured for closed testing release
 
 4. **Color Tap Challenge**
    - **Package ID:** `com.b47tech.colortapchallenge`
    - **Category:** Casual & Arcade Game
+   - **Status:** Production (Live on Google Play)
    - **Architecture:** Lightweight Native Engine, Accessibility-First
    - **Screenshots:** 5 verified screenshots included
-   - **Play Store Link:** Configured in `src/data/apps.js`
+   - **Play Store Link:** Live production release on Google Play
 
 ---
 

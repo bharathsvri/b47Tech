@@ -267,13 +267,15 @@ button {
   border-radius: var(--radius-pill);
 }
 
-.status-badge.available {
+.status-badge.available,
+.status-badge.production {
   background: rgba(16, 185, 129, 0.12);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
-.status-badge.beta {
+.status-badge.beta,
+.status-badge.closed-testing {
   background: rgba(245, 158, 11, 0.12);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.25);

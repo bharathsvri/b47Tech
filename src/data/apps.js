@@ -76,10 +76,10 @@ export const applications = [
     shortName: "Money Manager",
     category: "Finance & Productivity",
     platform: "Android",
-    status: "Available", // Available | Beta | Coming Soon
+    status: "Closed Testing", // Production | Closed Testing | Coming Soon
     featured: true,
     packageName: "com.b47tech.moneymanager",
-    // Play Store URL: Configured for published production release
+    // Play Store URL: Configured for closed testing release
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.moneymanager",
     // Optional source link
     githubUrl: "https://github.com/bharathsvri",
@@ -136,7 +136,7 @@ export const applications = [
     shortName: "Distance Alarm",
     category: "Travel & Navigation",
     platform: "Android",
-    status: "Available",
+    status: "Closed Testing",
     featured: false,
     packageName: "com.b47tech.distancealarm",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.distancealarm",
@@ -202,7 +202,7 @@ export const applications = [
     shortName: "Cricket Score",
     category: "Sports & Match Utilities",
     platform: "Android",
-    status: "Available",
+    status: "Closed Testing",
     featured: false,
     packageName: "com.b47tech.cricketscore",
     // Configurable Play Store URL
@@ -262,7 +262,7 @@ export const applications = [
     shortName: "Color Tap",
     category: "Casual & Arcade Game",
     platform: "Android",
-    status: "Available",
+    status: "Production",
     featured: false,
     packageName: "com.b47tech.colortapchallenge",
     // Configurable Play Store URL
