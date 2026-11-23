@@ -120,6 +120,15 @@ export default function Footer() {
                     >
                       {app.name}
                     </a>
+                  ) : app.microsoftStoreUrl ? (
+                    <a 
+                      href={app.microsoftStoreUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="footer-nav-link"
+                    >
+                      {app.name}
+                    </a>
                   ) : (
                     <span className="footer-nav-link-disabled">
                       {app.name}

@@ -45,6 +45,12 @@ import daBanner from '../assets/apps/distance-alarm/app-banner.png';
 import daShot1 from '../assets/apps/distance-alarm/02.png';
 import daShot2 from '../assets/apps/distance-alarm/01.png';
 
+// Screen Recorder Assets (Windows Desktop)
+import srLogo from '../assets/apps/screen-recorder/app-logo.png';
+import srShot1 from '../assets/apps/screen-recorder/01.png';
+import srShot2 from '../assets/apps/screen-recorder/02.png';
+import srShot3 from '../assets/apps/screen-recorder/03.png';
+
 export const organization = {
   name: "B47 Tech",
   shortName: "B47",
@@ -316,6 +322,54 @@ export const applications = [
       { id: 3, src: ctShot3, alt: "Settings and Preferences", title: "Game Preferences", caption: "Audio cues, vibration feedback, and accessibility toggles" },
       { id: 4, src: ctShot4, alt: "Score Record", title: "High-Score Tracking", caption: "Local score records and streak performance metrics" },
       { id: 5, src: ctShot5, alt: "Splash Screen", title: "Branded Splash Screen", caption: "Vibrant launcher icon and clean splash transition" }
+    ]
+  },
+  {
+    id: "b47-screen-recorder",
+    name: "B47 Screen Recorder",
+    shortName: "Screen Recorder",
+    category: "Photo & Video",
+    platform: "Windows",
+    status: "Production",
+    featured: false,
+    packageName: "9p7pll4xnm4v",
+    microsoftStoreUrl: "https://apps.microsoft.com/detail/9p7pll4xnm4v",
+    playStoreUrl: null,
+    githubUrl: null,
+    icon: srLogo,
+    banner: null,
+    badgeText: "Windows Desktop",
+    tagline: "Professional High-Performance Windows Screen & Studio Audio Recorder",
+    description: "B47 Screen Recorder is a professional, high-performance Windows desktop application built for seamless screen capture and studio audio recording. Capture entire displays, specific application windows, or custom screen regions with crystal-clear microphone audio and native system playback sound.",
+    architecture: [
+      "Windows Desktop",
+      "Low CPU / GPU Overhead",
+      "Hardware Acceleration",
+      "Dual Audio Stream Capture",
+      "Microsoft Store Certified"
+    ],
+    features: [
+      {
+        title: "4 Flexible Capture Modes",
+        description: "Effortlessly record full displays, designated software windows, or custom cropped screen regions with pixel-perfect clarity."
+      },
+      {
+        title: "Studio Audio & Microphone Sync",
+        description: "Capture crystal-clear voiceovers synchronized with native system audio playback with independent toggle controls."
+      },
+      {
+        title: "Lightweight & Hardware-Accelerated",
+        description: "Engineered for maximum frame rate stability with minimal CPU and memory impact during intensive gaming or workflows."
+      },
+      {
+        title: "Built-In Recording Library",
+        description: "Organize, inspect, and manage recorded sessions with instantaneous export."
+      }
+    ],
+    screenshots: [
+      { id: 1, src: srShot1, alt: "B47 Screen Recorder Mode Selection", title: "Capture Mode Selection", caption: "Full screen, active window, and custom region capture configuration" },
+      { id: 2, src: srShot2, alt: "Recording Source Window Selection", title: "Source Selection Modal", caption: "Select specific application window or display source for recording" },
+      { id: 3, src: srShot3, alt: "Active Recording Timer", title: "Active Recording State", caption: "Minimalist recording countdown timer with live status indicator" }
     ]
   }
 ];

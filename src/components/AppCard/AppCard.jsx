@@ -1,6 +1,7 @@
 import React from 'react';
-import { ExternalLink, Smartphone, Eye, Check } from 'lucide-react';
+import { ExternalLink, Smartphone, Monitor, Eye, Check } from 'lucide-react';
 import GooglePlayIcon from '../Common/GooglePlayIcon';
+import MicrosoftStoreIcon from '../Common/MicrosoftStoreIcon';
 import GithubIcon from '../Common/GithubIcon';
 import './AppCard.css';
 
@@ -33,7 +34,7 @@ export default function AppCard({ app, onOpenScreenshots }) {
         <div className="app-title-area">
           <h3 className="app-card-name">{app.name}</h3>
           <span className="app-platform-pill">
-            <Smartphone size={13} />
+            {app.platform === 'Windows' ? <Monitor size={13} /> : <Smartphone size={13} />}
             <span>{app.platform}</span>
           </span>
         </div>
@@ -83,9 +84,19 @@ export default function AppCard({ app, onOpenScreenshots }) {
               <GooglePlayIcon size={16} />
               <span>Google Play</span>
             </a>
+          ) : app.microsoftStoreUrl ? (
+            <a 
+              href={app.microsoftStoreUrl} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn btn-microsoft btn-sm card-play-btn"
+            >
+              <MicrosoftStoreIcon size={16} />
+              <span>Microsoft Store</span>
+            </a>
           ) : (
             <span className="btn btn-outline btn-sm card-disabled-btn" title="URL configuration pending">
-              <span>Play Store Link Pending</span>
+              <span>Link Pending</span>
             </span>
           )}
 

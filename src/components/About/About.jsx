@@ -69,11 +69,11 @@ export default function About() {
               </p>
 
               <p>
-                From private personal finance tracking in <em>Money Manager Expense &amp; Budget</em> and smart transit arrival alerts in <em>Distance Alarm</em> to responsive sports scoring in <em>Cricket Score – Match Tracker</em> and accessible reflex gaming in <em>Color Tap Challenge</em>, our products are built with modern Android engineering standards, including Kotlin, Jetpack Compose, Room SQLite, and Material Design 3.
+                From private personal finance tracking in <em>Money Manager Expense &amp; Budget</em> and smart transit arrival alerts in <em>Distance Alarm</em> to responsive sports scoring in <em>Cricket Score – Match Tracker</em>, accessible reflex gaming in <em>Color Tap Challenge</em>, and professional desktop recording in <em>B47 Screen Recorder</em> on the Microsoft Store, our products are built with modern software engineering standards.
               </p>
 
               <p>
-                Beyond mobile software, our broader engineering foundations span Java, Spring Boot microservices, React web frontends, and containerized DevOps workflows—delivering clean, maintainable code across the stack.
+                Beyond mobile software, our broader engineering foundations span Windows desktop applications, Java, Spring Boot microservices, React web frontends, and containerized DevOps workflows—delivering clean, maintainable code across the stack.
               </p>
             </div>
 

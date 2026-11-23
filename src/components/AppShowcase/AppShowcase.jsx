@@ -10,12 +10,12 @@ export default function AppShowcase() {
   const [modalScreenshots, setModalScreenshots] = useState([]);
   const [currentPhotoIdx, setCurrentPhotoIdx] = useState(0);
 
-  // Extract categories dynamically
-  const categories = ['All', ...new Set(applications.map(app => app.category.split('&')[0].trim()))];
+  // Extract filters dynamically (All, platforms, and primary categories)
+  const categories = ['All', 'Android', 'Windows', ...new Set(applications.map(app => app.category.split('&')[0].trim()))];
 
   const filteredApps = selectedCategory === 'All' 
     ? applications 
-    : applications.filter(app => app.category.includes(selectedCategory));
+    : applications.filter(app => app.platform === selectedCategory || app.category.toLowerCase().includes(selectedCategory.toLowerCase()));
 
   const handleOpenScreenshots = (app) => {
     if (app.screenshots && app.screenshots.length > 0) {
@@ -31,9 +31,9 @@ export default function AppShowcase() {
         {/* Section Header */}
         <div className="section-header">
           <span className="section-tag">Published Products</span>
-          <h2 className="section-title">Android Applications</h2>
+          <h2 className="section-title">Applications &amp; Software Suite</h2>
           <p className="section-subtitle">
-            Explore our curated lineup of Android applications crafted with focus on offline autonomy, purposeful functionality, and clean native user experiences.
+            Explore our curated lineup of Android mobile and Windows desktop applications crafted with focus on offline autonomy, high performance, and clean native user experiences.
           </p>
         </div>
 
