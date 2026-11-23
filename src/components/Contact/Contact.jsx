@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { Mail, ArrowUpRight, Copy, Check, FlaskConical } from 'lucide-react';
 import GooglePlayIcon from '../Common/GooglePlayIcon';
 import LinkedinIcon from '../Common/LinkedinIcon';
 import YoutubeIcon from '../Common/YoutubeIcon';
@@ -184,6 +184,42 @@ export default function Contact() {
               </div>
             </div>
           )}
+
+          {/* Closed Testing & App Exchange Card */}
+          <div className="contact-card" style={{ borderColor: 'rgba(139, 92, 246, 0.4)' }}>
+            <div className="contact-card-header">
+              <div className="contact-icon-wrapper" style={{ color: '#8b5cf6', backgroundColor: 'rgba(139, 92, 246, 0.12)' }}>
+                <FlaskConical size={24} />
+              </div>
+              <div>
+                <span className="contact-type-label" style={{ color: '#a5b4fc' }}>14-Day Closed Testing</span>
+                <h3 className="contact-channel-title">Beta Testers Exchange</h3>
+              </div>
+            </div>
+            <p className="contact-channel-desc">
+              Help test <strong>Cricket Score – Match Tracker</strong> on Google Play! 🤝 We provide mutual 14-day testing for your Android apps.
+            </p>
+            <div className="contact-link-bottom" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <a 
+                href="https://groups.google.com/g/b47cricketscore" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn btn-secondary btn-sm channel-btn"
+              >
+                <span>1️⃣ Google Group</span>
+                <ArrowUpRight size={15} />
+              </a>
+              <a 
+                href="https://play.google.com/apps/testing/com.b47tech.cricketscore" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn btn-primary btn-sm channel-btn"
+              >
+                <span>2️⃣ Opt-In</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

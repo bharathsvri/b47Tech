@@ -1,11 +1,11 @@
 import React from 'react';
-import { ExternalLink, Smartphone, Monitor, Eye, Check } from 'lucide-react';
+import { ExternalLink, Smartphone, Monitor, Eye, Check, FlaskConical } from 'lucide-react';
 import GooglePlayIcon from '../Common/GooglePlayIcon';
 import MicrosoftStoreIcon from '../Common/MicrosoftStoreIcon';
 import GithubIcon from '../Common/GithubIcon';
 import './AppCard.css';
 
-export default function AppCard({ app, onOpenScreenshots }) {
+export default function AppCard({ app, onOpenScreenshots, onOpenTesting }) {
   const statusClass = app.status.toLowerCase().replace(/\s+/g, '-');
 
   return (
@@ -74,7 +74,17 @@ export default function AppCard({ app, onOpenScreenshots }) {
       {/* Card Footer Actions */}
       <div className="card-footer">
         <div className="footer-main-actions">
-          {app.playStoreUrl ? (
+          {app.closedTesting?.isActive ? (
+            <button 
+              type="button" 
+              className="btn btn-tester btn-sm card-tester-btn"
+              onClick={() => onOpenTesting && onOpenTesting(app)}
+              title="Join 14-day closed test on Google Play"
+            >
+              <FlaskConical size={15} />
+              <span>Join Closed Test (3 Steps)</span>
+            </button>
+          ) : app.playStoreUrl ? (
             <a 
               href={app.playStoreUrl} 
               target="_blank" 

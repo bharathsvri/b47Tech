@@ -213,11 +213,20 @@ export const applications = [
     shortName: "Cricket Score",
     category: "Sports & Match Utilities",
     platform: "Android",
-    status: "Production",
+    status: "Closed Testing",
     featured: false,
     packageName: "com.b47tech.cricketscore",
     // Configurable Play Store URL
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.cricketscore",
+    closedTesting: {
+      isActive: true,
+      googleGroupUrl: "https://groups.google.com/g/b47cricketscore",
+      optInUrl: "https://play.google.com/apps/testing/com.b47tech.cricketscore",
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.cricketscore",
+      targetTesters: 12,
+      durationDays: 14,
+      mutualExchange: true
+    },
     githubUrl: null,
     icon: csLogo,
     banner: null,

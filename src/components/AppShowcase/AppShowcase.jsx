@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import AppCard from '../AppCard/AppCard';
 import ScreenshotModal from '../Modal/ScreenshotModal';
+import ClosedTestingModal from '../Modal/ClosedTestingModal';
 import { applications } from '../../data/apps';
 import './AppShowcase.css';
 
@@ -9,6 +11,10 @@ export default function AppShowcase() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalScreenshots, setModalScreenshots] = useState([]);
   const [currentPhotoIdx, setCurrentPhotoIdx] = useState(0);
+
+  // Closed Testing Modal State
+  const [testerModalOpen, setTesterModalOpen] = useState(false);
+  const [testingApp, setTestingApp] = useState(null);
 
   // Extract filters dynamically (All, platforms, and primary categories)
   const categories = ['All', 'Android', 'Windows', ...new Set(applications.map(app => app.category.split('&')[0].trim()))];
@@ -25,6 +31,15 @@ export default function AppShowcase() {
     }
   };
 
+  const handleOpenTesting = (app) => {
+    if (app && app.closedTesting) {
+      setTestingApp(app);
+      setTesterModalOpen(true);
+    }
+  };
+
+  const cricketApp = applications.find(a => a.id === 'cricket-score');
+
   return (
     <section id="apps" className="section apps-section">
       <div className="container">
@@ -36,6 +51,33 @@ export default function AppShowcase() {
             Explore our curated lineup of Android mobile and Windows desktop applications crafted with focus on offline autonomy, high performance, and clean native user experiences.
           </p>
         </div>
+
+        {/* Closed Testing Recruitment Callout */}
+        {cricketApp && (
+          <div className="testing-recruitment-banner">
+            <div className="banner-left">
+              <div className="recruitment-badge">
+                <span>🚀 Community Closed Test</span>
+              </div>
+              <h3 className="recruitment-title">
+                Looking for Android App Testers: <strong>Cricket Score – Match Tracker</strong>
+              </h3>
+              <p className="recruitment-desc">
+                Help test our ball-by-ball match scorer for Google Play's 14-day requirement (12 testers). <strong>🤝 We test your Android app in return!</strong>
+              </p>
+            </div>
+            <div className="banner-right">
+              <button 
+                type="button" 
+                className="btn btn-tester btn-sm recruitment-cta-btn"
+                onClick={() => handleOpenTesting(cricketApp)}
+              >
+                <span>Join Closed Test (3 Steps)</span>
+                <ArrowUpRight size={15} />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Filter Bar */}
         <div className="apps-filter-bar">
@@ -63,6 +105,7 @@ export default function AppShowcase() {
               key={app.id} 
               app={app} 
               onOpenScreenshots={handleOpenScreenshots}
+              onOpenTesting={handleOpenTesting}
             />
           ))}
         </div>
@@ -75,6 +118,13 @@ export default function AppShowcase() {
         screenshots={modalScreenshots}
         currentIndex={currentPhotoIdx}
         onNavigate={setCurrentPhotoIdx}
+      />
+
+      {/* Closed Testing Guide Modal */}
+      <ClosedTestingModal 
+        isOpen={testerModalOpen} 
+        onClose={() => setTesterModalOpen(false)} 
+        app={testingApp} 
       />
     </section>
   );
