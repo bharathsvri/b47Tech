@@ -1,7 +1,8 @@
 import React from 'react';
 import { Mail, ArrowUp } from 'lucide-react';
 import GooglePlayIcon from '../Common/GooglePlayIcon';
-import GithubIcon from '../Common/GithubIcon';
+import LinkedinIcon from '../Common/LinkedinIcon';
+import YoutubeIcon from '../Common/YoutubeIcon';
 import { organization, navItems, applications } from '../../data/apps';
 import './Footer.css';
 
@@ -34,17 +35,6 @@ export default function Footer() {
               {organization.tagline}. High-performance, offline-first Android applications engineered with modern technologies and privacy-conscious design.
             </p>
             <div className="footer-social-row">
-              {organization.links.github && (
-                <a 
-                  href={organization.links.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="footer-icon-link"
-                  aria-label="GitHub Developer Profile"
-                >
-                  <GithubIcon size={18} />
-                </a>
-              )}
               {organization.links.email && (
                 <a 
                   href={`mailto:${organization.links.email}`} 
@@ -63,6 +53,39 @@ export default function Footer() {
                   aria-label="Google Play Store Developer Account"
                 >
                   <GooglePlayIcon size={18} />
+                </a>
+              )}
+              {organization.links.youtube && (
+                <a 
+                  href={organization.links.youtube} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-icon-link"
+                  aria-label="B47 Tech YouTube Channel"
+                >
+                  <YoutubeIcon size={18} />
+                </a>
+              )}
+              {organization.links.companyLinkedin && (
+                <a 
+                  href={organization.links.companyLinkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-icon-link"
+                  aria-label="B47 Tech LinkedIn Company Page"
+                >
+                  <LinkedinIcon size={18} />
+                </a>
+              )}
+              {organization.links.developerLinkedin && (
+                <a 
+                  href={organization.links.developerLinkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-icon-link"
+                  aria-label={`Connect with ${organization.developerName} on LinkedIn`}
+                >
+                  <LinkedinIcon size={18} />
                 </a>
               )}
             </div>
@@ -124,7 +147,7 @@ export default function Footer() {
         <div className="footer-bottom-bar">
           <div className="copyright-group">
             <p className="copyright-text">
-              &copy; {currentYear} <strong>{organization.name}</strong>. All rights reserved.
+              &copy; {currentYear} <strong>{organization.name}</strong> · Founded by <strong>{organization.developerName}</strong>. All rights reserved.
             </p>
             <span className="footer-tagline-sub">
               {organization.bannerCaption}

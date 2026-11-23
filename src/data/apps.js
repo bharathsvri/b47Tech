@@ -48,6 +48,8 @@ import daShot2 from '../assets/apps/distance-alarm/01.png';
 export const organization = {
   name: "B47 Tech",
   shortName: "B47",
+  developerName: "Bharath Pandi",
+  developerRole: "Founder & Lead Software Engineer",
   logo: b47Logo,
   logoWhiteOnBlack: b47LogoWhiteOnBlack,
   logoBlackOnWhite: b47LogoBlackOnWhite,
@@ -56,7 +58,7 @@ export const organization = {
   tagline: "Building Simple, Useful Digital Experiences",
   subtagline: "Explore our collection of Android applications designed to provide simple, practical and reliable experiences.",
   bannerCaption: "Building Innovative Digital Solutions with Java, Spring Boot, React and Modern Technologies",
-  aboutSummary: "B47 Tech is a focused software engineering studio specializing in high-performance Android applications and modern digital solutions. We engineer offline-first, privacy-conscious utilities and responsive applications built on solid software foundations.",
+  aboutSummary: "B47 Tech is a focused software engineering studio founded by Bharath Pandi, specializing in high-performance Android applications and modern digital solutions. We engineer offline-first, privacy-conscious utilities and responsive applications built on solid software foundations.",
   
   // Official Links & Social Configuration
   links: {
@@ -64,7 +66,10 @@ export const organization = {
     email: "bharathsvri@gmail.com",
     // Configurable Google Play Console Developer Profile URL
     playStoreDeveloper: "https://play.google.com/store/apps/developer?id=B47+Tech",
-    linkedin: "", // Optional: add LinkedIn URL when ready
+    youtube: "https://youtube.com/@b47tech?si=hazFzeobwQKOo7xk",
+    companyLinkedin: "https://www.linkedin.com/company/b47-tech/home/",
+    developerLinkedin: "https://www.linkedin.com/in/bharathsvri/",
+    linkedin: "https://www.linkedin.com/company/b47-tech/home/",
     website: ""
   }
 };

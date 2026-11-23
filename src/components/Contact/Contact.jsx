@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, Globe, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
 import GooglePlayIcon from '../Common/GooglePlayIcon';
-import GithubIcon from '../Common/GithubIcon';
+import LinkedinIcon from '../Common/LinkedinIcon';
+import YoutubeIcon from '../Common/YoutubeIcon';
 import { organization } from '../../data/apps';
 import './Contact.css';
 
@@ -24,7 +25,7 @@ export default function Contact() {
           <span className="section-tag">Direct Channels</span>
           <h2 className="section-title">Get in Touch with {organization.name}</h2>
           <p className="section-subtitle">
-            Have questions about our applications, testing feedback, or technical collaboration? Reach out through verified channels below.
+            Have questions about our applications, testing feedback, or technical collaboration? Reach out through our official channels below.
           </p>
         </div>
 
@@ -68,35 +69,6 @@ export default function Contact() {
             </div>
           )}
 
-          {/* GitHub Channel Card */}
-          {organization.links.github && (
-            <div className="contact-card">
-              <div className="contact-card-header">
-                <div className="contact-icon-wrapper">
-                  <GithubIcon size={24} />
-                </div>
-                <div>
-                  <span className="contact-type-label">Open Source & Notes</span>
-                  <h3 className="contact-channel-title">GitHub Profile</h3>
-                </div>
-              </div>
-              <p className="contact-channel-desc">
-                Inspect technical documentation, codebase repositories, and developer contributions.
-              </p>
-              <div className="contact-link-bottom">
-                <a 
-                  href={organization.links.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="btn btn-secondary btn-sm channel-btn"
-                >
-                  <span>github.com/bharathsvri</span>
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </div>
-          )}
-
           {/* Google Play Developer Card */}
           {organization.links.playStoreDeveloper && (
             <div className="contact-card">
@@ -119,7 +91,94 @@ export default function Contact() {
                   rel="noopener noreferrer" 
                   className="btn btn-secondary btn-sm channel-btn"
                 >
-                  <span>View Play Console Store Page</span>
+                  <span>View Play Store Profile</span>
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* Company LinkedIn Card */}
+          {organization.links.companyLinkedin && (
+            <div className="contact-card">
+              <div className="contact-card-header">
+                <div className="contact-icon-wrapper">
+                  <LinkedinIcon size={24} />
+                </div>
+                <div>
+                  <span className="contact-type-label">Studio &amp; Company</span>
+                  <h3 className="contact-channel-title">B47 Tech LinkedIn</h3>
+                </div>
+              </div>
+              <p className="contact-channel-desc">
+                Follow official company announcements, software release milestones, and studio updates.
+              </p>
+              <div className="contact-link-bottom">
+                <a 
+                  href={organization.links.companyLinkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="btn btn-secondary btn-sm channel-btn"
+                >
+                  <span>Follow on LinkedIn</span>
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* Developer LinkedIn Card */}
+          {organization.links.developerLinkedin && (
+            <div className="contact-card">
+              <div className="contact-card-header">
+                <div className="contact-icon-wrapper">
+                  <LinkedinIcon size={24} />
+                </div>
+                <div>
+                  <span className="contact-type-label">Founder &amp; Lead Engineer</span>
+                  <h3 className="contact-channel-title">{organization.developerName}</h3>
+                </div>
+              </div>
+              <p className="contact-channel-desc">
+                Connect directly with the developer for Android software architecture, consulting, and collaboration.
+              </p>
+              <div className="contact-link-bottom">
+                <a 
+                  href={organization.links.developerLinkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="btn btn-secondary btn-sm channel-btn"
+                >
+                  <span>Connect with Bharath</span>
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* YouTube Channel Card */}
+          {organization.links.youtube && (
+            <div className="contact-card">
+              <div className="contact-card-header">
+                <div className="contact-icon-wrapper" style={{ color: '#ff0000' }}>
+                  <YoutubeIcon size={24} />
+                </div>
+                <div>
+                  <span className="contact-type-label">App Walkthroughs &amp; Demos</span>
+                  <h3 className="contact-channel-title">YouTube Channel</h3>
+                </div>
+              </div>
+              <p className="contact-channel-desc">
+                Watch application feature demonstrations, UI walkthroughs, and Android development highlights.
+              </p>
+              <div className="contact-link-bottom">
+                <a 
+                  href={organization.links.youtube} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="btn btn-secondary btn-sm channel-btn"
+                >
+                  <span>Watch on YouTube</span>
                   <ArrowUpRight size={15} />
                 </a>
               </div>

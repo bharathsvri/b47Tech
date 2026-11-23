@@ -20,7 +20,7 @@ export default function About() {
               </div>
               <div className="emblem-caption">
                 <span className="emblem-brand-tag">B47 TECH STUDIO</span>
-                <span className="emblem-subtag">Independent Software & Mobile Engineering</span>
+                <span className="emblem-subtag">Founded by {organization.developerName}</span>
               </div>
             </div>
 
@@ -61,7 +61,7 @@ export default function About() {
 
             <div className="about-prose">
               <p>
-                <strong>{organization.name}</strong> is an independent software studio committed to designing, building, and publishing practical, reliable mobile applications and digital technologies.
+                <strong>{organization.name}</strong> is an independent software studio founded and led by Android Engineer <strong>{organization.developerName}</strong>, committed to designing, building, and publishing practical, reliable mobile applications and digital technologies.
               </p>
               
               <p>
@@ -82,14 +82,25 @@ export default function About() {
               <a href="#apps" className="btn btn-primary">
                 <span>View Android Lineup</span>
               </a>
-              {organization.links.github && (
+              {organization.links.companyLinkedin && (
                 <a 
-                  href={organization.links.github} 
+                  href={organization.links.companyLinkedin} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="btn btn-secondary"
                 >
-                  <span>Explore GitHub Code</span>
+                  <span>Company LinkedIn</span>
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
+              {organization.links.developerLinkedin && (
+                <a 
+                  href={organization.links.developerLinkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="btn btn-outline"
+                >
+                  <span>Connect with {organization.developerName}</span>
                   <ArrowUpRight size={16} />
                 </a>
               )}
