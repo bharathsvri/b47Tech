@@ -475,6 +475,5 @@ export const navItems = [
   { label: "Apps", href: "#apps" },
   { label: "Featured", href: "#featured" },
   { label: "About", href: "#about" },
-  { label: "Technology", href: "#tech" },
   { label: "Contact", href: "#contact" }
 ];

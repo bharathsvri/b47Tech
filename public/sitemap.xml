@@ -24,13 +24,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- Engineering Tech Stack -->
-  <url>
-    <loc>https://b47tech.netlify.app/#tech</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
   <!-- Contact & Developer Channel -->
   <url>
     <loc>https://b47tech.netlify.app/#contact</loc>
