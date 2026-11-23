@@ -63,7 +63,7 @@ export default function Hero() {
                 <span className="dot dot-yellow"></span>
                 <span className="dot dot-green"></span>
               </div>
-              <span className="banner-bar-title">b47tech.org — brand identity</span>
+              <span className="banner-bar-title">b47tech.netlify.app — brand identity</span>
             </div>
             <div className="hero-banner-image-wrapper">
               <img 

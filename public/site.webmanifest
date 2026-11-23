@@ -1,0 +1,26 @@
+{
+  "name": "B47 Tech | Android Applications Studio",
+  "short_name": "B47 Tech",
+  "description": "Building simple, useful, and privacy-conscious Android applications and digital solutions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["utilities", "productivity", "games", "sports", "finance"]
+}

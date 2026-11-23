@@ -18,6 +18,8 @@ export default function TechStack() {
         return <Cloud size={22} className="tech-card-icon" />;
       case 'docker':
       case 'git & github':
+      case 'git & version control':
+      case 'git':
         return <GitBranch size={22} className="tech-card-icon" />;
       case 'kotlin':
       case 'jetpack compose':

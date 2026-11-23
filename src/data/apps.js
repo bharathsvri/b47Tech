@@ -60,34 +60,34 @@ export const organization = {
   
   // Official Links & Social Configuration
   links: {
-    github: "https://github.com/bharathsvri",
+    github: "",
     email: "bharathsvri@gmail.com",
     // Configurable Google Play Console Developer Profile URL
     playStoreDeveloper: "https://play.google.com/store/apps/developer?id=B47+Tech",
     linkedin: "", // Optional: add LinkedIn URL when ready
-    website: "https://github.com/bharathsvri/technical-notes"
+    website: ""
   }
 };
 
 export const applications = [
   {
     id: "money-manager",
-    name: "B47 Money Manager",
+    name: "Money Manager Expense & Budget",
     shortName: "Money Manager",
     category: "Finance & Productivity",
     platform: "Android",
-    status: "Closed Testing", // Production | Closed Testing | Coming Soon
+    status: "Production", // Production | Closed Testing | Coming Soon
     featured: true,
     packageName: "com.b47tech.moneymanager",
-    // Play Store URL: Configured for closed testing release
+    // Play Store URL: Configured for production release
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.moneymanager",
     // Optional source link
-    githubUrl: "https://github.com/bharathsvri",
+    githubUrl: null,
     icon: mmLogo,
     banner: null,
     badgeText: "Flagship Utility",
     tagline: "100% Offline-First Personal Finance & Expense Manager",
-    description: "B47 Money Manager is a modern, privacy-focused financial companion built on Jetpack Compose and Room SQLite. It empowers users to record daily income and expenses, manage multi-account balances, establish disciplined budgets, and analyze financial health without any cloud synchronization or third-party tracking.",
+    description: "Money Manager Expense & Budget is a modern, privacy-focused financial companion built on Jetpack Compose and Room SQLite. It empowers users to record daily income and expenses, manage multi-account balances, establish disciplined budgets, and analyze financial health without any cloud synchronization or third-party tracking.",
     architecture: [
       "100% Offline-First",
       "Jetpack Compose",
@@ -140,7 +140,7 @@ export const applications = [
     featured: false,
     packageName: "com.b47tech.distancealarm",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.distancealarm",
-    githubUrl: "https://github.com/bharathsvri",
+    githubUrl: null,
     icon: daLogo,
     banner: daBanner,
     badgeText: "Transit & Travel",
@@ -198,21 +198,21 @@ export const applications = [
   },
   {
     id: "cricket-score",
-    name: "B47 Cricket Score",
+    name: "Cricket Score – Match Tracker",
     shortName: "Cricket Score",
     category: "Sports & Match Utilities",
     platform: "Android",
-    status: "Closed Testing",
+    status: "Production",
     featured: false,
     packageName: "com.b47tech.cricketscore",
     // Configurable Play Store URL
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.cricketscore",
-    githubUrl: "https://github.com/bharathsvri",
+    githubUrl: null,
     icon: csLogo,
     banner: null,
     badgeText: "Sports Utility",
     tagline: "Tactile Local Cricket Match Scorer & Tournament Manager",
-    description: "B47 Cricket Score provides local cricket teams, club organizers, and match scorers with an intuitive, reliable ball-by-ball scoring system. Designed for grassroots, box, and club matches with full customization over overs, ball types, and local tournament rules.",
+    description: "Cricket Score – Match Tracker provides local cricket teams, club organizers, and match scorers with an intuitive, reliable ball-by-ball scoring system. Designed for grassroots, box, and club matches with full customization over overs, ball types, and local tournament rules.",
     architecture: [
       "Native Android",
       "Material 3 UI",
@@ -267,7 +267,7 @@ export const applications = [
     packageName: "com.b47tech.colortapchallenge",
     // Configurable Play Store URL
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.b47tech.colortapchallenge",
-    githubUrl: "https://github.com/bharathsvri",
+    githubUrl: null,
     icon: ctLogo,
     banner: ctBanner,
     badgeText: "Arcade Reflex",
@@ -372,8 +372,8 @@ export const technologies = [
     bannerOfficial: false
   },
   {
-    name: "Git & GitHub",
-    role: "Version Control & Open Collaboration",
+    name: "Git & Version Control",
+    role: "Version Control & Branch Management",
     category: "DevOps",
     bannerOfficial: true
   }

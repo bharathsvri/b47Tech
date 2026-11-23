@@ -1,0 +1,37 @@
+# Robots.txt for B47 Tech Web Showcase
+# Allow search crawlers to index all public content
+
+User-agent: *
+Allow: /
+
+# Explicit rules for major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Disallow build and private assets if any
+Disallow: /node_modules/
+Disallow: /.git/
+
+# XML Sitemap
+Sitemap: https://b47tech.netlify.app/sitemap.xml
