@@ -77,17 +77,6 @@ export default function Footer() {
                   <LinkedinIcon size={18} />
                 </a>
               )}
-              {organization.links.developerLinkedin && (
-                <a 
-                  href={organization.links.developerLinkedin} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="footer-icon-link"
-                  aria-label={`Connect with ${organization.developerName} on LinkedIn`}
-                >
-                  <LinkedinIcon size={18} />
-                </a>
-              )}
             </div>
           </div>
 
