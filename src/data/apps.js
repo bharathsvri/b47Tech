@@ -47,8 +47,8 @@ import daShot2 from '../assets/apps/distance-alarm/01.png';
 
 // Screen Recorder Assets (Windows Desktop)
 import srLogo from '../assets/apps/screen-recorder/app-logo.png';
-import srShot1 from '../assets/apps/screen-recorder/01.png';
-import srShot2 from '../assets/apps/screen-recorder/02.png';
+import srShot1 from '../assets/apps/screen-recorder/01.jpg';
+import srShot2 from '../assets/apps/screen-recorder/02.jpg';
 import srShot3 from '../assets/apps/screen-recorder/03.png';
 
 export const organization = {
