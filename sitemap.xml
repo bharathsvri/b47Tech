@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <url>
+    <loc>https://b47tech.com/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/branding/B47-banner.png</image:loc>
+      <image:title>B47 Tech Brand Banner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/money-manager/app-logo.png</image:loc>
+      <image:title>Money Manager Expense &amp; Budget</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/distance-alarm/app-logo.png</image:loc>
+      <image:title>Distance Alarm</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/cricket-score/app-logo.png</image:loc>
+      <image:title>Cricket Score – Match Tracker</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/color-tap/app-logo.png</image:loc>
+      <image:title>Color Tap Challenge</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/screen-recorder/app-logo.png</image:loc>
+      <image:title>B47 Screen Recorder</image:title>
+    </image:image>
+  </url>
+</urlset>

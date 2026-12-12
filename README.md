@@ -1,28 +1,17 @@
-# B47 Tech — Official Website & Android Showcase
+# B47 Tech — Official Website & Application Showcase
 
-A modern, high-performance developer website for **B47 Tech**, built to showcase published Android applications and digital solutions.
+A modern, high-performance static developer website for **B47 Tech**, built with **pure HTML and CSS** (plus minimal inline Vanilla JavaScript helpers) to showcase published Android and Windows applications.
 
-The visual design system is derived directly from the official **B47 branding assets** (`B47-logo` and `B47-banner`), featuring a high-contrast obsidian slate palette, clean typography, purposeful spacing, and native product showcases.
+The visual design system is derived directly from the official **B47 branding assets** (`B47-logo` and `B47-banner`), featuring a high-contrast obsidian slate palette, clean typography, purposeful spacing, and native product showcases—with zero build step or framework dependencies.
 
 ---
 
 ## 🚀 Quick Start
 
-Run the following commands in this directory (`website`):
+Because the site is pure static HTML and CSS, no `npm install` or build step is required:
 
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run the development server
-npm run dev
-
-# 3. Build for production
-npm run build
-
-# 4. Preview production build locally
-npm run preview
-```
+1. Open [`index.html`](index.html) directly in any modern browser, **or**
+2. Serve the root directory with any static HTTP server (e.g., VS Code Live Server, `python -m http.server`, or Netlify static publish from `.`).
 
 ---
 
@@ -38,91 +27,58 @@ The visual theme is anchored in the official B47 brand identity:
 - **Typography:** Inter (Sans-serif) & JetBrains Mono (Code/Metadata)
 - **Borders:** Subtle hairline borders (`rgba(255, 255, 255, 0.08)`)
 
-All design variables are centralized in [`src/styles/variables.css`](src/styles/variables.css).
+All design tokens are centralized in [`css/variables.css`](css/variables.css), and layout/component styles live in [`css/styles.css`](css/styles.css).
 
 ---
 
-## 📱 Configured Android Applications
+## 📱 Configured Applications
 
-All application metadata, screenshots, and links are managed in [`src/data/apps.js`](src/data/apps.js):
-
-1. **B47 Money Manager** (Flagship Showcase)
+1. **Money Manager Expense & Budget** (Flagship Showcase)
    - **Package ID:** `com.b47tech.moneymanager`
-   - **Category:** Personal Finance & Productivity
-   - **Status:** Closed Testing (Google Play)
-   - **Architecture:** 100% Offline-First, Jetpack Compose, Room SQLite, Material 3
+   - **Category:** Finance & Productivity (Android)
+   - **Status:** Production (Google Play)
    - **Screenshots:** 6 verified screenshots included
-   - **Play Store Link:** Configured for closed testing release
 
 2. **Distance Alarm**
    - **Package ID:** `com.b47tech.distancealarm`
-   - **Category:** Travel & Navigation
+   - **Category:** Travel & Navigation (Android)
    - **Status:** Closed Testing (Google Play)
-   - **Architecture:** 100% Offline & Private, Foreground Service, Google Maps & GPS, Jetpack Compose, Room SQLite
    - **Screenshots:** 2 verified screenshots included
-   - **Play Store Link:** Configured for closed testing release
 
-3. **B47 Cricket Score**
+3. **Cricket Score – Match Tracker**
    - **Package ID:** `com.b47tech.cricketscore`
-   - **Category:** Sports & Match Utilities
+   - **Category:** Sports & Match Utilities (Android)
    - **Status:** Closed Testing (Google Play)
-   - **Architecture:** Offline Native Android, Material 3, Haptic Feedback Engine
    - **Screenshots:** 8 verified screenshots included
-   - **Play Store Link:** Configured for closed testing release
 
 4. **Color Tap Challenge**
    - **Package ID:** `com.b47tech.colortapchallenge`
-   - **Category:** Casual & Arcade Game
-   - **Status:** Production (Live on Google Play)
-   - **Architecture:** Lightweight Native Engine, Accessibility-First
+   - **Category:** Casual & Arcade Game (Android)
+   - **Status:** Production (Google Play)
    - **Screenshots:** 5 verified screenshots included
-   - **Play Store Link:** Live production release on Google Play
+
+5. **B47 Screen Recorder**
+   - **Package ID:** `9p7pll4xnm4v`
+   - **Category:** Photo & Video (Windows Desktop)
+   - **Status:** Production (Microsoft Store)
+   - **Screenshots:** 3 verified screenshots included
 
 ---
 
 ## 🛠️ Project Structure
 
 ```
-website/
-├── public/
-│   └── favicon.png            # Official B47 Developer Icon favicon
-├── src/
-│   ├── assets/
-│   │   ├── branding/          # Official B47 logos and banners
-│   │   └── apps/              # Verified icons, banners & screenshots
-│   ├── components/
-│   │   ├── Common/            # GooglePlayIcon, GithubIcon
-│   │   ├── Header/            # Responsive navbar & mobile drawer
-│   │   ├── Hero/              # Hero messaging & brand banner showcase
-│   │   ├── Featured/          # Flagship product showcase & gallery
-│   │   ├── AppCard/           # Reusable app card component
-│   │   ├── AppShowcase/       # Filterable Android apps grid
-│   │   ├── Modal/             # Lightbox screenshot preview modal
-│   │   ├── About/             # Organization focus & architecture
-│   │   ├── WhyOurApps/        # Product principles & philosophy
-│   │   ├── TechStack/         # Java, Spring Boot, React, Kotlin, etc.
-│   │   ├── Contact/           # Verified email, copy tool, GitHub profile
-│   │   └── Footer/            # Dynamic copyright & quick navigation
-│   ├── data/
-│   │   └── apps.js            # Central data configuration
-│   ├── pages/
-│   │   └── Home.jsx           # Main landing page
-│   ├── styles/
-│   │   ├── variables.css      # Design system variables
-│   │   └── global.css         # Global styles & resets
-│   ├── App.jsx
-│   └── main.jsx
-├── index.html                 # SEO metadata & font preconnects
-├── package.json
-└── vite.config.js
+b47Tech/
+├── assets/
+│   ├── branding/          # Official B47 logos and banners
+│   └── apps/              # Verified icons, banners & screenshots
+├── css/
+│   ├── variables.css      # Design system CSS variables
+│   └── styles.css         # Global, layout, filter, and modal styles
+├── index.html             # Complete semantic HTML5 page, SEO metadata & inline JS helpers
+├── site.webmanifest       # Web app manifest
+├── sitemap.xml            # Search engine XML sitemap
+├── robots.txt             # Crawler rules
+├── ads.txt                # Google AdSense verification
+└── favicon.*              # Cross-browser favicons and Apple touch icon
 ```
-
----
-
-## ⚙️ Adding New Applications or Updating Links
-
-To update Google Play URLs, GitHub repositories, or add new apps, edit [`src/data/apps.js`](src/data/apps.js):
-
-- `organization.links.playStoreDeveloper`: URL to Google Play Developer Page
-- `organization.links.linkedin`: Add LinkedIn profile if desired
-- `applications`: Add a new entry to the array with `icon`, `features`, `playStoreUrl`, and `screenshots`.

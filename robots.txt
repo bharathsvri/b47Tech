@@ -1,4 +1,4 @@
-# Robots.txt for B47 Tech Web Showcase
+# Robots.txt for B47 Tech Official Website (https://b47tech.com)
 # Allow search crawlers to index all public content
 
 User-agent: *
@@ -29,9 +29,8 @@ Allow: /
 User-agent: Slurp
 Allow: /
 
-# Disallow build and private assets if any
-Disallow: /node_modules/
+# Disallow repository metadata
 Disallow: /.git/
 
 # XML Sitemap
-Sitemap: https://b47tech.netlify.app/sitemap.xml
+Sitemap: https://b47tech.com/sitemap.xml
