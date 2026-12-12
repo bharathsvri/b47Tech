@@ -34,4 +34,10 @@
       <image:title>B47 Screen Recorder</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://b47tech.com/colortapchallenge/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
