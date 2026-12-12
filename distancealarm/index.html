@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Primary Branding & SEO Meta Tags -->
+    <title>Distance Alarm — Smart Arrival &amp; Commute Location Alarm | B47 Tech</title>
+    <meta name="description" content="Distance Alarm by B47 Tech is a 100% on-device, offline-first GPS arrival alarm for Android commuters. Set multi-stage thresholds and never miss your bus stop or train station." />
+    <meta name="author" content="B47 Tech" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://b47tech.com/distancealarm/" />
+
+    <!-- Cross-Browser Theme & Mobile UI -->
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/distancealarm/" />
+    <meta property="og:title" content="Distance Alarm — Smart GPS Arrival Alerts | B47 Tech" />
+    <meta property="og:description" content="100% Offline &amp; Private GPS distance arrival alarm with foreground service tracking and anti-jitter protection." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/distance-alarm/app-logo.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Distance Alarm — Smart GPS Arrival Alerts | B47 Tech" />
+    <meta name="twitter:description" content="Smart GPS distance arrival alarm for Android commuters by B47 Tech." />
+    <meta name="twitter:image" content="https://b47tech.com/assets/apps/distance-alarm/app-logo.png" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- B47 Tech Design System & Styles -->
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Distance Alarm",
+      "operatingSystem": "Android",
+      "applicationCategory": "TravelApplication",
+      "url": "https://b47tech.com/distancealarm/",
+      "image": "https://b47tech.com/assets/apps/distance-alarm/app-logo.png",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.b47tech.distancealarm",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "B47 Tech",
+        "url": "https://b47tech.com/"
+      },
+      "description": "Smart GPS Distance Arrival Alerts with foreground service tracking, multi-stage arrival thresholds, and anti-jitter GPS protection."
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <!-- ===================================================================
+           Header & Navigation
+           =================================================================== -->
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+
+        <div class="container header-container">
+          <a href="../index.html#home" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img
+                src="../assets/branding/B47_Developer_Icon_512x512.png"
+                alt="B47 Tech Logo"
+                class="brand-logo-img"
+                width="36"
+                height="36"
+              />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./privacy-policy.html" class="nav-link">Privacy Policy</a></li>
+              <li class="nav-item"><a href="./terms.html" class="nav-link">Terms</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.b47tech.distancealarm"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm header-cta"
+            >
+              <span>Google Play</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+
+            <label
+              for="mobile-nav-toggle"
+              class="mobile-toggle"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./privacy-policy.html" class="mobile-nav-link">Privacy Policy</a></li>
+              <li class="mobile-nav-item"><a href="./terms.html" class="mobile-nav-link">Terms of Service</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.distancealarm"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm mobile-cta"
+              >
+                <span>Google Play</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+           Product Hero Header
+           =================================================================== -->
+      <section class="policy-hero">
+        <div class="container">
+          <a href="../index.html#apps" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back to B47 Tech Applications</span>
+          </a>
+
+          <div class="policy-hero-card">
+            <div class="policy-hero-identity">
+              <div class="policy-app-icon-frame">
+                <img
+                  src="../assets/apps/distance-alarm/app-logo.png"
+                  alt="Distance Alarm App Icon"
+                  class="policy-app-icon"
+                  width="72"
+                  height="72"
+                />
+              </div>
+
+              <div>
+                <div class="policy-badges-row">
+                  <span class="category-badge">Travel &amp; Navigation</span>
+                  <span class="status-badge closed-testing">
+                    <span class="status-dot"></span>
+                    Closed Testing on Play Store
+                  </span>
+                </div>
+
+                <h1 class="policy-title">Distance Alarm — Never Miss Your Stop</h1>
+
+                <div class="policy-meta-row">
+                  <span>Smart GPS Distance Arrival Alerts</span>
+                  <span>·</span>
+                  <span>Package: <code>com.b47tech.distancealarm</code></span>
+                </div>
+
+                <p class="product-hero-desc">
+                  Distance Alarm is an intelligent, privacy-first transit location alarm engineered for commuters, train passengers, and travelers. Set multi-stage arrival thresholds, relax with your screen locked, and wake up on time with progressive haptic and sound alerts.
+                </p>
+
+                <div class="product-arch-row">
+                  <span class="arch-pill">100% Offline &amp; Private</span>
+                  <span class="arch-pill">Foreground Service</span>
+                  <span class="arch-pill">Google Maps &amp; GPS</span>
+                  <span class="arch-pill">Jetpack Compose</span>
+                  <span class="arch-pill">Room SQLite</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="policy-hero-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.distancealarm"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-playstore"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.37-.367-.61-.9-.61-1.493V3.307c0-.593.24-1.126.61-1.493z" fill="#00C1A6"/>
+                  <path d="M17.18 8.613L4.852 1.488c-.443-.257-.96-.34-1.243-.174L13.793 12l3.387-3.387z" fill="#00E676"/>
+                  <path d="M17.18 15.387L13.793 12 3.61 22.686c.282.166.8.083 1.243-.174l12.327-7.125z" fill="#FF334B"/>
+                  <path d="M21.26 10.963l-4.08-2.35-3.387 3.387 3.387 3.387 4.08-2.35c.987-.57.987-1.504 0-2.074z" fill="#FFD400"/>
+                </svg>
+                <span>Google Play</span>
+              </a>
+              <a href="privacy-policy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+              <a href="terms.html" class="btn btn-outline btn-sm">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <!-- =================================================================
+             Features Grid
+             ================================================================= -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-tag accent">Transit Geofencing</span>
+              <h2 class="section-title">Engineered for Reliable Arrivals</h2>
+              <p class="section-subtitle">
+                Precision GPS tracking, anti-jitter protection, and true AMOLED efficiency—all processed strictly on your device.
+              </p>
+            </div>
+
+            <div class="product-features-grid">
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" />
+                  </svg>
+                </div>
+                <h3>Progressive Distance Milestones</h3>
+                <p>Receive advance heads-up alerts as you draw closer to your transit stop (such as 500m, 300m, and 100m), giving you plenty of time to prepare.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>100% On-Device Privacy</h3>
+                <p>All distance math runs ephemerally in memory on your phone. Your location coordinates are never logged, uploaded, or shared with cloud servers.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" />
+                  </svg>
+                </div>
+                <h3>Reliable Screen-Off Tracking</h3>
+                <p>Engineered with an optimized Android Foreground Service to track distance continuously with zero interruptions while your screen is locked.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                </div>
+                <h3>AMOLED Battery Saver</h3>
+                <p>True pitch-black AMOLED dark theme and carefully tuned GPS intervals keep battery usage minimal during long commutes.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+                  </svg>
+                </div>
+                <h3>Anti-Jitter GPS Protection</h3>
+                <p>Smart hysteresis logic prevents repeated or false alarms caused by natural GPS signal drift or stationary traffic pauses.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <h3>Saved Frequent Places</h3>
+                <p>Pinpoint destinations via map tap or search, and bookmark daily stops like Home, Office, University, or Transit Hubs for 1-tap activation.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Verified Screenshots Gallery
+             ================================================================= -->
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-tag">Visual Tour</span>
+              <h2 class="section-title">Verified App Screenshots</h2>
+              <p class="section-subtitle">
+                Click any preview below to inspect the Active Tracking Dashboard and Preferences full size.
+              </p>
+            </div>
+
+            <div class="product-screenshots-grid cols-2">
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="0" aria-label="View screenshot 1: Active Tracking Dashboard">
+                <img src="../assets/apps/distance-alarm/02.png" alt="Distance Alarm Active Tracking Dashboard" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Active Tracking Dashboard</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="1" aria-label="View screenshot 2: Alarm Settings &amp; Preferences">
+                <img src="../assets/apps/distance-alarm/01.png" alt="Distance Alarm Preferences &amp; Settings" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Alarm Settings &amp; Preferences</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Privacy & Support Callout
+             ================================================================= -->
+        <section class="section">
+          <div class="container">
+            <div class="product-support-card">
+              <div class="product-support-info">
+                <span class="section-tag accent">Zero Tracking Guarantee</span>
+                <h2>Committed to 100% User Privacy</h2>
+                <p>
+                  No user accounts. No ads. No third-party analytics trackers. Distance Alarm is completely free and processes all location data ephemerally on your phone.
+                </p>
+              </div>
+
+              <div class="product-support-actions">
+                <a href="privacy-policy.html" class="btn btn-primary">Read Full Privacy Policy</a>
+                <a href="terms.html" class="btn btn-secondary btn-sm">Review Terms of Service</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ===================================================================
+           Footer
+           =================================================================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">
+                &copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Distance Alarm. All rights reserved.
+              </p>
+              <span class="footer-tagline-sub">
+                <a href="privacy-policy.html" class="footer-nav-link">Privacy Policy</a> ·
+                <a href="terms.html" class="footer-nav-link">Terms of Service</a> ·
+                <a href="mailto:bharathsvri@gmail.com" class="footer-nav-link">Contact Support</a> ·
+                <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
+              </span>
+            </div>
+
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =====================================================================
+         Screenshot Lightbox Modal
+         ===================================================================== -->
+    <div id="screenshot-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span id="modal-counter" class="modal-counter">1 / 2</span>
+            <span id="modal-title" class="modal-title">Screenshot</span>
+          </div>
+          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close screenshot modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <button type="button" id="modal-prev-btn" class="modal-nav-btn prev" aria-label="Previous screenshot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="modal-image-wrapper">
+            <img id="modal-img" src="" alt="Application screenshot" class="modal-img" />
+          </div>
+
+          <button type="button" id="modal-next-btn" class="modal-nav-btn next" aria-label="Next screenshot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modal-caption-box" class="modal-caption">
+          <p id="modal-caption-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        var header = document.getElementById('site-header');
+        function syncHeaderScroll() {
+          if (!header) return;
+          header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+
+        var navCheckbox = document.getElementById('mobile-nav-toggle');
+        var navLabel = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navCheckbox && navLabel) {
+          function syncNavAria() {
+            navLabel.setAttribute('aria-expanded', navCheckbox.checked ? 'true' : 'false');
+          }
+          navCheckbox.addEventListener('change', syncNavAria);
+          navLabel.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navCheckbox.checked = !navCheckbox.checked;
+              syncNavAria();
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link, .mobile-cta, .header-brand').forEach(function (el) {
+            el.addEventListener('click', function () {
+              if (navCheckbox.checked) {
+                navCheckbox.checked = false;
+                syncNavAria();
+              }
+            });
+          });
+        }
+
+        var SHOTS = [
+          { src: '../assets/apps/distance-alarm/02.png', alt: 'Distance Alarm Active Tracking Dashboard', title: 'Active Tracking Dashboard', caption: 'Live remaining distance hero indicator, active tracking status, GPS accuracy precision badge, and alert point threshold selection' },
+          { src: '../assets/apps/distance-alarm/01.png', alt: 'Distance Alarm Preferences & Settings', title: 'Alarm Settings & Preferences', caption: 'Sound alerts, tactile haptics, strong arrival alerts, ring duration controls, and AMOLED dark mode' }
+        ];
+
+        var modal = document.getElementById('screenshot-modal');
+        var modalImg = document.getElementById('modal-img');
+        var modalCounter = document.getElementById('modal-counter');
+        var modalTitle = document.getElementById('modal-title');
+        var modalCaptionBox = document.getElementById('modal-caption-box');
+        var modalCaptionText = document.getElementById('modal-caption-text');
+        var modalPrevBtn = document.getElementById('modal-prev-btn');
+        var modalNextBtn = document.getElementById('modal-next-btn');
+        var modalCloseBtn = document.getElementById('modal-close-btn');
+        var activeIndex = 0;
+
+        function renderShot() {
+          var item = SHOTS[activeIndex];
+          modalImg.src = item.src;
+          modalImg.alt = item.alt;
+          modalCounter.textContent = (activeIndex + 1) + ' / ' + SHOTS.length;
+          modalTitle.textContent = item.title;
+          modalCaptionText.textContent = item.caption;
+          modalCaptionBox.hidden = !item.caption;
+          modalPrevBtn.hidden = activeIndex <= 0;
+          modalNextBtn.hidden = activeIndex >= SHOTS.length - 1;
+        }
+
+        function openModal(idx) {
+          activeIndex = Math.max(0, Math.min(idx || 0, SHOTS.length - 1));
+          renderShot();
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-shot-index]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openModal(parseInt(btn.getAttribute('data-shot-index') || '0', 10));
+          });
+        });
+
+        modalPrevBtn.addEventListener('click', function () {
+          if (activeIndex > 0) { activeIndex -= 1; renderShot(); }
+        });
+        modalNextBtn.addEventListener('click', function () {
+          if (activeIndex < SHOTS.length - 1) { activeIndex += 1; renderShot(); }
+        });
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (modal.classList.contains('open')) {
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && activeIndex > 0) { activeIndex -= 1; renderShot(); }
+            if (e.key === 'ArrowRight' && activeIndex < SHOTS.length - 1) { activeIndex += 1; renderShot(); }
+            return;
+          }
+          if (e.key === 'Escape' && navCheckbox && navCheckbox.checked) {
+            navCheckbox.checked = false;
+            if (navLabel) navLabel.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

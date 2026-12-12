@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Primary Branding & SEO Meta Tags -->
+    <title>Cricket Score – Match Tracker | Tactile Local Cricket Scorer | B47 Tech</title>
+    <meta name="description" content="Cricket Score – Match Tracker by B47 Tech is an offline-first local cricket match scorer and tournament manager for Android with ball-by-ball scoring, custom rules, and instant undo." />
+    <meta name="author" content="B47 Tech" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://b47tech.com/cricketscore/" />
+
+    <!-- Cross-Browser Theme & Mobile UI -->
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/cricketscore/" />
+    <meta property="og:title" content="Cricket Score – Match Tracker | B47 Tech" />
+    <meta property="og:description" content="Tactile Local Cricket Match Scorer &amp; Tournament Manager with ball-by-ball live scoring, custom overs, audio/haptic cues, and instant undo." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/cricket-score/app-logo.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Cricket Score – Match Tracker | B47 Tech" />
+    <meta name="twitter:description" content="Offline-first Android cricket match scorer and tournament manager by B47 Tech." />
+    <meta name="twitter:image" content="https://b47tech.com/assets/apps/cricket-score/app-logo.png" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- B47 Tech Design System & Styles -->
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Cricket Score – Match Tracker",
+      "operatingSystem": "Android",
+      "applicationCategory": "SportsApplication",
+      "url": "https://b47tech.com/cricketscore/",
+      "image": "https://b47tech.com/assets/apps/cricket-score/app-logo.png",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.b47tech.cricketscore",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "B47 Tech",
+        "url": "https://b47tech.com/"
+      },
+      "description": "Tactile Local Cricket Match Scorer & Tournament Manager with ball-by-ball scoring, custom overs, and instant undo."
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <!-- ===================================================================
+           Header & Navigation
+           =================================================================== -->
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+
+        <div class="container header-container">
+          <a href="../index.html#home" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img
+                src="../assets/branding/B47_Developer_Icon_512x512.png"
+                alt="B47 Tech Logo"
+                class="brand-logo-img"
+                width="36"
+                height="36"
+              />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./privacy-policy.html" class="nav-link">Privacy Policy</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.b47tech.cricketscore"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm header-cta"
+            >
+              <span>Google Play</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+
+            <label
+              for="mobile-nav-toggle"
+              class="mobile-toggle"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./privacy-policy.html" class="mobile-nav-link">Privacy Policy</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#about" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.cricketscore"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm mobile-cta"
+              >
+                <span>Google Play</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+           Product Hero Header
+           =================================================================== -->
+      <section class="policy-hero">
+        <div class="container">
+          <a href="../index.html#apps" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back to B47 Tech Applications</span>
+          </a>
+
+          <div class="policy-hero-card">
+            <div class="policy-hero-identity">
+              <div class="policy-app-icon-frame">
+                <img
+                  src="../assets/apps/cricket-score/app-logo.png"
+                  alt="Cricket Score – Match Tracker App Icon"
+                  class="policy-app-icon"
+                  width="72"
+                  height="72"
+                />
+              </div>
+
+              <div>
+                <div class="policy-badges-row">
+                  <span class="category-badge">Sports &amp; Match Utilities</span>
+                  <span class="status-badge closed-testing">
+                    <span class="status-dot"></span>
+                    Closed Testing on Play Store
+                  </span>
+                </div>
+
+                <h1 class="policy-title">Cricket Score – Match Tracker</h1>
+
+                <div class="policy-meta-row">
+                  <span>Tactile Local Cricket Match Scorer &amp; Tournament Manager</span>
+                  <span>·</span>
+                  <span>Package: <code>com.b47tech.cricketscore</code></span>
+                </div>
+
+                <p class="product-hero-desc">
+                  Cricket Score – Match Tracker provides local cricket teams, club organizers, and match scorers with an intuitive, offline-first ball-by-ball scoring system. Designed for grassroots, box, and club matches with full customization over overs, ball types, and local tournament rules.
+                </p>
+
+                <div class="product-arch-row">
+                  <span class="arch-pill">Native Android</span>
+                  <span class="arch-pill">Material 3 UI</span>
+                  <span class="arch-pill">Haptic Feedback Engine</span>
+                  <span class="arch-pill">Instant Undo Stack</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="policy-hero-actions">
+              <button type="button" class="btn btn-tester btn-sm" data-open-testing="cricket-score">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" />
+                </svg>
+                <span>Join Closed Test (3 Steps)</span>
+              </button>
+              <a href="./privacy-policy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <!-- =================================================================
+             Closed Testing Banner & Features
+             ================================================================= -->
+        <section class="section">
+          <div class="container">
+            <div class="testing-recruitment-banner" style="margin-bottom: 56px;">
+              <div class="banner-left">
+                <div class="recruitment-badge">
+                  <span>🚀 Community Closed Test</span>
+                </div>
+                <h2 class="recruitment-title">
+                  Looking for Android App Testers: <strong>Cricket Score – Match Tracker</strong>
+                </h2>
+                <p class="recruitment-desc">
+                  Help test our ball-by-ball match scorer for Google Play's 14-day requirement (12 testers). <strong>🤝 We test your Android app in return!</strong>
+                </p>
+              </div>
+              <div class="banner-right">
+                <button
+                  type="button"
+                  class="btn btn-tester btn-sm recruitment-cta-btn"
+                  data-open-testing="cricket-score"
+                >
+                  <span>Join Closed Test (3 Steps)</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="section-header">
+              <span class="section-tag accent">Match Scoring Engine</span>
+              <h2 class="section-title">Built for Local &amp; Club Cricket</h2>
+              <p class="section-subtitle">
+                Fast one-tap ball-by-ball scoring, full rules customization, and high-contrast readability under bright outdoor sunlight.
+              </p>
+            </div>
+
+            <div class="product-features-grid">
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>Ball-by-Ball Live Scoring</h3>
+                <p>Rapid one-tap scoring for dot balls, singles, boundaries, extras, and dismissals with instant undo capability.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+                  </svg>
+                </div>
+                <h3>Flexible Match Setup</h3>
+                <p>Choose quick standard overs (5, 10, 15, 20) or define any custom over count, with Tennis and Leather ball support.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <h3>Customizable Rules Engine</h3>
+                <p>Configurable rules for wide penalties, no-ball free hits, byes, and leg-byes matching your specific match regulations.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <h3>Team &amp; Toss Management</h3>
+                <p>Full player roster configuration, interactive coin toss, and automatic batting and bowling rotation tracking.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                </div>
+                <h3>Audio &amp; Haptic Feedback</h3>
+                <p>Distinct audio chimes on boundaries and wickets, complemented by tactile vibration feedback while scoring.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                  </svg>
+                </div>
+                <h3>High-Contrast Sunshine Readability</h3>
+                <p>Carefully calibrated dark and light themes engineered for legibility under bright outdoor daylight conditions.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Verified Screenshots Gallery (8 Screenshots)
+             ================================================================= -->
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-tag">Visual Tour</span>
+              <h2 class="section-title">Verified App Screenshots</h2>
+              <p class="section-subtitle">
+                Click any preview below to inspect all 8 match scoring and scorecard screens full size.
+              </p>
+            </div>
+
+            <div class="product-screenshots-grid cols-4">
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="0" aria-label="View screenshot 1: Match Setup">
+                <img src="../assets/apps/cricket-score/01.jpg" alt="Match Setup Screen" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Match Setup</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="1" aria-label="View screenshot 2: Scoring Rules">
+                <img src="../assets/apps/cricket-score/02.jpg" alt="Rules &amp; Settings Screen" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Scoring Rules</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="2" aria-label="View screenshot 3: Toss Configuration">
+                <img src="../assets/apps/cricket-score/03.jpg" alt="Match Toss Screen" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Toss Configuration</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="3" aria-label="View screenshot 4: Live Scoring">
+                <img src="../assets/apps/cricket-score/04.jpg" alt="Live Scoring Console" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Live Scoring</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="4" aria-label="View screenshot 5: Live Scorecard">
+                <img src="../assets/apps/cricket-score/05.jpg" alt="Live Scoreboard" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Live Scorecard</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="5" aria-label="View screenshot 6: Player Statistics">
+                <img src="../assets/apps/cricket-score/06.jpg" alt="Player Batting Stats" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Player Statistics</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="6" aria-label="View screenshot 7: Fall of Wickets">
+                <img src="../assets/apps/cricket-score/07.jpg" alt="Fall of Wickets" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Fall of Wickets</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="7" aria-label="View screenshot 8: Match Summary">
+                <img src="../assets/apps/cricket-score/08.jpg" alt="Match Summary" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span class="overlay-text">Match Summary</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Privacy & Support Callout
+             ================================================================= -->
+        <section class="section">
+          <div class="container">
+            <div class="product-support-card">
+              <div class="product-support-info">
+                <span class="section-tag accent">Offline-First &amp; Transparent</span>
+                <h2>Privacy Disclosure &amp; Support</h2>
+                <p>
+                  All match records, player rosters, and scorecards stay strictly in your device's local Room SQLite database. Review our complete Privacy Policy including Google AdMob and UMP consent details.
+                </p>
+              </div>
+
+              <div class="product-support-actions">
+                <a href="./privacy-policy.html" class="btn btn-primary">Read Full Privacy Policy</a>
+                <a href="mailto:bharathsvri@gmail.com" class="btn btn-secondary btn-sm">Contact Support (bharathsvri@gmail.com)</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ===================================================================
+           Footer
+           =================================================================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">
+                &copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Cricket Score – Match Tracker. All rights reserved.
+              </p>
+              <span class="footer-tagline-sub">
+                <a href="./privacy-policy.html" class="footer-nav-link">Privacy Policy</a> ·
+                <a href="mailto:bharathsvri@gmail.com" class="footer-nav-link">Contact Support</a> ·
+                <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
+              </span>
+            </div>
+
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =====================================================================
+         Screenshot Lightbox Modal
+         ===================================================================== -->
+    <div id="screenshot-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span id="modal-counter" class="modal-counter">1 / 8</span>
+            <span id="modal-title" class="modal-title">Screenshot</span>
+          </div>
+          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close screenshot modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <button type="button" id="modal-prev-btn" class="modal-nav-btn prev" aria-label="Previous screenshot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="modal-image-wrapper">
+            <img id="modal-img" src="" alt="Application screenshot" class="modal-img" />
+          </div>
+
+          <button type="button" id="modal-next-btn" class="modal-nav-btn next" aria-label="Next screenshot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modal-caption-box" class="modal-caption">
+          <p id="modal-caption-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         Closed Testing Guide Modal
+         ===================================================================== -->
+    <div id="testing-modal" class="tester-modal-backdrop" role="dialog" aria-modal="true" aria-label="Closed testing guide">
+      <div class="tester-modal-container">
+        <div class="tester-modal-header">
+          <div class="tester-header-brand">
+            <div class="tester-logo-wrap">
+              <img src="../assets/apps/cricket-score/app-logo.png" alt="Cricket Score – Match Tracker" class="tester-app-icon" />
+            </div>
+            <div>
+              <div class="tester-badge-row">
+                <span class="status-badge closed-testing">
+                  <span class="status-dot"></span>
+                  Google Play Closed Testing
+                </span>
+                <span class="tester-days-pill">12 Testers · 14 Days</span>
+              </div>
+              <h2 class="tester-modal-title">Cricket Score – Match Tracker</h2>
+            </div>
+          </div>
+          <button type="button" id="tester-close-btn" class="tester-close-btn" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="tester-modal-body">
+          <div class="mutual-offer-card">
+            <div class="mutual-offer-icon">🤝</div>
+            <div class="mutual-offer-text">
+              <h4>I'll Test Your App in Return!</h4>
+              <p>
+                Are you an Android developer needing 14-day testers? Join my test, send your opt-in link to
+                <a href="mailto:bharathsvri@gmail.com" class="mutual-email-link">bharathsvri@gmail.com</a>,
+                and I'll happily install and test your application every day!
+              </p>
+            </div>
+          </div>
+
+          <div class="tester-steps-section">
+            <h3 class="section-subtitle-sm">How to Join (3 Simple Steps):</h3>
+
+            <div class="tester-step-card">
+              <div class="step-number">1</div>
+              <div class="step-info">
+                <h4>Join the Google Group</h4>
+                <p>Google Play requires membership in our tester group to grant download permissions for closed testing.</p>
+                <a href="https://groups.google.com/g/b47cricketscore" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm step-action-btn">
+                  <span>1️⃣ Join Google Group</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="tester-step-card">
+              <div class="step-number">2</div>
+              <div class="step-info">
+                <h4>Accept Web Opt-In Invitation</h4>
+                <p>Click "Become a Tester" on the Google Play testing portal using the same Google account as the group.</p>
+                <a href="https://play.google.com/apps/testing/com.b47tech.cricketscore" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm step-action-btn">
+                  <span>2️⃣ Accept Opt-In on Google Play</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="tester-step-card">
+              <div class="step-number">3</div>
+              <div class="step-info">
+                <h4>Download &amp; Install on Google Play</h4>
+                <p>Install the app from Google Play Store on your physical Android phone and keep it installed for 14 days.</p>
+                <a href="https://play.google.com/store/apps/details?id=com.b47tech.cricketscore" target="_blank" rel="noopener noreferrer" class="btn btn-playstore btn-sm step-action-btn">
+                  <span>3️⃣ Download on Google Play</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="streak-notice-box">
+            <span class="notice-icon">🙏</span>
+            <p>
+              <strong>Important Requirement:</strong> Please remain opted in and keep the app installed for the full <strong>14 consecutive days</strong> so our testing streak is verified by Google Play.
+            </p>
+          </div>
+        </div>
+
+        <div class="tester-modal-footer">
+          <button type="button" id="copy-testing-steps-btn" class="btn btn-secondary btn-sm">
+            <span class="copy-label">Copy 3-Step Guide</span>
+          </button>
+          <a href="https://groups.google.com/g/b47cricketscore" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>Start Step 1 (Google Group)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        var header = document.getElementById('site-header');
+        function syncHeaderScroll() {
+          if (!header) return;
+          header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+
+        var navCheckbox = document.getElementById('mobile-nav-toggle');
+        var navLabel = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navCheckbox && navLabel) {
+          function syncNavAria() {
+            navLabel.setAttribute('aria-expanded', navCheckbox.checked ? 'true' : 'false');
+          }
+          navCheckbox.addEventListener('change', syncNavAria);
+          navLabel.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navCheckbox.checked = !navCheckbox.checked;
+              syncNavAria();
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link, .mobile-cta, .header-brand').forEach(function (el) {
+            el.addEventListener('click', function () {
+              if (navCheckbox.checked) {
+                navCheckbox.checked = false;
+                syncNavAria();
+              }
+            });
+          });
+        }
+
+        var SHOTS = [
+          { src: '../assets/apps/cricket-score/01.jpg', alt: 'Match Setup Screen', title: 'Match Setup', caption: 'Configure team names, overs (1 to 50+), and ball specifications' },
+          { src: '../assets/apps/cricket-score/02.jpg', alt: 'Rules & Settings Screen', title: 'Scoring Rules', caption: 'Toggle wides, no-balls, free hits, byes, audio cues, and haptics' },
+          { src: '../assets/apps/cricket-score/03.jpg', alt: 'Match Toss Screen', title: 'Toss Configuration', caption: 'Conduct digital toss with automated decision recording' },
+          { src: '../assets/apps/cricket-score/04.jpg', alt: 'Live Scoring Console', title: 'Live Scoring', caption: 'Fast ball-by-ball interface with instant action buttons' },
+          { src: '../assets/apps/cricket-score/05.jpg', alt: 'Live Scoreboard', title: 'Live Scorecard', caption: 'Current run rate, required run rate, and partnership tracking' },
+          { src: '../assets/apps/cricket-score/06.jpg', alt: 'Player Batting Stats', title: 'Player Statistics', caption: 'Individual runs, balls faced, strike rates, and bowling economies' },
+          { src: '../assets/apps/cricket-score/07.jpg', alt: 'Fall of Wickets', title: 'Fall of Wickets', caption: 'Over-by-over progression and wicket timeline' },
+          { src: '../assets/apps/cricket-score/08.jpg', alt: 'Match Summary', title: 'Match Summary', caption: 'Comprehensive scorecard report at match completion' }
+        ];
+
+        var modal = document.getElementById('screenshot-modal');
+        var modalImg = document.getElementById('modal-img');
+        var modalCounter = document.getElementById('modal-counter');
+        var modalTitle = document.getElementById('modal-title');
+        var modalCaptionBox = document.getElementById('modal-caption-box');
+        var modalCaptionText = document.getElementById('modal-caption-text');
+        var modalPrevBtn = document.getElementById('modal-prev-btn');
+        var modalNextBtn = document.getElementById('modal-next-btn');
+        var modalCloseBtn = document.getElementById('modal-close-btn');
+        var activeIndex = 0;
+
+        function renderShot() {
+          var item = SHOTS[activeIndex];
+          modalImg.src = item.src;
+          modalImg.alt = item.alt;
+          modalCounter.textContent = (activeIndex + 1) + ' / ' + SHOTS.length;
+          modalTitle.textContent = item.title;
+          modalCaptionText.textContent = item.caption;
+          modalCaptionBox.hidden = !item.caption;
+          modalPrevBtn.hidden = activeIndex <= 0;
+          modalNextBtn.hidden = activeIndex >= SHOTS.length - 1;
+        }
+
+        function openModal(idx) {
+          activeIndex = Math.max(0, Math.min(idx || 0, SHOTS.length - 1));
+          renderShot();
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-shot-index]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openModal(parseInt(btn.getAttribute('data-shot-index') || '0', 10));
+          });
+        });
+
+        modalPrevBtn.addEventListener('click', function () {
+          if (activeIndex > 0) { activeIndex -= 1; renderShot(); }
+        });
+        modalNextBtn.addEventListener('click', function () {
+          if (activeIndex < SHOTS.length - 1) { activeIndex += 1; renderShot(); }
+        });
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+
+        var testerModal = document.getElementById('testing-modal');
+        var testerCloseBtn = document.getElementById('tester-close-btn');
+
+        function openTesterModal() {
+          testerModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeTesterModal() {
+          testerModal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-open-testing]').forEach(function (btn) {
+          btn.addEventListener('click', openTesterModal);
+        });
+        testerCloseBtn.addEventListener('click', closeTesterModal);
+        testerModal.addEventListener('click', function (e) {
+          if (e.target === testerModal) closeTesterModal();
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (modal.classList.contains('open')) {
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && activeIndex > 0) { activeIndex -= 1; renderShot(); }
+            if (e.key === 'ArrowRight' && activeIndex < SHOTS.length - 1) { activeIndex += 1; renderShot(); }
+            return;
+          }
+          if (testerModal.classList.contains('open') && e.key === 'Escape') {
+            closeTesterModal();
+            return;
+          }
+          if (e.key === 'Escape' && navCheckbox && navCheckbox.checked) {
+            navCheckbox.checked = false;
+            if (navLabel) navLabel.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        var copyBtn = document.getElementById('copy-testing-steps-btn');
+        if (copyBtn && navigator.clipboard) {
+          var labelEl = copyBtn.querySelector('.copy-label');
+          var timer;
+          copyBtn.addEventListener('click', function () {
+            var text = '🚀 Join Closed Testing for Cricket Score – Match Tracker!\n' +
+              '1️⃣ Join Google Group: https://groups.google.com/g/b47cricketscore\n' +
+              '2️⃣ Web Opt-In: https://play.google.com/apps/testing/com.b47tech.cricketscore\n' +
+              '3️⃣ Play Store: https://play.google.com/store/apps/details?id=com.b47tech.cricketscore\n\n' +
+              '🤝 Mutual Testing: Share your app testing link with me (bharathsvri@gmail.com) and I will test your app in return!';
+            navigator.clipboard.writeText(text).then(function () {
+              if (labelEl) labelEl.textContent = 'Copied Steps to Clipboard!';
+              clearTimeout(timer);
+              timer = setTimeout(function () {
+                if (labelEl) labelEl.textContent = 'Copy 3-Step Guide';
+              }, 2500);
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
