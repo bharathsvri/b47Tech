@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Primary Branding & SEO Meta Tags -->
+    <title>Money Manager Expense &amp; Budget — Offline Expense Tracker | B47 Tech</title>
+    <meta name="description" content="Money Manager Expense &amp; Budget by B47 Tech is a 100% offline-first, privacy-focused personal finance, multi-account, budget planner, and PDF/CSV export app for Android." />
+    <meta name="author" content="B47 Tech" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://b47tech.com/moneymanager/" />
+
+    <!-- Cross-Browser Theme & Mobile UI -->
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/moneymanager/" />
+    <meta property="og:title" content="Money Manager Expense &amp; Budget | B47 Tech" />
+    <meta property="og:description" content="100% Offline-First Personal Finance &amp; Expense Manager built with Jetpack Compose, Room SQLite, multi-account tracking, monthly budgets, and biometric lock." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Money Manager Expense &amp; Budget | B47 Tech" />
+    <meta name="twitter:description" content="100% Offline-First Personal Finance &amp; Expense Manager for Android by B47 Tech." />
+    <meta name="twitter:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- B47 Tech Design System & Styles -->
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Money Manager Expense & Budget",
+      "operatingSystem": "Android",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://b47tech.com/moneymanager/",
+      "image": "https://b47tech.com/assets/apps/money-manager/app-logo.png",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.b47tech.moneymanager",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "B47 Tech",
+        "url": "https://b47tech.com/"
+      },
+      "description": "100% Offline-First Personal Finance & Expense Manager with Jetpack Compose, multi-account tracking, category budgeting, PDF/CSV export, and biometric lock."
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <!-- ===================================================================
+           Header & Navigation
+           =================================================================== -->
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+
+        <div class="container header-container">
+          <a href="../index.html#home" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img
+                src="../assets/branding/B47_Developer_Icon_512x512.png"
+                alt="B47 Tech Logo"
+                class="brand-logo-img"
+                width="36"
+                height="36"
+              />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../index.html#featured" class="nav-link">Featured</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm header-cta"
+            >
+              <span>Google Play</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+
+            <label
+              for="mobile-nav-toggle"
+              class="mobile-toggle"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#featured" class="mobile-nav-link">Featured</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#about" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm mobile-cta"
+              >
+                <span>Get on Google Play</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+           Product Hero Header
+           =================================================================== -->
+      <section class="policy-hero">
+        <div class="container">
+          <a href="../index.html#apps" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back to B47 Tech Applications</span>
+          </a>
+
+          <div class="policy-hero-card">
+            <div class="policy-hero-identity">
+              <div class="policy-app-icon-frame">
+                <img
+                  src="../assets/apps/money-manager/app-logo.png"
+                  alt="Money Manager Expense &amp; Budget App Icon"
+                  class="policy-app-icon"
+                  width="72"
+                  height="72"
+                />
+              </div>
+
+              <div>
+                <div class="policy-badges-row">
+                  <span class="category-badge">Finance &amp; Productivity</span>
+                  <span class="status-badge production">
+                    <span class="status-dot"></span>
+                    Production on Play Store
+                  </span>
+                </div>
+
+                <h1 class="policy-title">Money Manager Expense &amp; Budget</h1>
+
+                <div class="policy-meta-row">
+                  <span>100% Offline-First Personal Finance &amp; Expense Manager</span>
+                  <span>·</span>
+                  <span>Package: <code>com.b47tech.moneymanager</code></span>
+                </div>
+
+                <p class="product-hero-desc">
+                  Money Manager Expense &amp; Budget is a modern, privacy-focused financial companion built on Jetpack Compose and Room SQLite. Record daily income and expenses, manage multi-account balances, establish disciplined monthly budgets, and export statements without any cloud synchronization or third-party tracking.
+                </p>
+
+                <div class="product-arch-row">
+                  <span class="arch-pill">100% Offline-First</span>
+                  <span class="arch-pill">Jetpack Compose</span>
+                  <span class="arch-pill">Room SQLite</span>
+                  <span class="arch-pill">Material 3</span>
+                  <span class="arch-pill">Biometric &amp; PIN Lock</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="policy-hero-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-playstore"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.37-.367-.61-.9-.61-1.493V3.307c0-.593.24-1.126.61-1.493z" fill="#00C1A6"/>
+                  <path d="M17.18 8.613L4.852 1.488c-.443-.257-.96-.34-1.243-.174L13.793 12l3.387-3.387z" fill="#00E676"/>
+                  <path d="M17.18 15.387L13.793 12 3.61 22.686c.282.166.8.083 1.243-.174l12.327-7.125z" fill="#FF334B"/>
+                  <path d="M21.26 10.963l-4.08-2.35-3.387 3.387 3.387 3.387 4.08-2.35c.987-.57.987-1.504 0-2.074z" fill="#FFD400"/>
+                </svg>
+                <span>Get on Google Play</span>
+              </a>
+              <a href="privacy-policy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+              <a href="terms.html" class="btn btn-outline btn-sm">Terms &amp; Conditions</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <!-- =================================================================
+             Features Grid
+             ================================================================= -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-tag accent">Core Capabilities</span>
+              <h2 class="section-title">Why Money Manager?</h2>
+              <p class="section-subtitle">
+                Purpose-built financial clarity with local-only SQLite persistence, instant analytics, and zero account walls.
+              </p>
+            </div>
+
+            <div class="product-features-grid">
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>100% Offline &amp; Device Private</h3>
+                <p>Zero external server dependencies. All transaction ledgers and financial balances remain strictly on your local device with no bank login required.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                  </svg>
+                </div>
+                <h3>Multi-Account Management</h3>
+                <p>Track balances across cash wallets, bank accounts, and savings vaults with seamless fund transfer logging.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" /><path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                  </svg>
+                </div>
+                <h3>Spending Analytics &amp; Categorization</h3>
+                <p>Visual breakdown charts and real-time category distribution help you identify spending trends and stay in control.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" />
+                  </svg>
+                </div>
+                <h3>Monthly Budget Tracking</h3>
+                <p>Set custom category limits with real-time progress indicators so you stay comfortably within your planned monthly targets.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </div>
+                <h3>Biometric &amp; PIN Protection</h3>
+                <p>Hardware-backed biometric fingerprint or face authentication with a fallback PIN lock for complete financial confidentiality.</p>
+              </div>
+
+              <div class="product-feature-card">
+                <div class="product-feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />
+                  </svg>
+                </div>
+                <h3>PDF &amp; CSV Statement Export</h3>
+                <p>Generate clean, paginated PDF transaction reports and CSV spreadsheet files for personalized date ranges and personal bookkeeping.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Verified Screenshots Gallery
+             ================================================================= -->
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-tag">Visual Tour</span>
+              <h2 class="section-title">Verified App Screenshots</h2>
+              <p class="section-subtitle">
+                Click any screen preview below to inspect full size with keyboard navigation.
+              </p>
+            </div>
+
+            <div class="product-screenshots-grid">
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="0" aria-label="View screenshot 1: Consolidated Dashboard">
+                <img src="../assets/apps/money-manager/01.jpg" alt="B47 Money Manager Dashboard" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Consolidated Dashboard</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="1" aria-label="View screenshot 2: Transaction Ledger">
+                <img src="../assets/apps/money-manager/02.jpg" alt="B47 Money Manager Transactions Filter" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Transaction Ledger</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="2" aria-label="View screenshot 3: Visual Analytics">
+                <img src="../assets/apps/money-manager/03.jpg" alt="B47 Money Manager Financial Analytics" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Visual Analytics</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="3" aria-label="View screenshot 4: Account Management">
+                <img src="../assets/apps/money-manager/04.jpg" alt="B47 Money Manager Multi-Accounts" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Account Management</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="4" aria-label="View screenshot 5: Monthly Budgets">
+                <img src="../assets/apps/money-manager/05.jpg" alt="B47 Money Manager Budgets" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Monthly Budgets</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-thumb-btn" data-shot-index="5" aria-label="View screenshot 6: Security &amp; Preferences">
+                <img src="../assets/apps/money-manager/06.jpg" alt="B47 Money Manager Preferences" class="screenshot-thumb-img" loading="lazy" />
+                <div class="screenshot-overlay">
+                  <svg class="overlay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span class="overlay-text">Security &amp; Preferences</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Support & Inquiries
+             ================================================================= -->
+        <section class="section">
+          <div class="container">
+            <div class="product-support-card">
+              <div class="product-support-info">
+                <span class="section-tag">Developer Support</span>
+                <h2>Support &amp; Inquiries</h2>
+                <p>
+                  Have feedback, need assistance with PDF/CSV exports or backups, or want to report a bug? Reach out directly to the developer or review our app documentation.
+                </p>
+              </div>
+
+              <div class="product-support-actions">
+                <div class="email-action-box">
+                  <code class="email-display">bharathsvri@gmail.com</code>
+                  <div class="email-btns-row">
+                    <a href="mailto:bharathsvri@gmail.com" class="btn btn-primary btn-sm">
+                      <span>Contact Support</span>
+                    </a>
+                    <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm" title="Copy email to clipboard">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      <span class="copy-label">Copy</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ===================================================================
+           Footer
+           =================================================================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">
+                &copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Money Manager Expense &amp; Budget. All rights reserved.
+              </p>
+              <span class="footer-tagline-sub">
+                <a href="privacy-policy.html" class="footer-nav-link">Privacy Policy</a> ·
+                <a href="terms.html" class="footer-nav-link">Terms &amp; Conditions</a> ·
+                <a href="mailto:bharathsvri@gmail.com" class="footer-nav-link">Contact Developer</a> ·
+                <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
+              </span>
+            </div>
+
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =====================================================================
+         Screenshot Lightbox Modal
+         ===================================================================== -->
+    <div id="screenshot-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span id="modal-counter" class="modal-counter">1 / 6</span>
+            <span id="modal-title" class="modal-title">Screenshot</span>
+          </div>
+          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close screenshot modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <button type="button" id="modal-prev-btn" class="modal-nav-btn prev" aria-label="Previous screenshot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="modal-image-wrapper">
+            <img id="modal-img" src="" alt="Application screenshot" class="modal-img" />
+          </div>
+
+          <button type="button" id="modal-next-btn" class="modal-nav-btn next" aria-label="Next screenshot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modal-caption-box" class="modal-caption">
+          <p id="modal-caption-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Inline Vanilla JS Helpers -->
+    <script>
+      (function () {
+        'use strict';
+
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        var header = document.getElementById('site-header');
+        function syncHeaderScroll() {
+          if (!header) return;
+          header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+
+        var navCheckbox = document.getElementById('mobile-nav-toggle');
+        var navLabel = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navCheckbox && navLabel) {
+          function syncNavAria() {
+            navLabel.setAttribute('aria-expanded', navCheckbox.checked ? 'true' : 'false');
+          }
+          navCheckbox.addEventListener('change', syncNavAria);
+          navLabel.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navCheckbox.checked = !navCheckbox.checked;
+              syncNavAria();
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link, .mobile-cta, .header-brand').forEach(function (el) {
+            el.addEventListener('click', function () {
+              if (navCheckbox.checked) {
+                navCheckbox.checked = false;
+                syncNavAria();
+              }
+            });
+          });
+        }
+
+        // Screenshot Lightbox
+        var SHOTS = [
+          { src: '../assets/apps/money-manager/01.jpg', alt: 'B47 Money Manager Dashboard', title: 'Consolidated Dashboard', caption: 'Total net worth, quick actions, account balances, and recent transaction records' },
+          { src: '../assets/apps/money-manager/02.jpg', alt: 'B47 Money Manager Transactions Filter', title: 'Transaction Ledger', caption: 'Filtering by month, type (expense, income, transfer), and live calculations' },
+          { src: '../assets/apps/money-manager/03.jpg', alt: 'B47 Money Manager Financial Analytics', title: 'Visual Analytics', caption: 'Categorized spending breakdown charts and distribution analytics' },
+          { src: '../assets/apps/money-manager/04.jpg', alt: 'B47 Money Manager Multi-Accounts', title: 'Account Management', caption: 'Cash wallets, bank accounts, and dedicated savings accounts' },
+          { src: '../assets/apps/money-manager/05.jpg', alt: 'B47 Money Manager Budgets', title: 'Monthly Budgets', caption: 'Category-level spending limits with progress indicators' },
+          { src: '../assets/apps/money-manager/06.jpg', alt: 'B47 Money Manager Preferences', title: 'Security & Preferences', caption: 'AMOLED dark mode, biometric fallback, and data export settings' }
+        ];
+
+        var modal = document.getElementById('screenshot-modal');
+        var modalImg = document.getElementById('modal-img');
+        var modalCounter = document.getElementById('modal-counter');
+        var modalTitle = document.getElementById('modal-title');
+        var modalCaptionBox = document.getElementById('modal-caption-box');
+        var modalCaptionText = document.getElementById('modal-caption-text');
+        var modalPrevBtn = document.getElementById('modal-prev-btn');
+        var modalNextBtn = document.getElementById('modal-next-btn');
+        var modalCloseBtn = document.getElementById('modal-close-btn');
+        var activeIndex = 0;
+
+        function renderShot() {
+          var item = SHOTS[activeIndex];
+          modalImg.src = item.src;
+          modalImg.alt = item.alt;
+          modalCounter.textContent = (activeIndex + 1) + ' / ' + SHOTS.length;
+          modalTitle.textContent = item.title;
+          modalCaptionText.textContent = item.caption;
+          modalCaptionBox.hidden = !item.caption;
+          modalPrevBtn.hidden = activeIndex <= 0;
+          modalNextBtn.hidden = activeIndex >= SHOTS.length - 1;
+        }
+
+        function openModal(idx) {
+          activeIndex = Math.max(0, Math.min(idx || 0, SHOTS.length - 1));
+          renderShot();
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-shot-index]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openModal(parseInt(btn.getAttribute('data-shot-index') || '0', 10));
+          });
+        });
+
+        modalPrevBtn.addEventListener('click', function () {
+          if (activeIndex > 0) { activeIndex -= 1; renderShot(); }
+        });
+        modalNextBtn.addEventListener('click', function () {
+          if (activeIndex < SHOTS.length - 1) { activeIndex += 1; renderShot(); }
+        });
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (modal.classList.contains('open')) {
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && activeIndex > 0) { activeIndex -= 1; renderShot(); }
+            if (e.key === 'ArrowRight' && activeIndex < SHOTS.length - 1) { activeIndex += 1; renderShot(); }
+            return;
+          }
+          if (e.key === 'Escape' && navCheckbox && navCheckbox.checked) {
+            navCheckbox.checked = false;
+            if (navLabel) navLabel.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Copy Email
+        var copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn && navigator.clipboard) {
+          var labelEl = copyBtn.querySelector('.copy-label');
+          var timer;
+          copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText('bharathsvri@gmail.com').then(function () {
+              if (labelEl) labelEl.textContent = 'Copied!';
+              clearTimeout(timer);
+              timer = setTimeout(function () {
+                if (labelEl) labelEl.textContent = 'Copy';
+              }, 2500);
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
