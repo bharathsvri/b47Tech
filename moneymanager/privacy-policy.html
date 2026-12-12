@@ -1,162 +1,432 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - B47 Money Manager</title>
-    <style>
-        :root {
-            --primary: #1e88e5;
-            --primary-dark: #1565c0;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text);
-            background-color: var(--bg);
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 32px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-        }
-        h1 {
-            color: var(--primary-dark);
-            margin-bottom: 8px;
-            font-size: 2rem;
-        }
-        .meta {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border);
-        }
-        h2 {
-            color: var(--primary);
-            margin-top: 32px;
-            font-size: 1.35rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-        }
-        h3 {
-            font-size: 1.1rem;
-            color: var(--text);
-            margin-top: 20px;
-        }
-        ul {
-            padding-left: 24px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .highlight-box {
-            background: #eff6ff;
-            border-left: 4px solid var(--primary);
-            padding: 16px 20px;
-            border-radius: 0 8px 8px 0;
-            margin: 20px 0;
-        }
-        .highlight-box p {
-            margin: 0;
-            font-weight: 500;
-            color: #1e40af;
-        }
-        a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <div class="meta">
-            <strong>B47 Money Manager</strong> | Last Updated: September 1, 2026<br>
-            Developer: <strong>B47 Tech</strong> | Contact: <a href="mailto:bharathsvri@gmail.com">bharathsvri@gmail.com</a>
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Primary Branding & SEO Meta Tags -->
+    <title>Privacy Policy — Money Manager Expense &amp; Budget | B47 Tech</title>
+    <meta name="description" content="Official Privacy Policy for Money Manager Expense &amp; Budget (com.b47tech.moneymanager) by B47 Tech — 100% offline-first local storage, zero cloud servers, biometric lock, and AdMob disclosure." />
+    <meta name="author" content="B47 Tech" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://b47tech.com/moneymanager/privacy-policy.html" />
+
+    <!-- Cross-Browser Theme & Mobile UI -->
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/moneymanager/privacy-policy.html" />
+    <meta property="og:title" content="Privacy Policy — Money Manager Expense &amp; Budget | B47 Tech" />
+    <meta property="og:description" content="100% Offline-First &amp; Private: all financial accounts, transactions, balances, and budgets stay strictly on your device." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Privacy Policy — Money Manager Expense &amp; Budget | B47 Tech" />
+    <meta name="twitter:description" content="Official Privacy Policy for Money Manager Expense &amp; Budget by B47 Tech." />
+    <meta name="twitter:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- B47 Tech Design System & Styles -->
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <!-- ===================================================================
+           Header & Navigation
+           =================================================================== -->
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+
+        <div class="container header-container">
+          <a href="../index.html#home" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img
+                src="../assets/branding/B47_Developer_Icon_512x512.png"
+                alt="B47 Tech Logo"
+                class="brand-logo-img"
+                width="36"
+                height="36"
+              />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./index.html" class="nav-link">Money Manager</a></li>
+              <li class="nav-item"><a href="./terms.html" class="nav-link">Terms</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm header-cta"
+            >
+              <span>Google Play</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+
+            <label
+              for="mobile-nav-toggle"
+              class="mobile-toggle"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
         </div>
 
-        <div class="highlight-box">
-            <p>🔒 100% Offline-First & Private: All your financial accounts, transactions, balances, and budgets are stored exclusively on your device's local encrypted storage. We do NOT run cloud servers and never collect, transmit, or sell your personal financial data.</p>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./index.html" class="mobile-nav-link">Money Manager</a></li>
+              <li class="mobile-nav-item"><a href="./terms.html" class="mobile-nav-link">Terms &amp; Conditions</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm mobile-cta"
+              >
+                <span>Get on Google Play</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
+          </nav>
         </div>
+      </header>
 
-        <h2>1. Overview</h2>
-        <p>B47 Money Manager is built with privacy as its primary foundation. The app functions entirely offline without requiring you to create an account, log in with an email, or connect your bank credentials.</p>
+      <!-- ===================================================================
+           Policy Hero Header
+           =================================================================== -->
+      <section class="policy-hero">
+        <div class="container">
+          <a href="./index.html" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back to Money Manager Overview</span>
+          </a>
 
-        <h2>2. Data Collection and Storage</h2>
-        <h3>A. Financial Records (Stored Locally Only)</h3>
-        <p>All data entered into B47 Money Manager (including account balances, transaction records, categories, budget limits, debt/loan ledgers, and savings goals) resides entirely on your device's local storage.</p>
-        <ul>
-            <li>No user account registration is required.</li>
-            <li>No financial information is ever transmitted to our servers or any third-party analytics provider.</li>
-        </ul>
+          <div class="policy-hero-card">
+            <div class="policy-hero-identity">
+              <div class="policy-app-icon-frame">
+                <img
+                  src="../assets/apps/money-manager/app-logo.png"
+                  alt="Money Manager Expense &amp; Budget App Icon"
+                  class="policy-app-icon"
+                  width="72"
+                  height="72"
+                />
+              </div>
 
-        <h3>B. Sensitive Financial Credentials (Zero Access)</h3>
-        <p>B47 Money Manager never requests, accesses, or stores:</p>
-        <ul>
-            <li>Bank account passwords or NetBanking credentials</li>
-            <li>Credit / Debit card numbers or CVVs</li>
-            <li>UPI PINs, ATM PINs, or One-Time Passwords (OTPs)</li>
-        </ul>
+              <div>
+                <div class="policy-badges-row">
+                  <span class="category-badge">Privacy Policy</span>
+                  <span class="status-badge production">
+                    <span class="status-dot"></span>
+                    100% Offline-First
+                  </span>
+                </div>
 
-        <h3>C. Biometric and PIN Security</h3>
-        <p>If you enable App Lock with PIN or Biometrics (Fingerprint / Face Unlock):</p>
-        <ul>
-            <li>Your PIN is hashed locally using cryptographic SHA-256 with salt.</li>
-            <li>Biometric authentication is handled strictly by the Android OS Secure Element. Biometric keys never leave the hardware security module.</li>
-        </ul>
+                <h1 class="policy-title">Money Manager — Privacy Policy</h1>
 
-        <h2>3. Third-Party Services (Google AdMob)</h2>
-        <p>To support the free version of the application, we display non-intrusive advertisements using <strong>Google Mobile Ads SDK (AdMob)</strong>.</p>
-        <ul>
-            <li>Google AdMob may collect device identifiers (such as Google Advertising ID / IDFA) and crash diagnostics to serve ads and prevent fraudulent traffic in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-            <li>Your financial records, budgets, and transactions are never shared with Google or advertisers.</li>
-            <li>Users can upgrade to the ad-free Pro version at any time.</li>
-        </ul>
+                <div class="policy-meta-row">
+                  <span>Package: <code>com.b47tech.moneymanager</code></span>
+                  <span>·</span>
+                  <span>Last Updated: <strong style="color: var(--text-primary);">September 1, 2026</strong></span>
+                </div>
+              </div>
+            </div>
 
-        <h2>4. Exported Statements & Backups</h2>
-        <p>When you export PDF financial statements, CSV spreadsheets, or JSON database backups, the files are generated directly on your device. File sharing is handled via standard Android Storage Access Framework, giving you complete control over your files.</p>
+            <div class="policy-hero-actions">
+              <a href="./terms.html" class="btn btn-secondary btn-sm">Terms &amp; Conditions</a>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-playstore btn-sm"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.37-.367-.61-.9-.61-1.493V3.307c0-.593.24-1.126.61-1.493z" fill="#00C1A6"/>
+                  <path d="M17.18 8.613L4.852 1.488c-.443-.257-.96-.34-1.243-.174L13.793 12l3.387-3.387z" fill="#00E676"/>
+                  <path d="M17.18 15.387L13.793 12 3.61 22.686c.282.166.8.083 1.243-.174l12.327-7.125z" fill="#FF334B"/>
+                  <path d="M21.26 10.963l-4.08-2.35-3.387 3.387 3.387 3.387 4.08-2.35c.987-.57.987-1.504 0-2.074z" fill="#FFD400"/>
+                </svg>
+                <span>Google Play</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <h2>5. Permissions Used</h2>
-        <ul>
-            <li><strong>POST_NOTIFICATIONS</strong>: Optional permission used solely to deliver local daily logging reminders configured by you.</li>
-            <li><strong>USE_BIOMETRIC / USE_FINGERPRINT</strong>: Optional permission for the local App Lock feature.</li>
-            <li><strong>INTERNET / ACCESS_NETWORK_STATE</strong>: Used strictly for loading AdMob advertisements.</li>
-        </ul>
+      <!-- ===================================================================
+           Policy Body Content
+           =================================================================== -->
+      <main class="policy-main">
+        <div class="container">
+          <div class="policy-layout">
+            <div class="policy-summary-card">
+              <strong>100% Offline-First &amp; Private:</strong>
+              All your financial accounts, transactions, balances, and budgets in <strong>Money Manager Expense &amp; Budget</strong> (B47 Money Manager) are stored exclusively on your device's local storage. We do <strong>not</strong> operate cloud servers and never collect, transmit, or sell your personal financial data.
+            </div>
 
-        <h2>6. Data Deletion</h2>
-        <p>Because your data is stored locally, you can permanently erase all your data at any time by clearing the app data in Android Settings (Settings &gt; Apps &gt; B47 Money Manager &gt; Storage &gt; Clear Data) or by uninstalling the app.</p>
+            <nav class="policy-toc" aria-label="Privacy Policy Sections">
+              <div class="policy-toc-title">Policy Sections</div>
+              <div class="policy-toc-links">
+                <a href="#s1" class="policy-toc-link">1. Overview</a>
+                <a href="#s2" class="policy-toc-link">2. Data Collection &amp; Storage</a>
+                <a href="#s3" class="policy-toc-link">3. Third-Party Services (AdMob)</a>
+                <a href="#s4" class="policy-toc-link">4. Exported Statements &amp; Backups</a>
+                <a href="#s5" class="policy-toc-link">5. Permissions Used</a>
+                <a href="#s6" class="policy-toc-link">6. Data Deletion</a>
+                <a href="#s7" class="policy-toc-link">7. Contact Us</a>
+              </div>
+            </nav>
 
-        <h2>7. Contact Us</h2>
-        <p>If you have any questions or feedback regarding this Privacy Policy, please contact the developer at:</p>
-        <p>
-            <strong>Developer:</strong> B47 Tech<br>
-            <strong>Email:</strong> <a href="mailto:bharathsvri@gmail.com">bharathsvri@gmail.com</a>
-        </p>
+            <!-- Section 1 -->
+            <section id="s1" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">01</span>
+                <span>Overview</span>
+              </h2>
+              <p>
+                <strong>Money Manager Expense &amp; Budget</strong> (also known as <strong>B47 Money Manager</strong>, package <code>com.b47tech.moneymanager</code>) is built by <strong>B47 Tech</strong> with privacy as its primary foundation. The app functions entirely offline without requiring you to create an account, log in with an email, or connect your bank credentials.
+              </p>
+            </section>
 
-        <footer>
-            &copy; 2026 B47 Tech. All rights reserved.
-        </footer>
+            <!-- Section 2 -->
+            <section id="s2" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">02</span>
+                <span>Data Collection and Storage</span>
+              </h2>
+
+              <h3 class="policy-subheading">A. Financial Records (Stored Locally Only)</h3>
+              <p>
+                All data entered into Money Manager (including account balances, transaction records, categories, budget limits, debt/loan ledgers, and savings goals) resides entirely on your device's local storage (Room SQLite).
+              </p>
+              <ul class="policy-list">
+                <li>No user account registration is required.</li>
+                <li>No financial information is ever transmitted to our servers or any third-party analytics provider.</li>
+              </ul>
+
+              <h3 class="policy-subheading">B. Sensitive Financial Credentials (Zero Access)</h3>
+              <p>Money Manager never requests, accesses, or stores:</p>
+              <ul class="policy-list">
+                <li>Bank account passwords or NetBanking credentials</li>
+                <li>Credit / Debit card numbers or CVVs</li>
+                <li>UPI PINs, ATM PINs, or One-Time Passwords (OTPs)</li>
+              </ul>
+
+              <h3 class="policy-subheading">C. Biometric and PIN Security</h3>
+              <p>If you enable App Lock with PIN or Biometrics (Fingerprint / Face Unlock):</p>
+              <ul class="policy-list">
+                <li>Your PIN is hashed locally using cryptographic SHA-256 with salt.</li>
+                <li>Biometric authentication is handled strictly by the Android OS Secure Element. Biometric keys never leave the hardware security module.</li>
+              </ul>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="s3" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">03</span>
+                <span>Third-Party Services (Google AdMob)</span>
+              </h2>
+              <p>
+                To support the free version of the application, we display non-intrusive advertisements using <strong>Google Mobile Ads SDK (AdMob)</strong>.
+              </p>
+              <ul class="policy-list">
+                <li>
+                  Google AdMob may collect device identifiers (such as Google Advertising ID) and diagnostics to serve ads and prevent fraudulent traffic in accordance with
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>
+                  and
+                  <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">AdMob Privacy Information</a>.
+                </li>
+                <li>Your financial records, budgets, and transactions are never shared with Google or advertisers.</li>
+                <li>Users can upgrade to the ad-free Pro version at any time, or manage ad personalization in Android device / Google Account settings.</li>
+              </ul>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="s4" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">04</span>
+                <span>Exported Statements &amp; Backups</span>
+              </h2>
+              <p>
+                When you export PDF financial statements, CSV spreadsheets, or JSON database backups, the files are generated directly on your device. File saving and sharing are handled via the standard Android Storage Access Framework, giving you complete control over your files.
+              </p>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="s5" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">05</span>
+                <span>Permissions Used</span>
+              </h2>
+              <ul class="policy-list">
+                <li>
+                  <strong>POST_NOTIFICATIONS</strong>: Optional permission used solely to deliver local daily logging reminders configured by you.
+                </li>
+                <li>
+                  <strong>USE_BIOMETRIC / USE_FINGERPRINT</strong>: Optional permission for the local App Lock feature.
+                </li>
+                <li>
+                  <strong>INTERNET / ACCESS_NETWORK_STATE</strong>: Used strictly for loading AdMob advertisements and Google Play billing/verification.
+                </li>
+              </ul>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="s6" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">06</span>
+                <span>Data Deletion</span>
+              </h2>
+              <p>
+                Because your data is stored locally, you can permanently erase all your records at any time by clearing the app data in Android Settings (<strong>Settings &gt; Apps &gt; Money Manager &gt; Storage &gt; Clear Data</strong>) or by uninstalling the app.
+              </p>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="s7" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">07</span>
+                <span>Contact Us</span>
+              </h2>
+              <p>If you have any questions or feedback regarding this Privacy Policy, please contact the developer:</p>
+              <div class="policy-contact-box">
+                <div class="policy-contact-details">
+                  <strong>B47 Tech · Bharath Pandi</strong>
+                  <span>Email: <a href="mailto:bharathsvri@gmail.com">bharathsvri@gmail.com</a></span>
+                  <span>Website: <a href="https://b47tech.com/moneymanager/">https://b47tech.com/moneymanager/</a></span>
+                </div>
+                <a href="mailto:bharathsvri@gmail.com" class="btn btn-primary btn-sm">
+                  <span>Send Privacy Email</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===================================================================
+           Footer
+           =================================================================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">
+                &copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Money Manager Expense &amp; Budget. All rights reserved.
+              </p>
+              <span class="footer-tagline-sub">
+                <a href="./index.html" class="footer-nav-link">App Overview</a> ·
+                <a href="./terms.html" class="footer-nav-link">Terms &amp; Conditions</a> ·
+                <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
+              </span>
+            </div>
+
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
-</body>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        var header = document.getElementById('site-header');
+        function syncHeaderScroll() {
+          if (!header) return;
+          header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+
+        var navCheckbox = document.getElementById('mobile-nav-toggle');
+        var navLabel = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navCheckbox && navLabel) {
+          function syncNavAria() {
+            navLabel.setAttribute('aria-expanded', navCheckbox.checked ? 'true' : 'false');
+          }
+          navCheckbox.addEventListener('change', syncNavAria);
+          navLabel.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navCheckbox.checked = !navCheckbox.checked;
+              syncNavAria();
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link, .mobile-cta, .header-brand').forEach(function (el) {
+            el.addEventListener('click', function () {
+              if (navCheckbox.checked) {
+                navCheckbox.checked = false;
+                syncNavAria();
+              }
+            });
+          });
+          window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navCheckbox.checked) {
+              navCheckbox.checked = false;
+              syncNavAria();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>

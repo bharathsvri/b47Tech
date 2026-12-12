@@ -2851,6 +2851,18 @@ button {
   color: var(--secondary-light);
 }
 
+.policy-subheading {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secondary-light);
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.policy-subheading:first-of-type {
+  margin-top: 8px;
+}
+
 .policy-list {
   list-style: none;
   display: flex;

@@ -1,109 +1,393 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms & Conditions - B47 Money Manager</title>
-    <style>
-        :root {
-            --primary: #1e88e5;
-            --primary-dark: #1565c0;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text);
-            background-color: var(--bg);
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 32px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-        }
-        h1 {
-            color: var(--primary-dark);
-            margin-bottom: 8px;
-            font-size: 2rem;
-        }
-        .meta {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border);
-        }
-        h2 {
-            color: var(--primary);
-            margin-top: 32px;
-            font-size: 1.35rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-        }
-        ul {
-            padding-left: 24px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Terms & Conditions</h1>
-        <div class="meta">
-            <strong>B47 Money Manager</strong> | Last Updated: September 1, 2026<br>
-            Developer: <strong>B47 Tech</strong> | Contact: <a href="mailto:bharathsvri@gmail.com">bharathsvri@gmail.com</a>
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Primary Branding & SEO Meta Tags -->
+    <title>Terms &amp; Conditions — Money Manager Expense &amp; Budget | B47 Tech</title>
+    <meta name="description" content="Terms &amp; Conditions for Money Manager Expense &amp; Budget (com.b47tech.moneymanager) by B47 Tech — license, offline data ownership, financial advice disclaimer, and Pro upgrade." />
+    <meta name="author" content="B47 Tech" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://b47tech.com/moneymanager/terms.html" />
+
+    <!-- Cross-Browser Theme & Mobile UI -->
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/moneymanager/terms.html" />
+    <meta property="og:title" content="Terms &amp; Conditions — Money Manager Expense &amp; Budget | B47 Tech" />
+    <meta property="og:description" content="License, offline ownership, and usage terms for Money Manager Expense &amp; Budget by B47 Tech." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Terms &amp; Conditions — Money Manager Expense &amp; Budget | B47 Tech" />
+    <meta name="twitter:description" content="Terms &amp; Conditions for Money Manager Expense &amp; Budget by B47 Tech." />
+    <meta name="twitter:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- B47 Tech Design System & Styles -->
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <!-- ===================================================================
+           Header & Navigation
+           =================================================================== -->
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+
+        <div class="container header-container">
+          <a href="../index.html#home" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img
+                src="../assets/branding/B47_Developer_Icon_512x512.png"
+                alt="B47 Tech Logo"
+                class="brand-logo-img"
+                width="36"
+                height="36"
+              />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./index.html" class="nav-link">Money Manager</a></li>
+              <li class="nav-item"><a href="./privacy-policy.html" class="nav-link">Privacy Policy</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm header-cta"
+            >
+              <span>Google Play</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+
+            <label
+              for="mobile-nav-toggle"
+              class="mobile-toggle"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
         </div>
 
-        <h2>1. Acceptance of Terms</h2>
-        <p>By downloading, installing, or using <strong>B47 Money Manager</strong>, you agree to be bound by these Terms & Conditions. If you do not agree to these terms, please do not use the application.</p>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./index.html" class="mobile-nav-link">Money Manager</a></li>
+              <li class="mobile-nav-item"><a href="./privacy-policy.html" class="mobile-nav-link">Privacy Policy</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm mobile-cta"
+              >
+                <span>Get on Google Play</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
 
-        <h2>2. Use License & Offline Ownership</h2>
-        <p>B47 Money Manager is granted to you under a personal, non-exclusive, non-transferable, revocable license for personal personal finance management.</p>
-        <ul>
-            <li>You maintain 100% ownership of all financial data entered into the application.</li>
-            <li>Since all records are stored locally on your device, you are responsible for maintaining your own backups (using the in-app JSON or CSV backup utilities).</li>
-        </ul>
+      <!-- ===================================================================
+           Terms Hero Header
+           =================================================================== -->
+      <section class="policy-hero">
+        <div class="container">
+          <a href="./index.html" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back to Money Manager Overview</span>
+          </a>
 
-        <h2>3. Disclaimer of Financial Advice</h2>
-        <p>B47 Money Manager is a personal finance bookkeeping and calculation tool. It does not provide certified financial, accounting, legal, or investment advice. Any financial decisions made based on reports or data from this application are at your sole discretion.</p>
+          <div class="policy-hero-card">
+            <div class="policy-hero-identity">
+              <div class="policy-app-icon-frame">
+                <img
+                  src="../assets/apps/money-manager/app-logo.png"
+                  alt="Money Manager Expense &amp; Budget App Icon"
+                  class="policy-app-icon"
+                  width="72"
+                  height="72"
+                />
+              </div>
 
-        <h2>4. In-App Purchases & Monetization</h2>
-        <p>The app offers free functionality supported by Google AdMob advertisements. Users may optionally purchase the Pro upgrade via Google Play In-App Billing to remove advertisements. Purchases are processed through Google Play according to Google Play Terms of Service.</p>
+              <div>
+                <div class="policy-badges-row">
+                  <span class="category-badge">Terms &amp; Conditions</span>
+                  <span class="status-badge production">
+                    <span class="status-dot"></span>
+                    Google Play Release
+                  </span>
+                </div>
 
-        <h2>5. Limitation of Liability</h2>
-        <p>In no event shall B47 Tech or its developer be liable for any indirect, incidental, or consequential damages resulting from device loss, hardware failure, or failure to maintain backups of your local data.</p>
+                <h1 class="policy-title">Money Manager — Terms &amp; Conditions</h1>
 
-        <h2>6. Contact</h2>
-        <p>For questions or support regarding these Terms, contact <a href="mailto:bharathsvri@gmail.com">bharathsvri@gmail.com</a>.</p>
+                <div class="policy-meta-row">
+                  <span>Package: <code>com.b47tech.moneymanager</code></span>
+                  <span>·</span>
+                  <span>Last Updated: <strong style="color: var(--text-primary);">September 1, 2026</strong></span>
+                </div>
+              </div>
+            </div>
 
-        <footer>
-            &copy; 2026 B47 Tech. All rights reserved.
-        </footer>
+            <div class="policy-hero-actions">
+              <a href="./privacy-policy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.b47tech.moneymanager"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-playstore btn-sm"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.37-.367-.61-.9-.61-1.493V3.307c0-.593.24-1.126.61-1.493z" fill="#00C1A6"/>
+                  <path d="M17.18 8.613L4.852 1.488c-.443-.257-.96-.34-1.243-.174L13.793 12l3.387-3.387z" fill="#00E676"/>
+                  <path d="M17.18 15.387L13.793 12 3.61 22.686c.282.166.8.083 1.243-.174l12.327-7.125z" fill="#FF334B"/>
+                  <path d="M21.26 10.963l-4.08-2.35-3.387 3.387 3.387 3.387 4.08-2.35c.987-.57.987-1.504 0-2.074z" fill="#FFD400"/>
+                </svg>
+                <span>Google Play</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Terms Body Content
+           =================================================================== -->
+      <main class="policy-main">
+        <div class="container">
+          <div class="policy-layout">
+            <nav class="policy-toc" aria-label="Terms Sections">
+              <div class="policy-toc-title">Terms Sections</div>
+              <div class="policy-toc-links">
+                <a href="#t1" class="policy-toc-link">1. Acceptance of Terms</a>
+                <a href="#t2" class="policy-toc-link">2. License &amp; Offline Ownership</a>
+                <a href="#t3" class="policy-toc-link">3. Financial Advice Disclaimer</a>
+                <a href="#t4" class="policy-toc-link">4. In-App Purchases &amp; Ads</a>
+                <a href="#t5" class="policy-toc-link">5. Limitation of Liability</a>
+                <a href="#t6" class="policy-toc-link">6. Changes to Terms</a>
+                <a href="#t7" class="policy-toc-link">7. Contact</a>
+              </div>
+            </nav>
+
+            <!-- Section 1 -->
+            <section id="t1" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">01</span>
+                <span>Acceptance of Terms</span>
+              </h2>
+              <p>
+                By downloading, installing, or using <strong>Money Manager Expense &amp; Budget</strong> (also known as <strong>B47 Money Manager</strong>, package <code>com.b47tech.moneymanager</code>), you agree to be bound by these Terms &amp; Conditions and our <a href="./privacy-policy.html">Privacy Policy</a>. If you do not agree to these terms, please do not use the application.
+              </p>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="t2" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">02</span>
+                <span>Use License &amp; Offline Ownership</span>
+              </h2>
+              <p>
+                Money Manager is granted to you under a personal, non-exclusive, non-transferable, revocable license for personal finance management.
+              </p>
+              <ul class="policy-list">
+                <li>You maintain 100% ownership of all financial data entered into the application.</li>
+                <li>Since all records are stored locally on your device, you are responsible for maintaining your own backups (using the in-app JSON or CSV backup and export utilities).</li>
+              </ul>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="t3" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">03</span>
+                <span>Disclaimer of Financial Advice</span>
+              </h2>
+              <p>
+                Money Manager is a personal finance bookkeeping and calculation tool. It does not provide certified financial, accounting, tax, legal, or investment advice. Any financial decisions made based on reports, analytics, or data from this application are at your sole discretion.
+              </p>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="t4" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">04</span>
+                <span>In-App Purchases &amp; Monetization</span>
+              </h2>
+              <p>
+                The app offers free functionality supported by Google AdMob advertisements. Users may optionally purchase the Pro upgrade via Google Play In-App Billing to remove advertisements. Purchases and refunds are processed through Google Play according to the
+                <a href="https://play.google.com/intl/en_us/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play Terms of Service</a>.
+              </p>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="t5" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">05</span>
+                <span>Limitation of Liability</span>
+              </h2>
+              <p>
+                In no event shall B47 Tech or its developer be liable for any indirect, incidental, or consequential damages resulting from device loss, hardware failure, accidental deletion, or failure to maintain backups of your local data.
+              </p>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="t6" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">06</span>
+                <span>Changes to These Terms</span>
+              </h2>
+              <p>
+                We may update these Terms &amp; Conditions from time to time to reflect app updates or legal requirements. Updated terms will be published on this page with an updated revision date.
+              </p>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="t7" class="policy-section-card">
+              <h2 class="policy-section-heading">
+                <span class="policy-section-num">07</span>
+                <span>Contact</span>
+              </h2>
+              <p>For questions or support regarding these Terms, reach out directly:</p>
+              <div class="policy-contact-box">
+                <div class="policy-contact-details">
+                  <strong>B47 Tech · Bharath Pandi</strong>
+                  <span>Email: <a href="mailto:bharathsvri@gmail.com">bharathsvri@gmail.com</a></span>
+                  <span>Website: <a href="https://b47tech.com/moneymanager/">https://b47tech.com/moneymanager/</a></span>
+                </div>
+                <a href="mailto:bharathsvri@gmail.com" class="btn btn-primary btn-sm">
+                  <span>Contact Support</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===================================================================
+           Footer
+           =================================================================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">
+                &copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Money Manager Expense &amp; Budget. All rights reserved.
+              </p>
+              <span class="footer-tagline-sub">
+                <a href="./index.html" class="footer-nav-link">App Overview</a> ·
+                <a href="./privacy-policy.html" class="footer-nav-link">Privacy Policy</a> ·
+                <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
+              </span>
+            </div>
+
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
-</body>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        var header = document.getElementById('site-header');
+        function syncHeaderScroll() {
+          if (!header) return;
+          header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+
+        var navCheckbox = document.getElementById('mobile-nav-toggle');
+        var navLabel = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navCheckbox && navLabel) {
+          function syncNavAria() {
+            navLabel.setAttribute('aria-expanded', navCheckbox.checked ? 'true' : 'false');
+          }
+          navCheckbox.addEventListener('change', syncNavAria);
+          navLabel.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navCheckbox.checked = !navCheckbox.checked;
+              syncNavAria();
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link, .mobile-cta, .header-brand').forEach(function (el) {
+            el.addEventListener('click', function () {
+              if (navCheckbox.checked) {
+                navCheckbox.checked = false;
+                syncNavAria();
+              }
+            });
+          });
+          window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navCheckbox.checked) {
+              navCheckbox.checked = false;
+              syncNavAria();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
