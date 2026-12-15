@@ -6,7 +6,7 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://b47tech.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -42,9 +42,13 @@
   </url>
   <url>
     <loc>https://b47tech.com/moneymanager/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/money-manager/app-logo.png</image:loc>
+      <image:title>Money Manager Expense &amp; Budget</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://b47tech.com/moneymanager/privacy-policy.html</loc>
@@ -60,9 +64,13 @@
   </url>
   <url>
     <loc>https://b47tech.com/distancealarm/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/distance-alarm/app-logo.png</image:loc>
+      <image:title>Distance Alarm</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://b47tech.com/distancealarm/privacy-policy.html</loc>
@@ -78,9 +86,13 @@
   </url>
   <url>
     <loc>https://b47tech.com/cricketscore/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://b47tech.com/assets/apps/cricket-score/app-logo.png</image:loc>
+      <image:title>Cricket Score – Match Tracker</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://b47tech.com/cricketscore/privacy-policy.html</loc>
