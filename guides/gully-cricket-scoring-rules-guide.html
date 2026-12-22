@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Local &amp; Box Cricket Scoring Rules: Wides, No-Balls &amp; Run Rate Guide | B47 Tech</title>
+    <meta name="description" content="Complete guide to scoring local, gully, and box cricket matches: legal vs extra deliveries, wides, no-balls, free hits, run rate math, strike rate, and clean undo workflows." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/gully-cricket-scoring-rules-guide.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/gully-cricket-scoring-rules-guide.html" />
+    <meta property="og:title" content="Local &amp; Box Cricket Scoring Rules: Wides, No-Balls &amp; Run Rate Guide" />
+    <meta property="og:description" content="Practical scoring checklist and formulas for grassroots, tennis-ball, and club cricket match organizers." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/cricket-score/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Local & Box Cricket Scoring Rules: Wides, No-Balls & Run Rate Guide",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://b47tech.com/guides/gully-cricket-scoring-rules-guide.html",
+      "image": "https://b47tech.com/assets/apps/cricket-score/app-logo.png"
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../cricketscore/" class="btn btn-outline btn-sm header-cta">Cricket Score</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">Sports &amp; Rules</span>
+              <h1 class="article-title">Local &amp; Box Cricket Scoring Rules: Wides, No-Balls, Run Rate &amp; Undo Guide</h1>
+              <p class="article-lead">
+                Weekend cricket matches rarely stall because of bad batting—they stall because two teams disagree on whether a wide counts as a re-ball or how required run rate works in a 7-over chase. Here is a crisp rule reference you can agree on before the toss.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 22, 2026</span>
+                <span>·</span>
+                <span>7 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <h2>1. Lock Four House Rules Before the Toss</h2>
+              <p>
+                Local tournaments and gully games blend standard MCC rules with time-saving variations. Spend 60 seconds before the first ball confirming these four toggles so nobody argues mid-chase:
+              </p>
+              <ul>
+                <li><strong>Re-ball on Wides &amp; No-Balls:</strong> Do extras require an extra delivery to finish the 6-ball over, or do fast-track box tournaments award 1–2 penalty runs without re-bowling?</li>
+                <li><strong>Free Hit Policy:</strong> Standard white-ball rule grants a free hit after every no-ball (batters can only be run out, hit the ball twice, or obstruct the field). Many casual tennis-ball games restrict free hits to front-foot no-balls only.</li>
+                <li><strong>Byes &amp; Leg-Byes:</strong> Are byes and leg-byes live, or disabled (common in indoor/turf matches)?</li>
+                <li><strong>Last-Man Standing / Team Size:</strong> In 6-a-side or 8-a-side matches, confirm whether the final batter may continue alone with a runner.</li>
+              </ul>
+
+              <h2>2. How Extras Affect Overs, Batter Stats &amp; Bowler Figures</h2>
+              <p>
+                Even experienced players mix up which stats update on each type of delivery. Use this quick reference table when reviewing a scorecard:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Counts as Legal Ball?</th>
+                      <th>Adds Runs to Batter?</th>
+                      <th>Charged to Bowler?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Wide (WD)</strong></td>
+                      <td>No (usually re-bowled)</td>
+                      <td>No</td>
+                      <td>Yes (+1 penalty + any runs run)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>No-Ball (NB)</strong></td>
+                      <td>No (usually re-bowled)</td>
+                      <td>Yes, if struck by bat</td>
+                      <td>Yes (+1 penalty + runs off bat)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Bye (B) / Leg-Bye (LB)</strong></td>
+                      <td>Yes</td>
+                      <td>No</td>
+                      <td>No (team total only)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Run Out on Wide</strong></td>
+                      <td>No</td>
+                      <td>No</td>
+                      <td>Penalty run charged; wicket goes to team</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>3. Understanding Run Rate &amp; Required Run Rate Math</h2>
+              <p>
+                In cricket, an over shown as <code>4.3</code> does <strong>not</strong> mean 4.30 in base-10 decimals—it means 4 completed overs plus 3 legal balls (4.5 overs!). Converting overs to total balls before dividing prevents confusing mid-match errors.
+              </p>
+              <pre><code>Current Run Rate (CRR)  = Total Runs / (Total Legal Balls / 6)
+Required Run Rate (RRR) = Runs Needed / (Legal Balls Remaining / 6)
+Strike Rate (SR)        = (Batter Runs / Balls Faced) × 100
+Bowling Economy (ECON)  = Runs Conceded / (Legal Balls Bowled / 6)</code></pre>
+              <p>
+                For example, if a chasing team sits at <strong>52/2 after 4.3 overs</strong> in an 8-over match (48 legal balls), they have faced <code>27</code> legal balls (4.5 overs), so their CRR is <code>52 / 4.5 = 11.56</code>. If the target is <strong>85</strong>, they need <code>33</code> runs from <code>21</code> remaining balls (3.5 overs), giving an RRR of <code>33 / 3.5 = 9.43</code>.
+              </p>
+
+              <h2>4. Why Instant Undo Matters More Than Fancy Graphics</h2>
+              <p>
+                In fast-paced box cricket, balls are delivered every 10–15 seconds. Scorers inevitably tap <code>4</code> instead of <code>6</code>, forget to toggle a wide before tapping runs, or record the wrong dismissed batter. Paper notebooks get messy fast when lines are crossed out under sunlight or floodlights.
+              </p>
+              <div class="article-callout">
+                <p><strong>Scoring habit:</strong> Record every delivery strictly in sequence using ball-by-ball state history. When an umpire reverses a decision (for instance, overturning a caught-behind into a wide), undoing the exact last delivery preserves player strike rates, over counts, partnerships, and fall-of-wickets timestamps cleanly.</p>
+              </div>
+
+              <h2>5. Handling Tie Matches &amp; Super Overs</h2>
+              <p>
+                If a knockout match ends level on runs, agree beforehand whether wickets lost act as the tie-breaker or if you play a <strong>Super Over</strong> (6 legal balls, maximum 2 wickets lost). Keep a fresh scorecard for the Super Over so tie-breaker runs do not skew tournament batting averages or best-bowling awards.
+              </p>
+
+              <h2>6. Final Scorecard Verification Checklist</h2>
+              <ol>
+                <li>Verify total extras (WD + NB + B + LB) plus individual batter runs equal the team total.</li>
+                <li>Check that the sum of every bowler's legal overs matches the innings overs bowled.</li>
+                <li>Confirm fall-of-wickets order matches the number of wickets shown in the header.</li>
+                <li>Save or share a screenshot of the completed match summary immediately after the final ball while both captains are nearby.</li>
+              </ol>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>Score Local Matches Fast on Android</h3>
+                <p>Cricket Score – Match Tracker by B47 Tech supports custom overs, tennis/leather balls, configurable rules, instant undo, and full local scorecards.</p>
+              </div>
+              <a href="../cricketscore/" class="btn btn-primary btn-sm">Explore Cricket Score →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a>
+                <span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
+                <span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms of Service</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>

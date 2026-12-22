@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>How Indie Devs Pass Google Play's 12-Tester, 14-Day Closed Testing | B47 Tech</title>
+    <meta name="description" content="Step-by-step checklist for indie Android developers to set up Google Play closed testing, recruit 12+ active testers via Google Groups, collect meaningful feedback, and gain production access." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/how-to-pass-google-play-14-day-closed-testing.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/how-to-pass-google-play-14-day-closed-testing.html" />
+    <meta property="og:title" content="How Indie Devs Pass Google Play's 12-Tester, 14-Day Closed Testing" />
+    <meta property="og:description" content="Practical lessons from running real closed tests for indie Android releases—from Google Group setup to production access review questions." />
+    <meta property="og:image" content="https://b47tech.com/assets/branding/B47-banner.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How Indie Developers Pass Google Play's 12-Tester, 14-Day Closed Testing Rule",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://b47tech.com/guides/how-to-pass-google-play-14-day-closed-testing.html",
+      "image": "https://b47tech.com/assets/branding/B47-banner.png"
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../index.html#contact" class="btn btn-outline btn-sm header-cta">Tester Exchange</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">Google Play</span>
+              <h1 class="article-title">How Indie Developers Pass Google Play's 12-Tester, 14-Day Closed Testing Rule</h1>
+              <p class="article-lead">
+                New personal Google Play Console accounts must run a closed test with at least 12 opted-in testers continuously for 14 days before applying for production access. Here is the clean, repeatable process we use for every B47 Tech release.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 22, 2026</span>
+                <span>·</span>
+                <span>7 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <h2>1. Always Use a Google Group Instead of Manual Email Lists</h2>
+              <p>
+                Manually typing every tester's Gmail address into Play Console does not scale and delays testers from downloading your build. Creating a dedicated <strong>Google Group</strong> (with join permissions set to "Anyone on the web can join") and linking that group address to your closed testing track gives new testers instant access via one link.
+              </p>
+              <p>
+                Always share your testing instructions as three clearly numbered links so nobody gets stuck on "Item not found":
+              </p>
+              <ol>
+                <li><strong>Join the Google Group</strong> (grants permission to see the test track).</li>
+                <li><strong>Accept the Web Opt-In link</strong> using the exact same Google account.</li>
+                <li><strong>Install from the Google Play Store</strong> on a physical Android device.</li>
+              </ol>
+
+              <h2>2. Recruit 18–20 Testers, Not Exactly 12</h2>
+              <p>
+                If one tester uninstalls your app on Day 11 or leaves the group by mistake, your streak resets and you have to wait another two weeks. Aim for a comfortable buffer of <strong>18–20 real testers</strong> who use different Android versions and screen sizes.
+              </p>
+
+              <h2>3. Actually Ship Updates Based on Real Feedback</h2>
+              <p>
+                One of the most common reasons developers get told <em>"Your app needs more testing"</em> after Day 14 is zero engagement: testers installed the app once and never opened it again, and the developer never shipped a single bug fix or update.
+              </p>
+              <ul>
+                <li><strong>Give testers a short checklist:</strong> Tell them 3–5 specific flows to try (e.g., match setup, undo button, dark mode, or permission prompts).</li>
+                <li><strong>Release at least 1–2 meaningful updates</strong> during the 14-day window fixing layout bugs, improving onboarding, or polishing copy.</li>
+                <li><strong>Monitor Android Vitals &amp; Pre-launch reports</strong> in Play Console so crashes and ANRs are cleared before applying for production.</li>
+              </ul>
+
+              <h2>4. Answering the Production Access Questionnaire Honestly</h2>
+              <p>
+                When Day 14 completes, Google asks detailed questions about how you recruited testers, what feedback they provided, and what changes you made. Write specific, concrete answers rather than generic one-liners:
+              </p>
+              <div class="article-callout">
+                <p><strong>Strong answer example:</strong> Mention exact device issues found (e.g., "On small-screen Android 13 phones, the action button clipped in landscape mode; we fixed it in version 1.0.2 and verified with testers before applying"), where feedback was collected (Google Group / email / Play Store beta feedback), and why your app solves a clear real-world problem.</p>
+              </div>
+
+              <h2>5. Double-Check Policy Basics Before Hitting Submit</h2>
+              <ul>
+                <li>Live, accessible <strong>Privacy Policy URL</strong> on your domain matching your actual app permissions and AdMob/UMP behavior.</li>
+                <li>Accurate <strong>Data Safety form</strong> and Content Rating questionnaire.</li>
+                <li>Clean store listing screenshots showing real in-app screens with readable text.</li>
+              </ul>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>Mutual 14-Day Closed Testing Exchange</h3>
+                <p>We actively test fellow indie Android apps! Check out the Beta Testers Exchange section on our homepage to join Cricket Score's test and share yours.</p>
+              </div>
+              <a href="../index.html#contact" class="btn btn-primary btn-sm">Join Tester Exchange →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a>
+                <span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
+                <span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms of Service</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>

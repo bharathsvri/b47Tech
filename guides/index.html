@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Guides &amp; Engineering Notes | B47 Tech</title>
+    <meta name="description" content="Practical guides on offline-first personal budgeting, local cricket scoring rules, Android GPS battery optimization, Windows screen recording, Jetpack Compose architecture, and Play Store closed testing." />
+    <meta name="author" content="B47 Tech" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/guides/" />
+    <meta property="og:title" content="Guides &amp; Engineering Notes | B47 Tech" />
+    <meta property="og:description" content="Original guides covering personal finance habits, Android offline-first engineering, screen recording, cricket scoring rules, and indie app publishing." />
+    <meta property="og:image" content="https://b47tech.com/assets/branding/B47-banner.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Guides &amp; Engineering Notes | B47 Tech" />
+    <meta name="twitter:description" content="Practical guides for app users and indie Android developers by B47 Tech." />
+    <meta name="twitter:image" content="https://b47tech.com/assets/branding/B47-banner.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "B47 Tech Guides & Engineering Notes",
+      "url": "https://b47tech.com/guides/",
+      "description": "Practical guides for Android users, creators, cricket organizers, and indie software developers published by B47 Tech.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "B47 Tech",
+        "url": "https://b47tech.com/"
+      }
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <a href="https://play.google.com/store/apps/developer?id=B47+Tech" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm header-cta">
+              <span>Google Play</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#about" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <section class="policy-hero">
+        <div class="container">
+          <a href="../index.html" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back to B47 Tech Home</span>
+          </a>
+
+          <div class="section-header" style="text-align: left; margin: 0;">
+            <span class="section-tag accent">Knowledge Hub</span>
+            <h1 class="policy-title" style="font-size: clamp(28px, 4.5vw, 42px);">Guides &amp; Engineering Notes</h1>
+            <p class="product-hero-desc">
+              Practical tutorials, checklists, and engineering write-ups from <strong>B47 Tech</strong> covering personal finance habits, local cricket scoring, battery-friendly Android GPS alarms, Windows screen recording, Jetpack Compose architecture, and publishing on Google Play.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main class="section">
+        <div class="container">
+          <div class="guides-grid">
+            <article class="guide-card">
+              <div class="guide-card-meta">
+                <span class="category-badge">Personal Finance</span>
+                <span class="guide-read-time">6 min read</span>
+              </div>
+              <h2 class="guide-card-title">
+                <a href="./offline-first-personal-budgeting-guide.html">How to Build a Monthly Budget Offline Without Linking Bank Accounts</a>
+              </h2>
+              <p class="guide-card-excerpt">
+                A step-by-step system for tracking daily expenses, organizing wallets, applying the 50/30/20 rule, and reviewing monthly cash flow privately on your phone—no bank logins or cloud sync required.
+              </p>
+              <div class="guide-card-footer">
+                <span class="guide-read-time">Dec 2026</span>
+                <a href="./offline-first-personal-budgeting-guide.html" class="guide-card-link">Read Guide →</a>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-meta">
+                <span class="category-badge">Sports &amp; Rules</span>
+                <span class="guide-read-time">7 min read</span>
+              </div>
+              <h2 class="guide-card-title">
+                <a href="./gully-cricket-scoring-rules-guide.html">Local &amp; Box Cricket Scoring Rules: Wides, No-Balls, Run Rate &amp; Undo Guide</a>
+              </h2>
+              <p class="guide-card-excerpt">
+                Everything match scorers and club organizers need to score tennis-ball and leather-ball games accurately—covering extras, free hits, CRR/RRR math, strike rate, and preventing scorecard disputes.
+              </p>
+              <div class="guide-card-footer">
+                <span class="guide-read-time">Dec 2026</span>
+                <a href="./gully-cricket-scoring-rules-guide.html" class="guide-card-link">Read Guide →</a>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-meta">
+                <span class="category-badge">Travel &amp; Android</span>
+                <span class="guide-read-time">6 min read</span>
+              </div>
+              <h2 class="guide-card-title">
+                <a href="./how-gps-distance-alarms-save-battery.html">How GPS Distance Alarms Work on Android (and How to Stop Missed Stops)</a>
+              </h2>
+              <p class="guide-card-excerpt">
+                Understand foreground services, adaptive GPS intervals, anti-jitter hysteresis, and manufacturer battery-saver settings so your arrival alarm wakes you up reliably without draining your phone.
+              </p>
+              <div class="guide-card-footer">
+                <span class="guide-read-time">Dec 2026</span>
+                <a href="./how-gps-distance-alarms-save-battery.html" class="guide-card-link">Read Guide →</a>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-meta">
+                <span class="category-badge">Windows &amp; Video</span>
+                <span class="guide-read-time">6 min read</span>
+              </div>
+              <h2 class="guide-card-title">
+                <a href="./windows-screen-recording-settings-guide.html">Best Windows 10 &amp; 11 Screen Recording Settings for Tutorials and Demos</a>
+              </h2>
+              <p class="guide-card-excerpt">
+                Choose the right capture mode, resolution, frame rate, and system-plus-microphone audio setup for crisp app walkthroughs, online classes, and bug reproductions without lag.
+              </p>
+              <div class="guide-card-footer">
+                <span class="guide-read-time">Dec 2026</span>
+                <a href="./windows-screen-recording-settings-guide.html" class="guide-card-link">Read Guide →</a>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-meta">
+                <span class="category-badge">Android Engineering</span>
+                <span class="guide-read-time">8 min read</span>
+              </div>
+              <h2 class="guide-card-title">
+                <a href="./kotlin-jetpack-compose-room-offline-architecture.html">Designing Offline-First Android Apps with Kotlin, Jetpack Compose &amp; Room</a>
+              </h2>
+              <p class="guide-card-excerpt">
+                Practical architecture patterns we use at B47 Tech: single source of truth with Room Flows, unidirectional UI state, safe schema migrations, and zero-server data portability.
+              </p>
+              <div class="guide-card-footer">
+                <span class="guide-read-time">Dec 2026</span>
+                <a href="./kotlin-jetpack-compose-room-offline-architecture.html" class="guide-card-link">Read Guide →</a>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-meta">
+                <span class="category-badge">Google Play</span>
+                <span class="guide-read-time">7 min read</span>
+              </div>
+              <h2 class="guide-card-title">
+                <a href="./how-to-pass-google-play-14-day-closed-testing.html">How Indie Developers Pass Google Play's 12-Tester, 14-Day Closed Testing Rule</a>
+              </h2>
+              <p class="guide-card-excerpt">
+                A practical walkthrough for new personal Play Console accounts: setting up Google Groups, recruiting real testers, gathering useful feedback, and preparing strong production-access answers.
+              </p>
+              <div class="guide-card-footer">
+                <span class="guide-read-time">Dec 2026</span>
+                <a href="./how-to-pass-google-play-14-day-closed-testing.html" class="guide-card-link">Read Guide →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">
+                &copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.
+              </p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a>
+                <span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
+                <span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms of Service</a>
+              </div>
+            </div>
+
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top of page">
+              <span>Back to top</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        var header = document.getElementById('site-header');
+        function syncHeaderScroll() {
+          if (header) header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+        var navCheckbox = document.getElementById('mobile-nav-toggle');
+        var navLabel = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navCheckbox && navLabel) {
+          function syncNavAria() {
+            navLabel.setAttribute('aria-expanded', navCheckbox.checked ? 'true' : 'false');
+          }
+          navCheckbox.addEventListener('change', syncNavAria);
+          navLabel.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navCheckbox.checked = !navCheckbox.checked;
+              syncNavAria();
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link, .header-brand').forEach(function (el) {
+            el.addEventListener('click', function () {
+              if (navCheckbox.checked) {
+                navCheckbox.checked = false;
+                syncNavAria();
+              }
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

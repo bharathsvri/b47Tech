@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Designing Offline-First Android Apps with Kotlin, Compose &amp; Room | B47 Tech</title>
+    <meta name="description" content="Practical Android engineering patterns for offline-first apps: Room SQLite as the single source of truth, Kotlin Flows, unidirectional UI state in Jetpack Compose, and safe schema migrations." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/kotlin-jetpack-compose-room-offline-architecture.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/kotlin-jetpack-compose-room-offline-architecture.html" />
+    <meta property="og:title" content="Designing Offline-First Android Apps with Kotlin, Compose &amp; Room" />
+    <meta property="og:description" content="Real-world architecture notes on building fast, private, zero-server Android apps with Jetpack Compose and Room SQLite." />
+    <meta property="og:image" content="https://b47tech.com/assets/branding/B47-banner.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Designing Offline-First Android Apps with Kotlin, Jetpack Compose & Room",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://b47tech.com/guides/kotlin-jetpack-compose-room-offline-architecture.html",
+      "image": "https://b47tech.com/assets/branding/B47-banner.png"
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../index.html#apps" class="btn btn-outline btn-sm header-cta">View Apps</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">Android Engineering</span>
+              <h1 class="article-title">Designing Offline-First Android Apps with Kotlin, Jetpack Compose &amp; Room</h1>
+              <p class="article-lead">
+                Removing the backend server does not just save cloud bills—it forces cleaner data ownership, instant screen loads, zero login friction, and rock-solid reliability in low-connectivity environments.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 22, 2026</span>
+                <span>·</span>
+                <span>8 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <h2>1. Room SQLite as the Single Source of Truth</h2>
+              <p>
+                In an offline-first utility app (like an expense ledger or a local cricket scorer), the local database is not a temporary cache—it <em>is</em> the authoritative dataset. Every write hits a Room DAO inside a transaction, and every UI screen observes reactive <code>Flow&lt;T&gt;</code> queries emitted directly from SQLite.
+              </p>
+              <pre><code>@Dao
+interface TransactionDao {
+    @Query("SELECT * FROM transactions WHERE monthKey = :month ORDER BY timestamp DESC")
+    fun observeByMonth(month: String): Flow&lt;List&lt;TransactionEntity&gt;&gt;
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insert(entry: TransactionEntity)
+}</code></pre>
+              <p>
+                Because Room automatically re-emits whenever the underlying table changes, you eliminate manual "refresh list after editing" bugs completely. Adding a transaction or undoing a cricket delivery immediately updates totals, charts, and filtered lists from one consistent read path.
+              </p>
+
+              <h2>2. Use Unidirectional State in Jetpack Compose</h2>
+              <p>
+                Pair Room Flows with a single immutable <code>UiState</code> data class inside your <code>ViewModel</code>, exposed via <code>StateFlow</code> and collected with <code>collectAsStateWithLifecycle()</code>. Composables stay pure and easy to preview: they render state and send user events upward.
+              </p>
+              <ul>
+                <li><strong>Store money in integer minor units (e.g., paise or cents):</strong> Avoid floating-point <code>Double</code> arithmetic for financial balances so <code>0.1 + 0.2</code> rounding bugs never sneak into totals.</li>
+                <li><strong>Use Room <code>@Transaction</code> for multi-table updates:</strong> When logging an account transfer (debiting Wallet A and crediting Wallet B), wrapping both operations in one atomic transaction guarantees balances never fall out of sync if the app is killed mid-write.</li>
+              </ul>
+
+              <h2>3. Treat Schema Migrations as Sacred</h2>
+              <p>
+                When there is no cloud copy of a user's database, calling <code>fallbackToDestructiveMigration()</code> in production is catastrophic—it wipes months or years of personal data on an app update. Always follow three rules:
+              </p>
+              <ol>
+                <li>Enable <code>exportSchema = true</code> in Room so every version's JSON schema lives in version control.</li>
+                <li>Write explicit <code>Migration(from, to)</code> objects (or tested Room AutoMigrations) for every table or column change.</li>
+                <li>Add automated migration tests verifying old rows survive intact after upgrading to the newest schema version.</li>
+              </ol>
+
+              <h2>4. Design Honest Data Portability From Day One</h2>
+              <p>
+                Users trust offline apps far more when they know their data is not trapped inside a proprietary sandbox. Build clean export paths using Android's Storage Access Framework (<code>ACTION_CREATE_DOCUMENT</code>) so users can save CSV spreadsheets or readable PDF summaries directly into any folder or drive they choose—without requesting broad legacy storage permissions.
+              </p>
+
+              <h2>5. Material 3 &amp; Accessibility Details That Matter</h2>
+              <div class="article-callout">
+                <p><strong>Design rule:</strong> Never rely solely on color to communicate meaning. Pair status hues with text labels, icons, or distinct geometric patterns (for example, red/green debit/credit arrows or shape-coded chips in reflex games) and test your UI under both system dark mode and larger font scaling.</p>
+              </div>
+              <p>
+                Keeping your architecture lean—Kotlin, Jetpack Compose, Room SQLite, Material 3, and minimal third-party dependencies—reduces APK size, improves startup latency on budget phones, and makes solo maintenance genuinely enjoyable years after version 1.0 ships.
+              </p>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>See This Architecture in Production</h3>
+                <p>Explore how B47 Tech applies offline-first engineering across Money Manager, Distance Alarm, Cricket Score, and Color Tap Challenge.</p>
+              </div>
+              <a href="../index.html#apps" class="btn btn-primary btn-sm">Explore Our Apps →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a>
+                <span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
+                <span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms of Service</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>

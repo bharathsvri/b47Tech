@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>How to Build a Monthly Budget Offline Without Linking Bank Accounts | B47 Tech</title>
+    <meta name="description" content="Learn a practical, privacy-first method to track daily expenses, separate wallets, apply the 50/30/20 rule, and review monthly budgets offline on Android." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/offline-first-personal-budgeting-guide.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/offline-first-personal-budgeting-guide.html" />
+    <meta property="og:title" content="How to Build a Monthly Budget Offline Without Linking Bank Accounts" />
+    <meta property="og:description" content="A practical system for tracking cash, bank accounts, and monthly budgets privately—with zero cloud syncing or bank credentials." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Build a Monthly Budget Offline Without Linking Bank Accounts",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://b47tech.com/guides/offline-first-personal-budgeting-guide.html",
+      "image": "https://b47tech.com/assets/apps/money-manager/app-logo.png"
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../moneymanager/" class="btn btn-outline btn-sm header-cta">Money Manager</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">Personal Finance</span>
+              <h1 class="article-title">How to Build a Monthly Budget Offline Without Linking Bank Accounts</h1>
+              <p class="article-lead">
+                You do not need to hand over banking passwords, SMS inbox access, or cloud accounts to understand where your money goes. Manual, offline-first tracking is actually faster to build lasting habits around.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 22, 2026</span>
+                <span>·</span>
+                <span>6 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <h2>Why Manual Offline Budgeting Often Beats Auto-Sync</h2>
+              <p>
+                Automated expense trackers promise zero effort, yet many users abandon them within a few weeks. Syncing breaks whenever a bank changes its security flow, cash transactions still go missing, and internal transfers between your own checking and savings accounts frequently get double-counted as "expenses."
+              </p>
+              <p>
+                Logging transactions manually in an offline ledger fixes those problems and adds a surprisingly valuable psychological benefit: <strong>friction-free awareness</strong>. When you spend ten seconds recording a coffee or a grocery run, you immediately see how much room remains in that category for the rest of the month. That single habit prevents far more overspending than reading a monthly autogenerated report after the money is already gone.
+              </p>
+
+              <h2>Step 1: Separate Your Accounts Properly</h2>
+              <p>
+                The most common mistake beginners make is dumping every rupee or dollar into one imaginary bucket. Instead, mirror the actual places your money sits:
+              </p>
+              <ul>
+                <li><strong>Cash Wallet:</strong> Physical bills and coins you carry daily. Reconcile this once a week so small untracked snacks or tips do not drift your total.</li>
+                <li><strong>Primary Bank / Checking Account:</strong> Salary deposits, rent, utility bills, and regular UPI/debit payments.</li>
+                <li><strong>Savings Vault or Emergency Fund:</strong> Money you intentionally avoid touching during normal weekly spending.</li>
+              </ul>
+              <p>
+                Always log moving money from your checking account to your cash wallet or savings account as a <strong>Transfer</strong>—never as an Expense. Otherwise, your monthly spending chart will look inflated and hide your true savings rate.
+              </p>
+
+              <h2>Step 2: Keep Categories Short and Actionable</h2>
+              <p>
+                Creating 40 hyper-specific categories makes logging slow and painful. Aim for <strong>8 to 12 clear categories</strong> that map directly to decisions you actually make:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Bucket (50/30/20)</th>
+                      <th>Recommended Categories</th>
+                      <th>Typical Target</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Needs</strong></td>
+                      <td>Housing/Rent, Groceries, Utilities, Commute/Fuel, Healthcare</td>
+                      <td>~50% of take-home pay</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Wants</strong></td>
+                      <td>Dining Out, Entertainment, Shopping, Subscriptions, Travel</td>
+                      <td>~30% of take-home pay</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Savings &amp; Debt</strong></td>
+                      <td>Emergency Fund, Investments, Loan Repayment</td>
+                      <td>~20% (or more)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                If you have irregular income (freelancing or seasonal work), apply those percentages to your <em>lowest reliable monthly income</em> first, and route any surplus straight into a buffer account before increasing discretionary limits.
+              </p>
+
+              <h2>Step 3: Capture Expenses the Moment They Happen</h2>
+              <p>
+                Trying to reconstruct a week of spending from memory on Sunday night guarantees missed items. Keep your logging workflow down to three taps: amount, category, account. Skip lengthy notes unless the receipt is important for warranty, tax deduction, or splitting with a friend.
+              </p>
+              <div class="article-callout">
+                <p><strong>Practical tip:</strong> If you ever need to track money lent to a friend or split dinners, record it under a separate loan/reimbursement label so you remember to collect it without distorting your own food budget.</p>
+              </div>
+
+              <h2>Step 4: Run a 10-Minute End-of-Month Review</h2>
+              <p>
+                On the last day of each month, answer three short questions before rolling into the next cycle:
+              </p>
+              <ol>
+                <li><strong>Which category broke its limit first?</strong> Decide whether the limit was unrealistic or whether a single habit caused the spike.</li>
+                <li><strong>Which recurring subscription went unused?</strong> Cancel anything that did not justify its cost over the past 30 days.</li>
+                <li><strong>Did my net balance across all accounts actually grow?</strong> If your ledger says you saved money but your bank balance didn't move, you likely missed logging a cash outflow or bill.</li>
+              </ol>
+
+              <h2>Step 5: Protect Your Data With Local Backups</h2>
+              <p>
+                Offline storage keeps your financial history strictly off remote servers, which eliminates cloud breaches and third-party data brokering. The trade-off is simple: <strong>you are responsible for your own backup copy</strong>. Once a month, export a CSV or PDF statement (or database backup) to an encrypted folder on your laptop or a trusted external drive. That way, even if you lose or upgrade your phone, years of clean financial records stay intact and completely under your control.
+              </p>
+
+              <p>
+                <em>Disclaimer: This guide shares general personal budgeting workflows for educational purposes and is not certified financial, investment, or tax advice.</em>
+              </p>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>Try Offline-First Budgeting on Android</h3>
+                <p>Money Manager Expense &amp; Budget by B47 Tech stores everything locally in Room SQLite with multi-account transfers, budgets, and PDF/CSV export.</p>
+              </div>
+              <a href="../moneymanager/" class="btn btn-primary btn-sm">Explore Money Manager →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a>
+                <span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
+                <span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms of Service</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>

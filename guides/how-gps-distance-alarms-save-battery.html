@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>How GPS Distance Alarms Work on Android (and Stop Missed Stops) | B47 Tech</title>
+    <meta name="description" content="Learn how Android foreground location services, GPS anti-jitter hysteresis, and battery optimization settings make transit distance alarms reliable without draining your battery." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/how-gps-distance-alarms-save-battery.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/how-gps-distance-alarms-save-battery.html" />
+    <meta property="og:title" content="How GPS Distance Alarms Work on Android (and Stop Missed Stops)" />
+    <meta property="og:description" content="Practical tips on GPS accuracy, progressive alert thresholds, and keeping commute arrival alarms alive with your screen locked." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/distance-alarm/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How GPS Distance Alarms Work on Android (and Stop Missed Stops)",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://b47tech.com/guides/how-gps-distance-alarms-save-battery.html",
+      "image": "https://b47tech.com/assets/apps/distance-alarm/app-logo.png"
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../distancealarm/" class="btn btn-outline btn-sm header-cta">Distance Alarm</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html#home" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#apps" class="mobile-nav-link">Apps</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">Travel &amp; Android</span>
+              <h1 class="article-title">How GPS Distance Alarms Work on Android (and How to Stop Missed Stops)</h1>
+              <p class="article-lead">
+                Time-based alarms fail whenever a bus hits traffic or a train arrives 15 minutes early. Distance-based alarms solve that problem—provided they survive Android's background restrictions and filter noisy GPS drift.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 22, 2026</span>
+                <span>·</span>
+                <span>6 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <h2>Distance Alarms vs. Standard Clock Alarms</h2>
+              <p>
+                A regular alarm assumes your commute takes exactly 45 minutes. In reality, road traffic, weather delays, and express rail schedules easily shift arrival times by 20 minutes in either direction. A GPS distance alarm instead computes the remaining great-circle (Haversine) distance between your live coordinates and your chosen destination pin, triggering alerts only when you physically cross a chosen radius.
+              </p>
+
+              <h2>Why Foreground Services Are Essential on Modern Android</h2>
+              <p>
+                Since Android 8 and increasingly in Android 12–15, the operating system aggressively pauses background processes to extend battery life. Any app that tries to poll GPS silently without declaring a <strong>Foreground Service</strong> (with a persistent status notification) will simply freeze a few minutes after you lock your screen—causing you to wake up miles past your station.
+              </p>
+              <p>
+                When a distance alarm uses an explicit location foreground service, Android knows you actively asked for live arrival tracking and keeps updates flowing reliably while the screen stays dark in your pocket.
+              </p>
+
+              <h2>What Causes False Alarms ("GPS Jitter")</h2>
+              <p>
+                If you sit stopped at a red light or inside a covered metro platform, raw GPS coordinates can jump 15 to 80 meters from one reading to the next due to tall buildings (multipath reflections) or weak sky visibility. Without filtering, a naive alarm might cross a 300-meter threshold, drift back to 320 meters, and chime repeatedly.
+              </p>
+              <ul>
+                <li><strong>Accuracy Filtering:</strong> Ignoring single readings with abnormally poor horizontal accuracy prevents sudden teleport jumps from firing the alarm prematurely.</li>
+                <li><strong>Hysteresis &amp; Milestone Tracking:</strong> Once an alert point (such as 500 m or 300 m) fires, it is marked triggered so minor backward GPS drift never rings the same stage twice.</li>
+                <li><strong>Multi-Stage Warnings:</strong> Instead of one single last-second ring, staged alerts (e.g., 500 m → 300 m → 100 m) give you time to gather your bag and walk to the exit door calmly.</li>
+              </ul>
+
+              <h2>Choosing the Right Alert Radius for Your Vehicle</h2>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Mode of Travel</th>
+                      <th>Recommended Head-Start</th>
+                      <th>Why</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>City Bus / Metro</strong></td>
+                      <td>500 m – 800 m</td>
+                      <td>Doors open and close in seconds; gives you time to wake up and move to the door.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Long-Distance Train</strong></td>
+                      <td>2 km – 5 km</td>
+                      <td>High cruising speed plus luggage retrieval before short platform halts.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Shuttle / Cab</strong></td>
+                      <td>300 m – 500 m</td>
+                      <td>Slower urban speeds allow tighter accuracy near the exact drop-off pin.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>Four Phone Settings to Check Before Napping</h2>
+              <ol>
+                <li><strong>Disable Strict Battery Optimization:</strong> On Samsung, Xiaomi, OnePlus, Oppo, and Vivo devices, set the alarm app's battery mode to <em>Unrestricted</em> so vendor task-killers do not stop the foreground service mid-trip.</li>
+                <li><strong>Verify Notification &amp; Sound Channels:</strong> Make sure the alarm notification channel is allowed to play sound and vibrate—especially if your phone automatically enables Do Not Disturb on schedules.</li>
+                <li><strong>Keep Precise Location Enabled:</strong> Approximate (coarse) location only narrows you down to a few square kilometers, which is far too wide for a bus stop alarm.</li>
+                <li><strong>Test Near Your Route First:</strong> Before trusting any new app on an overnight train, run one daytime commute test with a short radius to confirm the ringtone volume is loud enough over headphones or ambient noise.</li>
+              </ol>
+
+              <div class="article-callout">
+                <p><strong>Privacy bonus:</strong> Distance calculation does not require uploading your GPS trail to any cloud server. All coordinate math can execute locally in memory on your phone and be discarded as soon as the trip ends.</p>
+              </div>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>Travel Smarter With On-Device Arrival Alerts</h3>
+                <p>Distance Alarm by B47 Tech uses zero remote location tracking, zero ads, and anti-jitter foreground tracking engineered for commuters.</p>
+              </div>
+              <a href="../distancealarm/" class="btn btn-primary btn-sm">Explore Distance Alarm →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a>
+                <span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
+                <span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms of Service</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>
