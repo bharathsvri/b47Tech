@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Net Run Rate (NRR) Calculation Explained With Worked Examples | B47 Tech</title>
+    <meta name="description" content="Learn how tournament Net Run Rate (NRR) works in T20, ODI, and local box cricket leagues. Includes base-6 overs conversion, all-out rules, worked 3-team tie-breaker tables, and common mistakes." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/net-run-rate-nrr-calculation-explained.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/net-run-rate-nrr-calculation-explained.html" />
+    <meta property="og:title" content="Net Run Rate (NRR) Calculation Explained With Worked Examples" />
+    <meta property="og:description" content="Step-by-step NRR math with all-out adjustments, abandoned matches, base-6 overs, and multi-match league table examples." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/cricket-score/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Net Run Rate (NRR) Calculation Explained With Worked Tournament Examples",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "mainEntityOfPage": "https://b47tech.com/guides/net-run-rate-nrr-calculation-explained.html",
+      "image": "https://b47tech.com/assets/apps/cricket-score/app-logo.png"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can you average match-by-match NRR to get tournament NRR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You must always add all runs scored across all matches divided by total overs faced, then subtract total runs conceded divided by total overs bowled. Averaging per-match NRR weights short chases unfairly and breaks official standings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do abandoned matches with No Result affect Net Run Rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Matches abandoned with No Result (where no winner is declared) are excluded completely from both the numerator and denominator of Net Run Rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are Super Overs counted in Net Run Rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Runs and balls from a Super Over tie-breaker are excluded from Net Run Rate. Only the main innings runs and overs from the tied match count."
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../tools/cricket-run-rate-calculator.html" class="btn btn-outline btn-sm header-cta">NRR Calculator</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../tools/" class="mobile-nav-link">Tools</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../about.html" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">Sports &amp; Rules</span>
+              <h1 class="article-title">Net Run Rate (NRR) Calculation Explained With Worked Tournament Examples</h1>
+              <p class="article-lead">
+                Nothing sparks more confusion at the end of a weekend box-cricket or T20 group stage than three teams tied on points. This guide walks through the exact NRR formula, the base-6 over conversion trap, the all-out quota rule, and full worked examples you can check by hand.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 26, 2026</span>
+                <span>·</span>
+                <span>9 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <div class="article-toc-box">
+                <strong>In This Guide</strong>
+                <ul>
+                  <li><a href="#formula">1. The Official NRR Formula</a></li>
+                  <li><a href="#base6">2. Converting Base-6 Overs Properly</a></li>
+                  <li><a href="#allout">3. The All-Out Full Quota Rule</a></li>
+                  <li><a href="#example">4. Worked 2-Match Tournament Example</a></li>
+                  <li><a href="#mistakes">5. Five Mistakes Organizers Make</a></li>
+                  <li><a href="#faq">6. Frequently Asked Questions</a></li>
+                </ul>
+              </div>
+
+              <h2 id="formula">1. The Official Net Run Rate Formula</h2>
+              <p>
+                Net Run Rate measures how fast a team scores runs <em>relative</em> to how fast it concedes them across an entire tournament stage. Unlike a simple win margin, NRR rewards both big batting totals and quick bowling knockouts, and treats every legal ball bowled equally across the league table.
+              </p>
+              <pre><code>NRR = (Total Runs Scored ÷ Total Overs Faced) − (Total Runs Conceded ÷ Total Overs Bowled)</code></pre>
+              <p>
+                Notice the phrase <strong>total</strong>. You always sum runs and overs across every valid match first, then divide once at the end. A positive NRR (shown with a leading <code>+</code>, such as <code>+0.412</code>) means your team scores faster per over than opponents score against you; a negative NRR (<code>−0.285</code>) means opponents score faster per over than you do.
+              </p>
+
+              <h2 id="base6">2. Converting Base-6 Cricket Overs Properly</h2>
+              <p>
+                The single most frequent error in Excel sheets and WhatsApp league tables is dividing runs by the displayed over string directly. Cricket displays overs in <strong>base-6</strong>, where the digit after the decimal point counts legal balls (0 through 5), not tenths of an over.
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Scorecard Notation</th>
+                      <th>Meaning</th>
+                      <th>Exact Fractional Value</th>
+                      <th>Decimal Overs for NRR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>18.0</code></td><td>18 overs, 0 balls (108 balls)</td><td>18 + 0/6</td><td><code>18.0000</code></td></tr>
+                    <tr><td><code>18.1</code></td><td>18 overs, 1 ball (109 balls)</td><td>18 + 1/6</td><td><code>18.1667</code></td></tr>
+                    <tr><td><code>18.2</code></td><td>18 overs, 2 balls (110 balls)</td><td>18 + 2/6</td><td><code>18.3333</code></td></tr>
+                    <tr><td><code>18.3</code></td><td>18 overs, 3 balls (111 balls)</td><td>18 + 3/6</td><td><code>18.5000</code></td></tr>
+                    <tr><td><code>18.4</code></td><td>18 overs, 4 balls (112 balls)</td><td>18 + 4/6</td><td><code>18.6667</code></td></tr>
+                    <tr><td><code>18.5</code></td><td>18 overs, 5 balls (113 balls)</td><td>18 + 5/6</td><td><code>18.8333</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                A foolproof shortcut when scoring in spreadsheets is to track <strong>total legal balls</strong> instead of overs, then compute run rate as <code>(Runs ÷ Balls) × 6</code>. That avoids every rounding mismatch completely.
+              </p>
+
+              <h2 id="allout">3. The All-Out Full Quota Rule</h2>
+              <p>
+                Imagine a 10-over box cricket match where Team A scores <strong>90 runs</strong> and is bowled out in <strong>5.0 overs</strong>. If you divided 90 by 5.0, Team A would look like it scored at a blistering 18.00 runs per over—rewarding them for losing all their wickets early!
+              </p>
+              <p>
+                To prevent that distortion, official ICC rules apply one simple override: <strong>if a team is bowled out before finishing its allotted overs, count the full quota of overs for that innings in NRR.</strong>
+              </p>
+              <ul>
+                <li>Team A bowled out for 90 in 5.0 overs (in a 10-over match): NRR counts <strong>90 runs in 10.0 overs</strong> (9.00 RPO), <em>not</em> 5.0 overs.</li>
+                <li>Team B chases 91 in 6.3 overs losing only 3 wickets: Team B was <em>not</em> bowled out, so NRR counts <strong>91 runs in 6.50 decimal overs</strong> (14.00 RPO).</li>
+                <li>In that single match, Team B earns an NRR of <code>14.00 − 9.00 = +5.000</code>, while Team A receives <code>−5.000</code>.</li>
+              </ul>
+
+              <h2 id="example">4. Worked 2-Match Tournament Example</h2>
+              <p>
+                Suppose a local T20 tournament uses 20-over matches. Let us calculate the exact NRR for <strong>Marina Strikers</strong> after two completed group fixtures:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Match</th>
+                      <th>Marina Strikers (For)</th>
+                      <th>Opponent (Against)</th>
+                      <th>NRR Overs Counted</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Match 1</strong></td>
+                      <td>168/6 in 20.0 ov (1st inn.)</td>
+                      <td>142 all out in 18.2 ov</td>
+                      <td>For: <code>20.000</code> · Against: <code>20.000</code> (all out!)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Match 2</strong></td>
+                      <td>150/4 in 18.4 ov (won chase)</td>
+                      <td>149/8 in 20.0 ov (1st inn.)</td>
+                      <td>For: <code>18.667</code> · Against: <code>20.000</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <ol>
+                <li><strong>Total Runs Scored (For):</strong> <code>168 + 150 = 318</code></li>
+                <li><strong>Total Overs Faced:</strong> <code>20.000 + 18.667 = 38.667</code> decimal overs (232 legal balls)</li>
+                <li><strong>Scoring Rate (For):</strong> <code>318 ÷ 38.6667 = 8.2241</code> RPO</li>
+                <li><strong>Total Runs Conceded (Against):</strong> <code>142 + 149 = 291</code></li>
+                <li><strong>Total Overs Bowled:</strong> <code>20.000 + 20.000 = 40.000</code> decimal overs (240 legal balls)</li>
+                <li><strong>Conceding Rate (Against):</strong> <code>291 ÷ 40.000 = 7.2750</code> RPO</li>
+                <li><strong>Final Tournament NRR:</strong> <code>8.2241 − 7.2750 = +0.949</code></li>
+              </ol>
+              <div class="article-callout">
+                <p><strong>Check it live:</strong> Open our interactive <a href="../tools/cricket-run-rate-calculator.html">Cricket Run Rate &amp; NRR Calculator</a>, switch to the <em>Tournament Net Run Rate</em> tab, and plug in your own league totals to verify numbers before posting updated standings.</p>
+              </div>
+
+              <h2 id="mistakes">5. Five Common Mistakes Tournament Organizers Make</h2>
+              <ol>
+                <li><strong>Averaging individual match NRRs:</strong> A 4-over rain-shortened chase cannot carry the same weight as a full 20-over match. Always aggregate totals across the tournament first.</li>
+                <li><strong>Counting the winning boundary excess vs. actual runs:</strong> In official cricket, NRR uses the <em>actual total runs scored</em> on the final legal ball (for example, if 1 run was needed and the batter hits a 6, all 6 runs count in Runs For and Runs Against).</li>
+                <li><strong>Forgetting rain-reduced targets (DLS / revised overs):</strong> When a chasing team receives a revised target in fewer overs, both the revised target minus 1 (as Team 1's par score) and the revised over quota replace the original innings totals.</li>
+                <li><strong>Including Super Over runs:</strong> Super Overs decide who gets the 2 match points, never the NRR.</li>
+                <li><strong>Applying all-out penalty in shortened-ball local rules incorrectly:</strong> If your gully cricket league has 6-a-side teams (5 wickets max = all out), agree in writing before the toss whether the full-quota rule applies after the 5th wicket falls.</li>
+              </ol>
+
+              <h2 id="faq">6. Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Can you average match-by-match NRR to get tournament NRR?</summary>
+                  <div class="faq-answer">No. Always add all runs scored across all valid matches divided by total overs faced, then subtract total runs conceded divided by total overs bowled. Averaging match NRRs gives distorted standings whenever innings lengths differ.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Do abandoned matches with No Result affect Net Run Rate?</summary>
+                  <div class="faq-answer">No. Matches abandoned with No Result are excluded completely from both the numerator and denominator of Net Run Rate.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>How are Super Overs counted in Net Run Rate?</summary>
+                  <div class="faq-answer">Runs and balls from a Super Over tie-breaker are excluded from Net Run Rate. Only the main innings totals from the tied match count.</div>
+                </details>
+              </div>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>Score Local Matches Without Spreadsheet Headaches</h3>
+                <p>Use our free browser NRR Calculator or track ball-by-ball games automatically with Cricket Score – Match Tracker for Android.</p>
+              </div>
+              <a href="../tools/cricket-run-rate-calculator.html" class="btn btn-primary btn-sm">Open NRR Calculator →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a><span class="sep">·</span>
+                <a href="../tools/" class="footer-nav-link">Tools</a><span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a><span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a><span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a><span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a><span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>

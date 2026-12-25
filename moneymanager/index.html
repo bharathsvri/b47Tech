@@ -129,9 +129,10 @@
             <ul class="nav-list">
               <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
               <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
-              <li class="nav-item"><a href="../index.html#featured" class="nav-link">Featured</a></li>
-              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
-              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
+              <li class="nav-item"><a href="../guides/" class="nav-link">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
             </ul>
           </nav>
 
@@ -426,9 +427,83 @@
         </section>
 
         <!-- =================================================================
-             Support & Inquiries
+             Workflow Guide, Permissions & FAQ
              ================================================================= -->
         <section class="section">
+          <div class="container">
+            <div class="rich-prose-section">
+              <div class="section-header" style="text-align: left; margin-bottom: 18px;">
+                <span class="section-tag accent">Documentation &amp; Architecture</span>
+                <h2 class="section-title">How Money Manager Keeps Finances Simple &amp; Private</h2>
+              </div>
+
+              <p>
+                Most personal finance apps demand phone-number OTP logins, bank aggregation tokens, or SMS inbox scanning permissions. <strong>Money Manager Expense &amp; Budget</strong> takes the opposite engineering approach: every account, category, budget limit, and transaction lives inside a local <strong>Room SQLite database</strong> directly on your Android device. No cloud backend means no data leaks, instant startup even in Airplane Mode, and complete ownership over your records.
+              </p>
+
+              <h3>Recommended First-Week Setup</h3>
+              <ol>
+                <li><strong>Mirror your real wallets:</strong> Create separate accounts for <em>Cash Wallet</em>, <em>Primary Bank</em>, and <em>Savings Vault</em> rather than putting all money into one bucket.</li>
+                <li><strong>Keep transfers clean:</strong> Moving funds from your bank account to cash or savings is recorded as a <strong>Transfer</strong>—never as an Expense—so your monthly savings rate stays accurate.</li>
+                <li><strong>Set 8–12 actionable categories:</strong> Start with essentials (Rent, Groceries, Utilities, Commute) and flexible spending (Dining, Shopping, Entertainment, Subscriptions).</li>
+                <li><strong>Export a monthly snapshot:</strong> Save a clean PDF summary or CSV spreadsheet on the last day of each month to keep an independent backup on your computer or preferred storage drive.</li>
+              </ol>
+
+              <h3>Data Storage &amp; Privacy Summary</h3>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Aspect</th>
+                      <th>How Money Manager Handles It</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Account Sign-Up</strong></td><td>Not required. Works immediately after install with zero login walls.</td></tr>
+                    <tr><td><strong>Bank / SMS Access</strong></td><td>Never requested. Zero automated bank credential or SMS inbox scraping.</td></tr>
+                    <tr><td><strong>Local Database</strong></td><td>Room SQLite with atomic transactions and integer minor-unit math to prevent rounding drift.</td></tr>
+                    <tr><td><strong>App Lock</strong></td><td>Optional hardware-backed biometric prompt (fingerprint/face) with PIN fallback.</td></tr>
+                    <tr><td><strong>Data Portability</strong></td><td>Date-filtered PDF statements and CSV exports saved via Android's Storage Access Framework.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Frequently Asked Questions</h3>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Can I use Money Manager completely offline?</summary>
+                  <div class="faq-answer">Yes. Logging transactions, managing accounts, checking category budgets, viewing analytics charts, and exporting PDF/CSV reports all work <strong>100% offline</strong> with no internet connection.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I move my data if I switch to a new phone?</summary>
+                  <div class="faq-answer">Export your backup or CSV/PDF records from the Settings screen before switching devices so you retain a permanent copy of your transaction history under your direct control.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why is biometric lock useful for an offline app?</summary>
+                  <div class="faq-answer">Even when no data leaves your phone, enabling fingerprint, face, or PIN lock protects your balances and spending history if you hand your unlocked phone to a friend or family member.</div>
+                </details>
+              </div>
+
+              <div class="related-resources-grid" style="margin-top: 28px;">
+                <a href="../tools/budget-calculator.html" class="related-resource-card">
+                  <span>Free Browser Tool</span>
+                  <strong>50/30/20 Monthly Budget &amp; Savings Calculator</strong>
+                  <small>Plan Needs, Wants, and Savings ratios online and download a CSV target sheet.</small>
+                </a>
+                <a href="../guides/offline-first-personal-budgeting-guide.html" class="related-resource-card">
+                  <span>Companion Guide</span>
+                  <strong>Build a Monthly Budget Offline Without Linking Bank Accounts</strong>
+                  <small>Includes a worked monthly budget example, sinking-fund tips, and end-of-month review checklist.</small>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Support & Inquiries
+             ================================================================= -->
+        <section class="section section-alt">
           <div class="container">
             <div class="product-support-card">
               <div class="product-support-info">
@@ -473,9 +548,11 @@
               <span class="footer-tagline-sub">
                 <a href="privacy-policy.html" class="footer-nav-link">App Privacy Policy</a> ·
                 <a href="terms.html" class="footer-nav-link">Terms &amp; Conditions</a> ·
+                <a href="../tools/" class="footer-nav-link">Tools</a> ·
                 <a href="../guides/" class="footer-nav-link">Guides</a> ·
+                <a href="../about.html" class="footer-nav-link">About</a> ·
+                <a href="../contact.html" class="footer-nav-link">Contact</a> ·
                 <a href="../privacy-policy.html" class="footer-nav-link">Site Privacy Policy</a> ·
-                <a href="mailto:bharathsvri@gmail.com" class="footer-nav-link">Contact Developer</a> ·
                 <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
               </span>
             </div>

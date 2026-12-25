@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>GPS Distance, Travel ETA &amp; Wake-Up Alarm Radius Calculator | B47 Tech</title>
+    <meta name="description" content="Calculate great-circle distance between two GPS coordinates using the Haversine formula, estimate arrival ETA by travel mode, and find a safe wake-up alarm radius." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/tools/gps-distance-eta-calculator.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/tools/gps-distance-eta-calculator.html" />
+    <meta property="og:title" content="GPS Distance, Travel ETA &amp; Wake-Up Alarm Radius Calculator | B47 Tech" />
+    <meta property="og:description" content="Client-side Haversine distance calculator with travel mode presets and recommended GPS arrival alert thresholds." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/distance-alarm/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GPS Distance, Travel ETA & Wake-Up Alarm Radius Calculator",
+      "url": "https://b47tech.com/tools/gps-distance-eta-calculator.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" }
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Tools</a></li>
+              <li class="nav-item"><a href="../guides/" class="nav-link">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../distancealarm/" class="btn btn-outline btn-sm header-cta">Distance Alarm App</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Tools</a></li>
+              <li class="mobile-nav-item"><a href="../guides/" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../about.html" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <section class="policy-hero">
+        <div class="container">
+          <a href="./" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>All Free Tools</span>
+          </a>
+          <div class="section-header" style="text-align: left; margin: 0;">
+            <span class="section-tag accent">Travel &amp; Navigation Tool</span>
+            <h1 class="policy-title" style="font-size: clamp(26px, 4vw, 40px);">GPS Distance, Travel ETA &amp; Wake-Up Radius Calculator</h1>
+            <p class="product-hero-desc">
+              Compute the straight-line (great-circle) distance between two latitude/longitude points using the <strong>Haversine formula</strong>—the same math used inside GPS arrival alarms—plus compass bearing, estimated travel time, and a recommended wake-up alert threshold so you never miss your stop.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main class="section">
+        <div class="container">
+          <div class="tool-workspace">
+            <div class="tool-panel">
+              <h2 class="tool-panel-title">Coordinates &amp; Travel Mode</h2>
+              <p class="tool-panel-subtitle">Paste coordinates directly from any map app (decimal degrees) or try a sample route below.</p>
+
+              <div class="tool-preset-row">
+                <button type="button" class="tool-preset-btn active" data-route="13.0827,80.2707,12.9716,77.5946,75">Chennai → Bengaluru</button>
+                <button type="button" class="tool-preset-btn" data-route="19.0760,72.8777,18.5204,73.8567,60">Mumbai → Pune</button>
+                <button type="button" class="tool-preset-btn" data-route="51.5074,-0.1278,51.4700,-0.4543,40">Central London → Heathrow</button>
+              </div>
+
+              <div id="gps-error" class="tool-error" role="alert"></div>
+
+              <div class="tool-form-grid">
+                <div class="tool-field">
+                  <label for="lat1">Start Latitude (°)</label>
+                  <input id="lat1" type="number" step="any" min="-90" max="90" value="13.0827" class="tool-input" />
+                </div>
+                <div class="tool-field">
+                  <label for="lon1">Start Longitude (°)</label>
+                  <input id="lon1" type="number" step="any" min="-180" max="180" value="80.2707" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="lat2">Destination Latitude (°)</label>
+                  <input id="lat2" type="number" step="any" min="-90" max="90" value="12.9716" class="tool-input" />
+                </div>
+                <div class="tool-field">
+                  <label for="lon2">Destination Longitude (°)</label>
+                  <input id="lon2" type="number" step="any" min="-180" max="180" value="77.5946" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="mode">Travel Mode Preset</label>
+                  <select id="mode" class="tool-select">
+                    <option value="22">City Bus / Traffic (22 km/h)</option>
+                    <option value="35">Metro / Suburban Rail (35 km/h)</option>
+                    <option value="55">Shuttle / Cab Highway (55 km/h)</option>
+                    <option value="75" selected>Express Train (75 km/h)</option>
+                    <option value="110">High-Speed Rail (110 km/h)</option>
+                    <option value="5">Walking (5 km/h)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="speed">Average Speed (km/h)</label>
+                  <input id="speed" type="number" min="1" max="1200" step="1" value="75" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="buffer-min">Desired Wake-Up Lead Time (min)</label>
+                  <input id="buffer-min" type="number" min="1" max="60" step="1" value="3" class="tool-input" />
+                  <span class="tool-hint">Time needed to wake up, grab bags &amp; reach the door.</span>
+                </div>
+
+                <div class="tool-field">
+                  <label for="route-factor">Road/Track Detour Multiplier</label>
+                  <input id="route-factor" type="number" min="1.0" max="2.0" step="0.05" value="1.20" class="tool-input" />
+                  <span class="tool-hint">1.0 = straight line; 1.15–1.30 = typical road/rail path.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-panel">
+              <h2 class="tool-panel-title">Distance, Bearing &amp; Alarm Timing</h2>
+              <p class="tool-panel-subtitle">All calculations execute locally—no location history is sent to any server.</p>
+
+              <div class="tool-results-grid">
+                <div class="tool-stat-box accent">
+                  <div class="tool-stat-label">Great-Circle Distance</div>
+                  <div class="tool-stat-value" id="out-km">290.17 km</div>
+                  <div class="tool-stat-sub" id="out-mi">180.30 miles</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Compass Bearing</div>
+                  <div class="tool-stat-value" id="out-bearing">268° W</div>
+                  <div class="tool-stat-sub">Initial heading from start</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Est. Travel ETA (w/ detour)</div>
+                  <div class="tool-stat-value" id="out-eta">4h 38m</div>
+                  <div class="tool-stat-sub" id="out-path-km">≈ 348.2 km route path</div>
+                </div>
+
+                <div class="tool-stat-box accent">
+                  <div class="tool-stat-label">Recommended Alarm Radius</div>
+                  <div class="tool-stat-value" id="out-radius">3.75 km</div>
+                  <div class="tool-stat-sub" id="out-stages">3-stage: 3.75 km → 2.0 km → 750 m</div>
+                </div>
+              </div>
+
+              <div class="tool-note-box">
+                <strong>Why Distance Alarms Use Straight-Line Math:</strong> Real-time GPS wake-up apps compute Haversine distance offline with zero mobile data or routing API calls. Adding a slight lead-time buffer (3–5 minutes on express trains, 1–2 minutes on city buses) ensures the alarm rings comfortably before your halt.
+              </div>
+            </div>
+          </div>
+
+          <section class="section" style="padding-bottom: 0;">
+            <div class="rich-prose-section">
+              <div class="section-header" style="text-align: left; margin-bottom: 18px;">
+                <span class="section-tag">Formula Reference</span>
+                <h2 class="section-title">How the Haversine Formula Works</h2>
+              </div>
+              <p>
+                Because Earth is approximately a sphere (mean radius <code>R = 6,371 km</code>), Euclidean flat-map subtraction produces large errors over longer distances. The <strong>Haversine formula</strong> calculates the shortest surface arc ("great-circle" distance) between two latitude/longitude pairs in radians:
+              </p>
+              <pre><code>a = sin²(Δφ / 2) + cos(φ₁) · cos(φ₂) · sin²(Δλ / 2)
+c = 2 · atan2(√a, √(1 − a))
+d = R · c</code></pre>
+              <p>
+                Road and railway tracks rarely travel in a perfectly straight line, so this estimator also lets you apply a practical <strong>detour multiplier</strong> (typically <code>1.15×</code> to <code>1.30×</code> for intercity routes) when calculating ETA. Your wake-up radius is computed straight-line as <code>speed (km/min) × lead time (min)</code>, clamped to at least <strong>250 m</strong> to stay well above typical urban GPS jitter.
+              </p>
+
+              <div class="related-resources-grid" style="margin-top: 28px;">
+                <a href="../guides/how-gps-distance-alarms-save-battery.html" class="related-resource-card">
+                  <span>Related Guide</span>
+                  <strong>How GPS Distance Alarms Work on Android (and Stop Missed Stops)</strong>
+                  <small>Foreground services, GPS jitter filtering, and manufacturer battery-saver checklists.</small>
+                </a>
+                <a href="../distancealarm/" class="related-resource-card">
+                  <span>Android App</span>
+                  <strong>Distance Alarm (Zero Ads, Zero Tracking)</strong>
+                  <small>Wake up reliably before your bus, metro, or train stop with staged alerts and ephemeral on-device GPS.</small>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a><span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Tools</a><span class="sep">·</span>
+                <a href="../guides/" class="footer-nav-link">Guides</a><span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a><span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a><span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a><span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var y = document.getElementById('current-year'); if (y) y.textContent = new Date().getFullYear();
+        var h = document.getElementById('site-header');
+        window.addEventListener('scroll', function () { if (h) h.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+        var navC = document.getElementById('mobile-nav-toggle'), navL = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navC && navL) { navC.addEventListener('change', function () { navL.setAttribute('aria-expanded', navC.checked ? 'true' : 'false'); }); }
+
+        var lat1El = document.getElementById('lat1');
+        var lon1El = document.getElementById('lon1');
+        var lat2El = document.getElementById('lat2');
+        var lon2El = document.getElementById('lon2');
+        var modeEl = document.getElementById('mode');
+        var speedEl = document.getElementById('speed');
+        var bufferEl = document.getElementById('buffer-min');
+        var factorEl = document.getElementById('route-factor');
+        var errBox = document.getElementById('gps-error');
+
+        function toRad(d) { return d * Math.PI / 180; }
+        function toDeg(r) { return r * 180 / Math.PI; }
+
+        function compass(deg) {
+          var dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+          return dirs[Math.round(deg / 45) % 8];
+        }
+
+        function fmtDist(km) {
+          if (km < 1) return Math.round(km * 1000) + ' m';
+          return km.toFixed(2) + ' km';
+        }
+
+        function update() {
+          var la1 = parseFloat(lat1El.value), lo1 = parseFloat(lon1El.value);
+          var la2 = parseFloat(lat2El.value), lo2 = parseFloat(lon2El.value);
+          var spd = Math.max(1, parseFloat(speedEl.value) || 40);
+          var buf = Math.max(1, parseFloat(bufferEl.value) || 3);
+          var fac = Math.max(1, Math.min(2.5, parseFloat(factorEl.value) || 1.2));
+
+          if ([la1, lo1, la2, lo2].some(isNaN) || Math.abs(la1) > 90 || Math.abs(la2) > 90 || Math.abs(lo1) > 180 || Math.abs(lo2) > 180) {
+            errBox.textContent = 'Enter valid decimal degrees (latitude −90 to 90, longitude −180 to 180).';
+            errBox.classList.add('visible');
+            return;
+          }
+          errBox.classList.remove('visible');
+
+          var R = 6371;
+          var dLat = toRad(la2 - la1);
+          var dLon = toRad(lo2 - lo1);
+          var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(toRad(la1)) * Math.cos(toRad(la2)) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+          var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          var km = R * c;
+          var mi = km * 0.621371;
+
+          var yB = Math.sin(dLon) * Math.cos(toRad(la2));
+          var xB = Math.cos(toRad(la1)) * Math.sin(toRad(la2)) - Math.sin(toRad(la1)) * Math.cos(toRad(la2)) * Math.cos(dLon);
+          var brng = (toDeg(Math.atan2(yB, xB)) + 360) % 360;
+
+          var pathKm = km * fac;
+          var totalMin = Math.round((pathKm / spd) * 60);
+          var hrs = Math.floor(totalMin / 60);
+          var mins = totalMin % 60;
+          var etaStr = hrs > 0 ? hrs + 'h ' + mins + 'm' : mins + ' min';
+
+          var recKm = Math.max(0.25, (spd / 60) * buf);
+          var s1 = recKm;
+          var s2 = Math.max(0.2, recKm * 0.55);
+          var s3 = Math.max(0.1, recKm * 0.22);
+
+          document.getElementById('out-km').textContent = fmtDist(km);
+          document.getElementById('out-mi').textContent = mi.toFixed(2) + ' miles';
+          document.getElementById('out-bearing').textContent = Math.round(brng) + '° ' + compass(brng);
+          document.getElementById('out-eta').textContent = etaStr;
+          document.getElementById('out-path-km').textContent = '≈ ' + pathKm.toFixed(1) + ' km route path';
+          document.getElementById('out-radius').textContent = fmtDist(recKm);
+          document.getElementById('out-stages').textContent = '3-stage: ' + fmtDist(s1) + ' → ' + fmtDist(s2) + ' → ' + fmtDist(s3);
+        }
+
+        modeEl.addEventListener('change', function () { speedEl.value = modeEl.value; update(); });
+        document.querySelectorAll('.tool-preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.tool-preset-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var p = btn.getAttribute('data-route').split(',');
+            lat1El.value = p[0]; lon1El.value = p[1]; lat2El.value = p[2]; lon2El.value = p[3]; speedEl.value = p[4];
+            update();
+          });
+        });
+        [lat1El, lon1El, lat2El, lon2El, speedEl, bufferEl, factorEl].forEach(function (el) { el.addEventListener('input', update); });
+        update();
+      })();
+    </script>
+  </body>
+</html>

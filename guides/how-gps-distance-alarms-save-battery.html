@@ -45,7 +45,7 @@
       "author": { "@type": "Person", "name": "Bharath Pandi" },
       "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-26",
       "mainEntityOfPage": "https://b47tech.com/guides/how-gps-distance-alarms-save-battery.html",
       "image": "https://b47tech.com/assets/apps/distance-alarm/app-logo.png"
     }
@@ -67,9 +67,10 @@
             <ul class="nav-list">
               <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
               <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
               <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
-              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
-              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
             </ul>
           </nav>
           <div class="header-actions">
@@ -186,6 +187,45 @@
               <div class="article-callout">
                 <p><strong>Privacy bonus:</strong> Distance calculation does not require uploading your GPS trail to any cloud server. All coordinate math can execute locally in memory on your phone and be discarded as soon as the trip ends.</p>
               </div>
+
+              <h2>OEM Battery-Killer Settings by Android Brand</h2>
+              <p>
+                Even a properly declared foreground service can be interrupted overnight if your phone manufacturer applies aggressive custom power management. Apply the matching toggle below before relying on any GPS alarm on a long trip:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Brand / Skin</th>
+                      <th>Exact Setting Path</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Samsung (One UI)</strong></td><td>Settings → Apps → App → Battery → Select <em>Unrestricted</em>; remove from Deep Sleeping Apps.</td></tr>
+                    <tr><td><strong>Xiaomi / Redmi / POCO</strong></td><td>App Info → Battery Saver → <em>No restrictions</em>; enable <em>Autostart</em> if available.</td></tr>
+                    <tr><td><strong>OnePlus / Realme / Oppo</strong></td><td>App Info → Battery Usage → Allow <em>Background Activity</em> and disable Auto-Optimize.</td></tr>
+                    <tr><td><strong>Vivo / iQOO</strong></td><td>Settings → Battery → Background Power Consumption Management → <em>High background power usage</em>.</td></tr>
+                    <tr><td><strong>Google Pixel (Stock)</strong></td><td>App Info → App battery usage → Choose <em>Unrestricted</em> and keep Precise Location ON.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>Planning Your Alert Distance Before Boarding</h2>
+              <p>
+                Want to know exactly how many kilometers before your station equals a 3-minute wake-up buffer? Enter your origin and destination coordinates into our free <a href="../tools/gps-distance-eta-calculator.html">GPS Distance, Travel ETA &amp; Wake-Up Radius Calculator</a>. It computes exact Haversine distance, compass heading, detour-adjusted ETA, and a 3-stage alert recommendation without storing your coordinates.
+              </p>
+
+              <h2>Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Does a GPS distance alarm drain the battery quickly on a 6-hour train ride?</summary>
+                  <div class="faq-answer">No—when implemented with adaptive polling intervals (checking less frequently when you are 100 km away and tightening accuracy only inside the final 5 km), typical usage stays around <strong>3%–6% battery</strong> over several hours with the screen off.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Will it still work when mobile data or cell signal drops in rural tunnels?</summary>
+                  <div class="faq-answer">Yes. GPS satellite receivers work completely offline without mobile data or Wi-Fi. While underground inside a tunnel, GPS pauses briefly until sky view returns, then immediately resumes distance checks upon exiting.</div>
+                </details>
+              </div>
             </article>
 
             <div class="article-cta-card">
@@ -207,7 +247,13 @@
               <div class="footer-legal-links">
                 <a href="../index.html" class="footer-nav-link">Home</a>
                 <span class="sep">·</span>
+                <a href="../tools/" class="footer-nav-link">Tools</a>
+                <span class="sep">·</span>
                 <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a>
+                <span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a>
                 <span class="sep">·</span>
                 <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
                 <span class="sep">·</span>

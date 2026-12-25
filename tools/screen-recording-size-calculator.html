@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Screen Recording File Size &amp; Bitrate Estimator (H.264 / H.265) | B47 Tech</title>
+    <meta name="description" content="Estimate MP4 screen recording file sizes, recommended video/audio bitrates, storage usage, and upload times for 720p, 1080p, 1440p, and 4K tutorials on Windows 10/11." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/tools/screen-recording-size-calculator.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/tools/screen-recording-size-calculator.html" />
+    <meta property="og:title" content="Screen Recording File Size &amp; Bitrate Estimator | B47 Tech" />
+    <meta property="og:description" content="Plan disk space and upload times for Windows screen recordings across resolution, FPS, codec, and audio bitrate." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/screen-recorder/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Screen Recording File Size & Bitrate Estimator",
+      "url": "https://b47tech.com/tools/screen-recording-size-calculator.html",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" }
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Tools</a></li>
+              <li class="nav-item"><a href="../guides/" class="nav-link">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../screenrecorder/" class="btn btn-outline btn-sm header-cta">Screen Recorder App</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Tools</a></li>
+              <li class="mobile-nav-item"><a href="../guides/" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../about.html" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <section class="policy-hero">
+        <div class="container">
+          <a href="./" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>All Free Tools</span>
+          </a>
+          <div class="section-header" style="text-align: left; margin: 0;">
+            <span class="section-tag accent">Windows &amp; Video Tool</span>
+            <h1 class="policy-title" style="font-size: clamp(26px, 4vw, 40px);">Screen Recording File Size &amp; Bitrate Estimator</h1>
+            <p class="product-hero-desc">
+              Before recording a 45-minute coding walkthrough, class lecture, or app demo, check how much SSD space it will use, pick a balanced bitrate for your resolution and frame rate, and estimate upload time on your internet connection.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main class="section">
+        <div class="container">
+          <div class="tool-workspace">
+            <div class="tool-panel">
+              <h2 class="tool-panel-title">Recording Settings</h2>
+              <p class="tool-panel-subtitle">Choose a preset or fine-tune custom video and audio bitrates.</p>
+
+              <div class="tool-preset-row">
+                <button type="button" class="tool-preset-btn active" data-rec="1080,30,h264,192,15,tutorial">1080p30 Tutorial</button>
+                <button type="button" class="tool-preset-btn" data-rec="1080,60,h264,192,10,demo">1080p60 App Demo</button>
+                <button type="button" class="tool-preset-btn" data-rec="720,30,h264,128,3,bug">720p30 Bug Report</button>
+                <button type="button" class="tool-preset-btn" data-rec="2160,60,h265,256,20,4k">4K60 H.265</button>
+              </div>
+
+              <div class="tool-form-grid">
+                <div class="tool-field">
+                  <label for="rec-res">Capture Resolution</label>
+                  <select id="rec-res" class="tool-select">
+                    <option value="720">1280 × 720 (720p HD)</option>
+                    <option value="1080" selected>1920 × 1080 (1080p FHD)</option>
+                    <option value="1440">2560 × 1440 (1440p QHD)</option>
+                    <option value="2160">3840 × 2160 (4K UHD)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-fps">Frame Rate (FPS)</label>
+                  <select id="rec-fps" class="tool-select">
+                    <option value="24">24 FPS (Presentations)</option>
+                    <option value="30" selected>30 FPS (Tutorials &amp; Code)</option>
+                    <option value="60">60 FPS (Smooth UI / Gaming)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-codec">Video Codec</label>
+                  <select id="rec-codec" class="tool-select">
+                    <option value="h264" selected>H.264 / AVC (Best compatibility)</option>
+                    <option value="h265">H.265 / HEVC (~35% smaller)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-motion">Scene Content Type</label>
+                  <select id="rec-motion" class="tool-select">
+                    <option value="0.65" selected>Slides / Static Code (Low motion)</option>
+                    <option value="1.0">App Demos / Browsing (Medium)</option>
+                    <option value="1.45">Fast Gameplay / Video (High motion)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-min">Duration (Minutes)</label>
+                  <input id="rec-min" type="number" min="0.5" max="600" step="0.5" value="15" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-audio">Audio Bitrate (AAC)</label>
+                  <select id="rec-audio" class="tool-select">
+                    <option value="0">No Audio (0 kbps)</option>
+                    <option value="128">128 kbps (Voice only)</option>
+                    <option value="192" selected>192 kbps (Voice + System)</option>
+                    <option value="256">256 kbps (High fidelity)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-upload">Upload Speed (Mbps)</label>
+                  <input id="rec-upload" type="number" min="1" max="10000" step="1" value="25" class="tool-input" />
+                  <span class="tool-hint">Used only to estimate YouTube/Drive upload duration.</span>
+                </div>
+
+                <div class="tool-field">
+                  <label for="rec-vbr-override">Custom Video Bitrate (Mbps, optional)</label>
+                  <input id="rec-vbr-override" type="number" min="0" max="200" step="0.5" placeholder="Auto" class="tool-input" />
+                  <span class="tool-hint">Leave blank to use recommended bitrate automatically.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-panel">
+              <h2 class="tool-panel-title">Estimated Output</h2>
+              <p class="tool-panel-subtitle">Includes ~2% MP4 container overhead. Actual VBR files may be smaller on static screens.</p>
+
+              <div class="tool-results-grid">
+                <div class="tool-stat-box accent">
+                  <div class="tool-stat-label">Estimated File Size</div>
+                  <div class="tool-stat-value" id="out-size">472 MB</div>
+                  <div class="tool-stat-sub" id="out-per-hr">≈ 1.84 GB per hour</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Total Bitrate</div>
+                  <div class="tool-stat-value" id="out-bitrate">4.09 Mbps</div>
+                  <div class="tool-stat-sub" id="out-br-split">3.9 Mbps video + 192 kbps audio</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Est. Upload Time</div>
+                  <div class="tool-stat-value" id="out-upload">2m 35s</div>
+                  <div class="tool-stat-sub" id="out-upload-sub">At 25 Mbps sustained</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Recommended Encoder</div>
+                  <div class="tool-stat-value" id="out-encoder" style="font-size: 16px;">Hardware H.264</div>
+                  <div class="tool-stat-sub">Quick Sync / NVENC / AMF</div>
+                </div>
+              </div>
+
+              <div class="tool-bar-group">
+                <div>
+                  <div class="tool-bar-label"><span>Video Track Share</span><span id="lbl-vid-pct">95%</span></div>
+                  <div class="tool-bar-track"><div id="bar-vid" class="tool-bar-fill" style="width: 95%;"></div></div>
+                </div>
+                <div>
+                  <div class="tool-bar-label"><span>Audio Track Share</span><span id="lbl-aud-pct">5%</span></div>
+                  <div class="tool-bar-track"><div id="bar-aud" class="tool-bar-fill secondary" style="width: 5%;"></div></div>
+                </div>
+              </div>
+
+              <div class="tool-note-box">
+                <strong>Practical Tip:</strong> Variable Bitrate (VBR) recorders dynamically drop bit usage while your slide or code editor sits still—so static tutorials often finish <strong>30–50% smaller</strong> than the constant-bitrate ceiling above.
+              </div>
+            </div>
+          </div>
+
+          <section class="section" style="padding-bottom: 0;">
+            <div class="rich-prose-section">
+              <div class="section-header" style="text-align: left; margin-bottom: 18px;">
+                <span class="section-tag">Formula Reference</span>
+                <h2 class="section-title">How Video File Size Is Calculated</h2>
+              </div>
+              <pre><code>Size (Megabytes) = [(Video Mbps + Audio Mbps) × Duration (seconds)] ÷ 8 × 1.02</code></pre>
+              <p>
+                Notice the division by <strong>8</strong>: network speeds and encoder bitrates are measured in <em>megabits</em> per second (Mbps), while file sizes on Windows Explorer are measured in <em>megabytes</em> (MB). For crisp, easy-to-edit MP4 files that upload cleanly to YouTube, Slack, GitHub issues, or Microsoft Teams, <strong>1080p at 30 FPS in H.264</strong> remains the most reliable default across laptops.
+              </p>
+
+              <div class="related-resources-grid" style="margin-top: 28px;">
+                <a href="../guides/windows-screen-recording-settings-guide.html" class="related-resource-card">
+                  <span>Related Guide</span>
+                  <strong>Best Windows 10 &amp; 11 Screen Recording Settings for Tutorials and Demos</strong>
+                  <small>Capture mode choices, echo-free dual audio routing, hardware acceleration, and pre-record checklist.</small>
+                </a>
+                <a href="../screenrecorder/" class="related-resource-card">
+                  <span>Windows App</span>
+                  <strong>B47 Screen Recorder (Microsoft Store)</strong>
+                  <small>Lightweight hardware-accelerated Windows screen recorder for full display, window, or custom region capture.</small>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a><span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Tools</a><span class="sep">·</span>
+                <a href="../guides/" class="footer-nav-link">Guides</a><span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a><span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a><span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a><span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var y = document.getElementById('current-year'); if (y) y.textContent = new Date().getFullYear();
+        var h = document.getElementById('site-header');
+        window.addEventListener('scroll', function () { if (h) h.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+        var navC = document.getElementById('mobile-nav-toggle'), navL = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navC && navL) { navC.addEventListener('change', function () { navL.setAttribute('aria-expanded', navC.checked ? 'true' : 'false'); }); }
+
+        var resEl = document.getElementById('rec-res');
+        var fpsEl = document.getElementById('rec-fps');
+        var codecEl = document.getElementById('rec-codec');
+        var motionEl = document.getElementById('rec-motion');
+        var minEl = document.getElementById('rec-min');
+        var audEl = document.getElementById('rec-audio');
+        var upEl = document.getElementById('rec-upload');
+        var ovrEl = document.getElementById('rec-vbr-override');
+
+        var BASE_MBPS = { '720': 3.5, '1080': 6.0, '1440': 11.0, '2160': 24.0 };
+
+        function fmtBytesMB(mb) {
+          if (mb >= 1024) return (mb / 1024).toFixed(2) + ' GB';
+          return Math.round(mb) + ' MB';
+        }
+
+        function fmtTime(sec) {
+          var s = Math.max(1, Math.round(sec));
+          var hrs = Math.floor(s / 3600);
+          var m = Math.floor((s % 3600) / 60);
+          var r = s % 60;
+          if (hrs > 0) return hrs + 'h ' + m + 'm';
+          if (m > 0) return m + 'm ' + r + 's';
+          return r + 's';
+        }
+
+        function update() {
+          var res = resEl.value;
+          var fps = parseInt(fpsEl.value, 10);
+          var codec = codecEl.value;
+          var motion = parseFloat(motionEl.value);
+          var mins = Math.max(0.5, parseFloat(minEl.value) || 15);
+          var audMbps = (parseInt(audEl.value, 10) || 0) / 1000;
+          var upMbps = Math.max(1, parseFloat(upEl.value) || 25);
+
+          var fpsFactor = fps === 60 ? 1.45 : (fps === 24 ? 0.85 : 1.0);
+          var codecFactor = codec === 'h265' ? 0.65 : 1.0;
+          var custom = parseFloat(ovrEl.value);
+          var vidMbps = (!isNaN(custom) && custom > 0) ? custom : (BASE_MBPS[res] * fpsFactor * codecFactor * motion);
+
+          var totalMbps = vidMbps + audMbps;
+          var secs = mins * 60;
+          var sizeMB = (totalMbps * secs / 8) * 1.02;
+          var perHrMB = (totalMbps * 3600 / 8) * 1.02;
+          var upSec = (sizeMB * 8) / upMbps;
+
+          var vPct = totalMbps > 0 ? Math.round((vidMbps / totalMbps) * 100) : 100;
+          var aPct = 100 - vPct;
+
+          document.getElementById('out-size').textContent = fmtBytesMB(sizeMB);
+          document.getElementById('out-per-hr').textContent = '≈ ' + fmtBytesMB(perHrMB) + ' per hour';
+          document.getElementById('out-bitrate').textContent = totalMbps.toFixed(2) + ' Mbps';
+          document.getElementById('out-br-split').textContent = vidMbps.toFixed(1) + ' Mbps video + ' + Math.round(audMbps * 1000) + ' kbps audio';
+          document.getElementById('out-upload').textContent = fmtTime(upSec);
+          document.getElementById('out-upload-sub').textContent = 'At ' + upMbps + ' Mbps sustained';
+          document.getElementById('out-encoder').textContent = codec === 'h265' ? 'Hardware H.265 (HEVC)' : 'Hardware H.264 (AVC)';
+          document.getElementById('lbl-vid-pct').textContent = vPct + '%';
+          document.getElementById('lbl-aud-pct').textContent = aPct + '%';
+          document.getElementById('bar-vid').style.width = vPct + '%';
+          document.getElementById('bar-aud').style.width = aPct + '%';
+        }
+
+        document.querySelectorAll('.tool-preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.tool-preset-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var p = btn.getAttribute('data-rec').split(',');
+            resEl.value = p[0]; fpsEl.value = p[1]; codecEl.value = p[2]; audEl.value = p[3]; minEl.value = p[4];
+            ovrEl.value = '';
+            motionEl.value = p[5] === 'demo' ? '1.0' : (p[5] === '4k' ? '1.0' : '0.65');
+            update();
+          });
+        });
+
+        [resEl, fpsEl, codecEl, motionEl, minEl, audEl, upEl, ovrEl].forEach(function (el) {
+          el.addEventListener('input', update);
+          el.addEventListener('change', update);
+        });
+        update();
+      })();
+    </script>
+  </body>
+</html>

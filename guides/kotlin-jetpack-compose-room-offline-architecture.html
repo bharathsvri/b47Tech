@@ -45,7 +45,7 @@
       "author": { "@type": "Person", "name": "Bharath Pandi" },
       "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-26",
       "mainEntityOfPage": "https://b47tech.com/guides/kotlin-jetpack-compose-room-offline-architecture.html",
       "image": "https://b47tech.com/assets/branding/B47-banner.png"
     }
@@ -67,9 +67,10 @@
             <ul class="nav-list">
               <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
               <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
               <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
-              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
-              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
             </ul>
           </nav>
           <div class="header-actions">
@@ -169,6 +170,36 @@ interface TransactionDao {
               <p>
                 Keeping your architecture lean—Kotlin, Jetpack Compose, Room SQLite, Material 3, and minimal third-party dependencies—reduces APK size, improves startup latency on budget phones, and makes solo maintenance genuinely enjoyable years after version 1.0 ships.
               </p>
+
+              <h2>6. Atomic Multi-Table Transfers Example</h2>
+              <p>
+                Whenever a user moves money between two accounts (or undoes a cricket delivery that simultaneously updates team score, bowler overs, batter runs, and partnership), wrap every write inside Room's <code>withTransaction</code> or <code>@Transaction</code> block so partial state can never be written if the OS kills your process:
+              </p>
+              <pre><code>@Transaction
+suspend fun recordTransfer(
+    fromAccountId: Long,
+    toAccountId: Long,
+    amountMinor: Long,
+    timestamp: Long
+) {
+    require(amountMinor &gt; 0) { "Transfer amount must be positive" }
+    require(fromAccountId != toAccountId) { "Accounts must differ" }
+    accountDao.adjustBalance(fromAccountId, -amountMinor)
+    accountDao.adjustBalance(toAccountId, +amountMinor)
+    transactionDao.insertTransfer(fromAccountId, toAccountId, amountMinor, timestamp)
+}</code></pre>
+
+              <h2>7. Offline Testing Checklist Before Release</h2>
+              <ol>
+                <li>Enable <strong>Airplane Mode</strong> and run through every primary screen, filter, export, and dialog—confirm zero loading spinners or unexpected crashes.</li>
+                <li>Install your <strong>previous release APK</strong>, insert sample records, then upgrade in-place to the new APK to prove your Room migration keeps 100% of existing data intact.</li>
+                <li>Verify exported CSV files open cleanly in Excel/Sheets with UTF-8 BOM handling for currency symbols like <code>₹</code> or <code>€</code> and proper escaping of commas in user notes.</li>
+                <li>Run with Android's <em>Don't keep activities</em> Developer Option enabled to catch state lost during process death or screen rotation.</li>
+              </ol>
+
+              <p>
+                Interested in UI accessibility details for Kotlin &amp; Compose apps too? Read our companion article on <a href="./accessible-color-blind-friendly-game-ui.html">Designing Color-Blind-Friendly Mobile Games &amp; Accessible UI</a>.
+              </p>
             </article>
 
             <div class="article-cta-card">
@@ -190,7 +221,13 @@ interface TransactionDao {
               <div class="footer-legal-links">
                 <a href="../index.html" class="footer-nav-link">Home</a>
                 <span class="sep">·</span>
+                <a href="../tools/" class="footer-nav-link">Tools</a>
+                <span class="sep">·</span>
                 <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a>
+                <span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a>
                 <span class="sep">·</span>
                 <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
                 <span class="sep">·</span>

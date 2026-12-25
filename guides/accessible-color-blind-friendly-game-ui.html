@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Designing Color-Blind-Friendly Mobile Games &amp; Accessible UI | B47 Tech</title>
+    <meta name="description" content="Engineering guide to color-vision deficiency (CVD) accessibility in mobile games and Material 3 apps: redundant shape cues, WCAG contrast ratios, touch-target ergonomics, and testing workflows." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/guides/accessible-color-blind-friendly-game-ui.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://b47tech.com/guides/accessible-color-blind-friendly-game-ui.html" />
+    <meta property="og:title" content="Designing Color-Blind-Friendly Mobile Games &amp; Accessible UI" />
+    <meta property="og:description" content="How to design fast reflex games and utility apps that remain legible for red-green and blue-yellow color-vision deficiencies." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/color-tap/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Designing Color-Blind-Friendly Mobile Games & Accessible UI",
+      "author": { "@type": "Person", "name": "Bharath Pandi" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "mainEntityOfPage": "https://b47tech.com/guides/accessible-color-blind-friendly-game-ui.html",
+      "image": "https://b47tech.com/assets/apps/color-tap/app-logo.png"
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../index.html#apps" class="btn btn-outline btn-sm header-cta">Explore Apps</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="../tools/" class="mobile-nav-link">Tools</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../about.html" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="policy-main" style="padding-top: calc(var(--header-height) + 40px);">
+        <div class="container">
+          <div class="article-layout">
+            <a href="./" class="policy-breadcrumb" style="margin-bottom: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Guides</span>
+            </a>
+
+            <header class="article-header-card">
+              <span class="category-badge">UI &amp; Accessibility</span>
+              <h1 class="article-title">Designing Color-Blind-Friendly Mobile Games &amp; Accessible UI</h1>
+              <p class="article-lead">
+                Approximately 1 in 12 men and 1 in 200 women experience some form of color-vision deficiency (CVD). When building fast-paced arcade games like Color Tap Challenge—or everyday finance and utility apps—relying purely on hue locks out millions of players. Here is a practical engineering checklist to design interfaces everyone can read instantly.
+              </p>
+              <div class="article-meta">
+                <span>By <strong>Bharath Pandi</strong> (B47 Tech)</span>
+                <span>·</span>
+                <span>Published Dec 26, 2026</span>
+                <span>·</span>
+                <span>8 min read</span>
+              </div>
+            </header>
+
+            <article class="article-body">
+              <h2>1. Understand the Three Main Color-Vision Deficiencies</h2>
+              <p>
+                Accessibility does not mean turning your game monochrome. It means ensuring that every pair of interactive states stays visually distinguishable even when specific retinal cones overlap or are absent:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>CVD Type</th>
+                      <th>Affected Perception</th>
+                      <th>Risky UI Color Pairs to Avoid Alone</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Deuteranopia / Deuteranomaly</strong></td>
+                      <td>Green-weak / green-blind (most common)</td>
+                      <td>Red vs. Green, Orange vs. Chartreuse, Purple vs. Blue</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Protanopia / Protanomaly</strong></td>
+                      <td>Red-weak / red-blind (red appears darker)</td>
+                      <td>Red text on dark slate background, Red vs. Black/Brown</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tritanopia / Tritanomaly</strong></td>
+                      <td>Blue-yellow deficiency (rarer)</td>
+                      <td>Blue vs. Green, Yellow vs. Pink/Light Gray</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>2. Pair Every Color With a Distinct Shape, Icon, or Label</h2>
+              <p>
+                In a reflex game where players have less than 800 milliseconds to tap a matching tile, reading small captions is too slow. The cleanest engineering solution is <strong>redundant geometric encoding</strong>—giving each color tile its own unmistakable silhouette:
+              </p>
+              <ul>
+                <li><strong>Red tile →</strong> Circle or Solid Square</li>
+                <li><strong>Blue tile →</strong> Triangle or Diamond</li>
+                <li><strong>Green tile →</strong> Plus / Cross or Hexagon</li>
+                <li><strong>Yellow tile →</strong> Star or Ring</li>
+              </ul>
+              <p>
+                The exact same rule improves utility apps: in expense trackers, pair debit/credit red and green numbers with explicit <code>−</code> / <code>+</code> signs and directional arrows so balances remain clear even in bright outdoor sunlight or grayscale battery-saver mode.
+              </p>
+
+              <h2>3. Use Luminance Contrast, Not Just Hue Shifts</h2>
+              <p>
+                If you convert your entire screenshot to grayscale and two adjacent buttons blend into the exact same shade of gray, players with CVD (and anyone viewing an older OLED phone under midday sun) will mis-tap constantly.
+              </p>
+              <ul>
+                <li>Follow <strong>WCAG 2.1 AA</strong> minimum contrast: <code>4.5:1</code> for body text and <code>3.0:1</code> for large headings, icons, and active UI borders.</li>
+                <li>Stagger brightness across a game palette so colors differ in <em>value</em> (light vs. dark) as well as hue.</li>
+                <li>Avoid saturated neon red text directly on deep black backgrounds—it shimmers optically for many readers and drops dramatically in luminance for protanopia users.</li>
+              </ul>
+
+              <h2>4. Touch Target Size &amp; Thumb Ergonomics</h2>
+              <p>
+                Good visual cues only solve half the problem. Under Android Material Design 3 accessibility guidelines, every interactive element should maintain a minimum touch area of <strong>48 × 48 dp</strong> with generous padding between neighboring choices so fast thumb taps do not trigger adjacent game tiles or destructive buttons.
+              </p>
+              <div class="article-callout">
+                <p><strong>Reflex-game detail:</strong> Add subtle haptic feedback (distinct light tick vs. firm error thud) and an optional sound mute toggle. Multi-sensory feedback helps players build muscle memory without depending solely on screen flashes.</p>
+              </div>
+
+              <h2>5. Free Built-In Ways to Test Your Android UI Before Shipping</h2>
+              <p>
+                You do not need paid plugins to catch CVD collisions during development:
+              </p>
+              <ol>
+                <li><strong>Android Developer Options → Simulate Color Space:</strong> Toggle <em>Deuteranomaly</em>, <em>Protanomaly</em>, and <em>Tritanomaly</em> directly on your test phone and play 3 full rounds of your app or game.</li>
+                <li><strong>Grayscale Check (Digital Wellbeing / Bedtime Mode):</strong> Confirm that every button, active tab, chart slice, and game objective remains readable with zero color saturation.</li>
+                <li><strong>200% System Font Scaling:</strong> Test long labels, dialogs, and high-score counters to verify text never clips or overlaps tap targets.</li>
+              </ol>
+
+              <h2>6. Don't Forget Photosensitivity &amp; Motion Preferences</h2>
+              <p>
+                Rapid full-screen strobe flashes can trigger eye strain or photosensitive reactions. Avoid flashing high-contrast areas faster than 3 times per second, keep combo animations smooth and short, and respect system reduced-motion settings on web and mobile alike.
+              </p>
+            </article>
+
+            <div class="article-cta-card">
+              <div>
+                <h3>See Color-Blind-Friendly Design in Action</h3>
+                <p>Check out Color Tap Challenge on Google Play—or review its dedicated privacy policy and B47 Tech engineering notes.</p>
+              </div>
+              <a href="../colortapchallenge/" class="btn btn-primary btn-sm">Color Tap Details →</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a><span class="sep">·</span>
+                <a href="../tools/" class="footer-nav-link">Tools</a><span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Guides</a><span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a><span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a><span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a><span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function(){var y=document.getElementById('current-year');if(y)y.textContent=new Date().getFullYear();var h=document.getElementById('site-header');window.addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var c=document.getElementById('mobile-nav-toggle'),l=document.querySelector('label[for="mobile-nav-toggle"]');if(c&&l){c.addEventListener('change',function(){l.setAttribute('aria-expanded',c.checked?'true':'false');});}})();
+    </script>
+  </body>
+</html>

@@ -129,9 +129,10 @@
             <ul class="nav-list">
               <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
               <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
-              <li class="nav-item"><a href="./privacy-policy.html" class="nav-link">Privacy Policy</a></li>
-              <li class="nav-item"><a href="./terms.html" class="nav-link">Terms</a></li>
-              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
+              <li class="nav-item"><a href="../guides/" class="nav-link">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
             </ul>
           </nav>
 
@@ -386,9 +387,77 @@
         </section>
 
         <!-- =================================================================
-             Privacy & Support Callout
+             How It Works, Reliability & FAQ
              ================================================================= -->
         <section class="section">
+          <div class="container">
+            <div class="rich-prose-section">
+              <div class="section-header" style="text-align: left; margin-bottom: 18px;">
+                <span class="section-tag accent">Reliability &amp; Permissions</span>
+                <h2 class="section-title">How Distance Alarm Prevents Missed Stops</h2>
+              </div>
+
+              <p>
+                Time-based clock alarms break whenever traffic slows a city bus down or an express train pulls in early. <strong>Distance Alarm</strong> computes real-time straight-line distance to your destination using the <strong>Haversine formula</strong> entirely on your phone—triggering staged arrival alerts even when mobile data drops in rural areas.
+              </p>
+
+              <h3>Permission Transparency</h3>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Android Permission</th>
+                      <th>Why It Is Needed</th>
+                      <th>Data Sent to Servers?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Precise Location</strong></td><td>Calculate accurate remaining distance in meters to your chosen stop.</td><td>Never (ephemeral in-memory)</td></tr>
+                    <tr><td><strong>Foreground Service (Location)</strong></td><td>Keep tracking alive reliably while your phone screen stays locked in your pocket.</td><td>Never</td></tr>
+                    <tr><td><strong>Notifications</strong></td><td>Show live remaining distance status and sound arrival alarm notifications.</td><td>Never</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Recommended Alert Thresholds</h3>
+              <ul>
+                <li><strong>City Bus or Metro:</strong> Set 500 m – 800 m so you have enough time to stand up and reach the exit door before short platform halts.</li>
+                <li><strong>Intercity Express Train:</strong> Set 2 km – 5 km to account for cruising speed and gathering luggage.</li>
+                <li><strong>Cab or Night Shuttle:</strong> Set 300 m – 500 m for precise wake-up timing without ringing too early.</li>
+              </ul>
+
+              <h3>Frequently Asked Questions</h3>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Why should I disable battery optimization for Distance Alarm?</summary>
+                  <div class="faq-answer">Manufacturers like Samsung, Xiaomi, OnePlus, Oppo, and Vivo aggressively pause background location apps while sleeping. Setting Distance Alarm to <strong>Unrestricted</strong> ensures the foreground service wakes you up reliably at your stop.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Are there any ads or location-tracking SDKs in Distance Alarm?</summary>
+                  <div class="faq-answer">No. Distance Alarm is completely free with zero ads, zero user accounts, and zero third-party analytics or location-broker SDKs.</div>
+                </details>
+              </div>
+
+              <div class="related-resources-grid" style="margin-top: 28px;">
+                <a href="../tools/gps-distance-eta-calculator.html" class="related-resource-card">
+                  <span>Free Browser Tool</span>
+                  <strong>GPS Distance, Travel ETA &amp; Wake-Up Radius Calculator</strong>
+                  <small>Calculate exact Haversine distance and ideal alert radius for your route.</small>
+                </a>
+                <a href="../guides/how-gps-distance-alarms-save-battery.html" class="related-resource-card">
+                  <span>Companion Guide</span>
+                  <strong>How GPS Distance Alarms Work on Android (and Stop Missed Stops)</strong>
+                  <small>Step-by-step battery-killer checklist for Samsung, Xiaomi, OnePlus, Vivo, and Pixel devices.</small>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Privacy & Support Callout
+             ================================================================= -->
+        <section class="section section-alt">
           <div class="container">
             <div class="product-support-card">
               <div class="product-support-info">
@@ -421,9 +490,11 @@
               <span class="footer-tagline-sub">
                 <a href="privacy-policy.html" class="footer-nav-link">App Privacy Policy</a> ·
                 <a href="terms.html" class="footer-nav-link">Terms of Service</a> ·
+                <a href="../tools/" class="footer-nav-link">Tools</a> ·
                 <a href="../guides/" class="footer-nav-link">Guides</a> ·
+                <a href="../about.html" class="footer-nav-link">About</a> ·
+                <a href="../contact.html" class="footer-nav-link">Contact</a> ·
                 <a href="../privacy-policy.html" class="footer-nav-link">Site Privacy Policy</a> ·
-                <a href="mailto:bharathsvri@gmail.com" class="footer-nav-link">Contact Support</a> ·
                 <a href="../index.html" class="footer-nav-link">B47 Tech Home</a>
               </span>
             </div>

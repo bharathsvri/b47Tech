@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>Cricket Run Rate, Chase &amp; NRR Calculator (Base-6 Overs) | B47 Tech</title>
+    <meta name="description" content="Free cricket calculator for Current Run Rate (CRR), Required Run Rate (RRR), projected scores, and tournament Net Run Rate (NRR) with proper .1 to .5 over validation and all-out quota rules." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/tools/cricket-run-rate-calculator.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/tools/cricket-run-rate-calculator.html" />
+    <meta property="og:title" content="Cricket Run Rate, Chase &amp; NRR Calculator | B47 Tech" />
+    <meta property="og:description" content="Calculate CRR, RRR, target chase scenarios, and tournament NRR using exact base-6 cricket overs." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/cricket-score/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cricket Run Rate, Chase & NRR Calculator",
+      "url": "https://b47tech.com/tools/cricket-run-rate-calculator.html",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is 14.3 overs NOT 14.30 in run rate math?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cricket overs use base-6 notation: .3 means 3 legal balls out of 6, which equals 0.5 decimal overs (14.5). Dividing by 14.3 instead of 14.5 gives the wrong run rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to Net Run Rate when a team is bowled out early?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under standard ICC and tournament rules, if a team is bowled out before completing its allotted overs, its full quota of overs (for example, 20.0 in T20 or 10.0 in a 10-over box match) is used in the NRR denominator."
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Tools</a></li>
+              <li class="nav-item"><a href="../guides/" class="nav-link">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../cricketscore/" class="btn btn-outline btn-sm header-cta">Cricket Score App</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Tools</a></li>
+              <li class="mobile-nav-item"><a href="../guides/" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../about.html" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <section class="policy-hero">
+        <div class="container">
+          <a href="./" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>All Free Tools</span>
+          </a>
+          <div class="section-header" style="text-align: left; margin: 0;">
+            <span class="section-tag accent">Sports &amp; Scoring Tool</span>
+            <h1 class="policy-title" style="font-size: clamp(26px, 4vw, 40px);">Cricket Run Rate, Chase &amp; NRR Calculator</h1>
+            <p class="product-hero-desc">
+              Compute accurate <strong>Current Run Rate (CRR)</strong>, <strong>Required Run Rate (RRR)</strong>, projected innings scores, and official tournament <strong>Net Run Rate (NRR)</strong>—handling base-6 over notation (<code>14.3</code> = 14 overs, 3 balls) and all-out full-quota adjustments automatically.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main class="section">
+        <div class="container">
+          <div class="tool-tabs" role="tablist" aria-label="Calculator Mode">
+            <button type="button" class="tool-tab-btn active" role="tab" aria-selected="true" data-tab="tab-chase">Live Match (CRR &amp; RRR)</button>
+            <button type="button" class="tool-tab-btn" role="tab" aria-selected="false" data-tab="tab-nrr">Tournament Net Run Rate (NRR)</button>
+          </div>
+
+          <!-- TAB 1: CRR / RRR -->
+          <div id="tab-chase" class="tool-tab-pane active" role="tabpanel">
+            <div class="tool-workspace">
+              <div class="tool-panel">
+                <h2 class="tool-panel-title">Match Situation</h2>
+                <p class="tool-panel-subtitle">Enter overs using cricket notation where <code>.1</code> to <code>.5</code> are legal balls.</p>
+
+                <div class="tool-preset-row">
+                  <button type="button" class="tool-preset-btn active" data-overs="6">Box (6 ov)</button>
+                  <button type="button" class="tool-preset-btn" data-overs="10">T10 (10 ov)</button>
+                  <button type="button" class="tool-preset-btn" data-overs="20">T20 (20 ov)</button>
+                  <button type="button" class="tool-preset-btn" data-overs="50">ODI (50 ov)</button>
+                </div>
+
+                <div id="chase-error" class="tool-error" role="alert"></div>
+
+                <div class="tool-form-grid">
+                  <div class="tool-field">
+                    <label for="c-total-overs">Match Overs Limit</label>
+                    <input id="c-total-overs" type="number" min="1" max="100" step="1" value="20" class="tool-input" />
+                  </div>
+                  <div class="tool-field">
+                    <label for="c-target">Target Score (Leave 0 for 1st Inn.)</label>
+                    <input id="c-target" type="number" min="0" step="1" value="175" class="tool-input" />
+                  </div>
+                  <div class="tool-field">
+                    <label for="c-runs">Current Runs Scored</label>
+                    <input id="c-runs" type="number" min="0" step="1" value="98" class="tool-input" />
+                  </div>
+                  <div class="tool-field">
+                    <label for="c-overs-bowled">Overs Bowled (e.g. 12.3)</label>
+                    <input id="c-overs-bowled" type="text" inputmode="decimal" value="12.3" class="tool-input" />
+                    <span class="tool-hint">Valid fractional digits: .0 to .5 only.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tool-panel">
+                <h2 class="tool-panel-title">Live Metrics</h2>
+                <p class="tool-panel-subtitle">Exact decimal over conversion shown below.</p>
+
+                <div class="tool-results-grid">
+                  <div class="tool-stat-box accent">
+                    <div class="tool-stat-label">Current Run Rate</div>
+                    <div class="tool-stat-value" id="out-crr">7.84</div>
+                    <div class="tool-stat-sub" id="out-dec-ov">75 legal balls (12.50 ov)</div>
+                  </div>
+                  <div class="tool-stat-box">
+                    <div class="tool-stat-label">Required Run Rate</div>
+                    <div class="tool-stat-value" id="out-rrr">10.27</div>
+                    <div class="tool-stat-sub" id="out-need">77 runs off 45 balls</div>
+                  </div>
+                  <div class="tool-stat-box">
+                    <div class="tool-stat-label">Projected @ Current Rate</div>
+                    <div class="tool-stat-value" id="out-proj">157</div>
+                    <div class="tool-stat-sub">If full quota is batted</div>
+                  </div>
+                  <div class="tool-stat-box">
+                    <div class="tool-stat-label">Projected @ 8.5 / 10 / 12 RPO</div>
+                    <div class="tool-stat-value" id="out-scenarios" style="font-size: 16px;">162 / 173 / 188</div>
+                    <div class="tool-stat-sub">Finish totals from here</div>
+                  </div>
+                </div>
+
+                <div class="tool-note-box" id="out-chase-note">
+                  <strong>Chase Outlook:</strong> Batting team needs <strong>1.71 runs per ball</strong> (about 10–11 runs per over) across the remaining 7.3 overs.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: NRR -->
+          <div id="tab-nrr" class="tool-tab-pane" role="tabpanel">
+            <div class="tool-workspace">
+              <div class="tool-panel">
+                <h2 class="tool-panel-title">Tournament Totals (1 or More Matches)</h2>
+                <p class="tool-panel-subtitle">Sum your team's runs and overs across the group stage. Check "All Out" if the team was bowled out before finishing its quota.</p>
+
+                <div id="nrr-error" class="tool-error" role="alert"></div>
+
+                <div class="tool-form-grid">
+                  <div class="tool-field">
+                    <label for="n-quota">Match Quota Overs (per innings)</label>
+                    <input id="n-quota" type="number" min="1" max="100" step="1" value="20" class="tool-input" />
+                  </div>
+                  <div class="tool-field">
+                    <label for="n-matches">Matches Counted</label>
+                    <input id="n-matches" type="number" min="1" max="30" step="1" value="2" class="tool-input" />
+                  </div>
+
+                  <div class="tool-field">
+                    <label for="n-rf">Total Runs Scored (For)</label>
+                    <input id="n-rf" type="number" min="0" step="1" value="318" class="tool-input" />
+                  </div>
+                  <div class="tool-field">
+                    <label for="n-of">Overs Faced (e.g. 38.4)</label>
+                    <input id="n-of" type="text" inputmode="decimal" value="38.4" class="tool-input" />
+                  </div>
+
+                  <div class="tool-field">
+                    <label for="n-ra">Total Runs Conceded (Against)</label>
+                    <input id="n-ra" type="number" min="0" step="1" value="305" class="tool-input" />
+                  </div>
+                  <div class="tool-field">
+                    <label for="n-oa">Overs Bowled (e.g. 40.0)</label>
+                    <input id="n-oa" type="text" inputmode="decimal" value="40.0" class="tool-input" />
+                  </div>
+
+                  <div class="tool-field full" style="display: flex; flex-direction: row; gap: 20px; flex-wrap: wrap;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500;">
+                      <input type="checkbox" id="n-for-allout" />
+                      <span>Use full quota for Overs Faced (all out)</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500;">
+                      <input type="checkbox" id="n-ag-allout" />
+                      <span>Use full quota for Overs Bowled (opponents all out)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tool-panel">
+                <h2 class="tool-panel-title">Net Run Rate Result</h2>
+                <p class="tool-panel-subtitle">Matches official ICC / league table sign and 3-decimal rounding.</p>
+
+                <div class="tool-results-grid">
+                  <div class="tool-stat-box accent" style="grid-column: 1 / -1;">
+                    <div class="tool-stat-label">Net Run Rate (NRR)</div>
+                    <div class="tool-stat-value" id="out-nrr" style="font-size: 32px;">+0.599</div>
+                    <div class="tool-stat-sub" id="out-nrr-detail">8.224 runs/over scored minus 7.625 runs/over conceded</div>
+                  </div>
+                  <div class="tool-stat-box">
+                    <div class="tool-stat-label">Scoring Rate (For)</div>
+                    <div class="tool-stat-value" id="out-nrr-for">8.224</div>
+                    <div class="tool-stat-sub" id="out-nrr-of-dec">38.667 decimal overs</div>
+                  </div>
+                  <div class="tool-stat-box">
+                    <div class="tool-stat-label">Conceding Rate (Against)</div>
+                    <div class="tool-stat-value" id="out-nrr-ag">7.625</div>
+                    <div class="tool-stat-sub" id="out-nrr-oa-dec">40.000 decimal overs</div>
+                  </div>
+                </div>
+
+                <div class="tool-note-box">
+                  <strong>Formula:</strong> <code>NRR = (Runs For ÷ Overs Faced) − (Runs Against ÷ Overs Bowled)</code>. Every fractional ball is converted as <code>balls ÷ 6</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="section" style="padding-bottom: 0;">
+            <div class="rich-prose-section">
+              <div class="section-header" style="text-align: left; margin-bottom: 18px;">
+                <span class="section-tag">Math Reference</span>
+                <h2 class="section-title">How Cricket Run Rate Calculations Work</h2>
+              </div>
+              <p>
+                The single biggest mistake in hand-calculated scoreboards is treating cricket overs as regular decimals. In cricket, each over has <strong>6 legal deliveries</strong> (wides and no-balls add runs but do not increment the ball counter). Therefore:
+              </p>
+              <ul>
+                <li><strong>.1 over</strong> = 1/6 = <code>0.1667</code> decimal overs</li>
+                <li><strong>.2 overs</strong> = 2/6 = <code>0.3333</code> decimal overs</li>
+                <li><strong>.3 overs</strong> = 3/6 = <code>0.5000</code> decimal overs</li>
+                <li><strong>.4 overs</strong> = 4/6 = <code>0.6667</code> decimal overs</li>
+                <li><strong>.5 overs</strong> = 5/6 = <code>0.8333</code> decimal overs</li>
+              </ul>
+
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Why is 14.3 overs NOT 14.30 in run rate math?</summary>
+                  <div class="faq-answer">Cricket overs use base-6 notation: <code>.3</code> means 3 legal balls out of 6, which equals <strong>0.50 decimal overs</strong> (14.5). Dividing by 14.3 instead of 14.5 artificially inflates the run rate.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>What happens to Net Run Rate when a team is bowled out early?</summary>
+                  <div class="faq-answer">Under standard ICC and tournament rules, if a team is bowled out before completing its allotted overs, its <strong>full quota of overs</strong> (e.g., 20.0 in T20 or 10.0 in a T10 match) is used in the denominator. This calculator lets you toggle that rule explicitly.</div>
+                </details>
+              </div>
+
+              <div class="related-resources-grid" style="margin-top: 28px;">
+                <a href="../guides/net-run-rate-nrr-calculation-explained.html" class="related-resource-card">
+                  <span>Related Guide</span>
+                  <strong>Net Run Rate (NRR) Explained With Worked Tournament Examples</strong>
+                  <small>How tie-breakers, all-out rules, and early chases shift standings in local leagues and T20 tournaments.</small>
+                </a>
+                <a href="../cricketscore/" class="related-resource-card">
+                  <span>Android App</span>
+                  <strong>Cricket Score – Match Tracker</strong>
+                  <small>Fast ball-by-ball scoring console with automatic CRR/RRR, extras, free hits, undo history, and scorecards.</small>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a><span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Tools</a><span class="sep">·</span>
+                <a href="../guides/" class="footer-nav-link">Guides</a><span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a><span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a><span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a><span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var y = document.getElementById('current-year'); if (y) y.textContent = new Date().getFullYear();
+        var h = document.getElementById('site-header');
+        window.addEventListener('scroll', function () { if (h) h.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+        var navC = document.getElementById('mobile-nav-toggle'), navL = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navC && navL) { navC.addEventListener('change', function () { navL.setAttribute('aria-expanded', navC.checked ? 'true' : 'false'); }); }
+
+        function parseOvers(str) {
+          var s = String(str || '0').trim();
+          if (!/^\d+(\.\d+)?$/.test(s)) return { ok: false, msg: 'Enter overs as a number such as 12 or 12.3.' };
+          var parts = s.split('.');
+          var ov = parseInt(parts[0], 10);
+          var balls = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+          if (parts.length > 1 && parts[1].length > 1) return { ok: false, msg: 'Use only one decimal digit (.0 to .5) for balls in an over.' };
+          if (balls > 5) return { ok: false, msg: 'Invalid ball count .' + balls + ' — cricket overs only have 6 legal balls (.0 to .5).' };
+          var totalBalls = ov * 6 + balls;
+          return { ok: true, ov: ov, balls: balls, totalBalls: totalBalls, dec: totalBalls / 6 };
+        }
+
+        function ballsToOvStr(totalBalls) {
+          var b = Math.max(0, Math.round(totalBalls));
+          return Math.floor(b / 6) + '.' + (b % 6);
+        }
+
+        // Tabs
+        document.querySelectorAll('.tool-tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.tool-tab-btn').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+            document.querySelectorAll('.tool-tab-pane').forEach(function (p) { p.classList.remove('active'); });
+            btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+            document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+          });
+        });
+
+        // Chase calculator
+        var cTotal = document.getElementById('c-total-overs');
+        var cTarget = document.getElementById('c-target');
+        var cRuns = document.getElementById('c-runs');
+        var cBowled = document.getElementById('c-overs-bowled');
+        var cErr = document.getElementById('chase-error');
+
+        function updateChase() {
+          var totalOv = Math.max(1, parseInt(cTotal.value || '20', 10));
+          var totalBalls = totalOv * 6;
+          var target = Math.max(0, parseInt(cTarget.value || '0', 10));
+          var runs = Math.max(0, parseInt(cRuns.value || '0', 10));
+          var parsed = parseOvers(cBowled.value);
+
+          if (!parsed.ok) { cErr.textContent = parsed.msg; cErr.classList.add('visible'); return; }
+          if (parsed.totalBalls > totalBalls) { cErr.textContent = 'Overs bowled cannot exceed the match limit (' + totalOv + '.0).'; cErr.classList.add('visible'); return; }
+          cErr.classList.remove('visible');
+
+          var crr = parsed.totalBalls > 0 ? runs / parsed.dec : 0;
+          var remBalls = totalBalls - parsed.totalBalls;
+          var remDec = remBalls / 6;
+
+          document.getElementById('out-crr').textContent = parsed.totalBalls > 0 ? crr.toFixed(2) : '0.00';
+          document.getElementById('out-dec-ov').textContent = parsed.totalBalls + ' legal balls (' + parsed.dec.toFixed(2) + ' ov)';
+          document.getElementById('out-proj').textContent = Math.round(runs + crr * remDec);
+          document.getElementById('out-scenarios').textContent =
+            Math.round(runs + 8.5 * remDec) + ' / ' +
+            Math.round(runs + 10 * remDec) + ' / ' +
+            Math.round(runs + 12 * remDec);
+
+          var note = document.getElementById('out-chase-note');
+          if (target <= 0) {
+            document.getElementById('out-rrr').textContent = '—';
+            document.getElementById('out-need').textContent = '1st innings mode';
+            note.innerHTML = '<strong>1st Innings Pace:</strong> With <strong>' + ballsToOvStr(remBalls) + ' overs</strong> left, scoring at 10 RPO pushes the final total to <strong>' + Math.round(runs + 10 * remDec) + '</strong>.';
+          } else {
+            var need = target - runs;
+            if (need <= 0) {
+              document.getElementById('out-rrr').textContent = 'Won';
+              document.getElementById('out-need').textContent = 'Target reached!';
+              note.innerHTML = '<strong>Chase Complete:</strong> Batting team has already reached or surpassed the target of <strong>' + target + '</strong> with <strong>' + remBalls + '</strong> balls to spare.';
+            } else if (remBalls === 0) {
+              document.getElementById('out-rrr').textContent = '—';
+              document.getElementById('out-need').textContent = need + ' short';
+              note.innerHTML = '<strong>Innings Complete:</strong> Team finished <strong>' + need + ' run' + (need === 1 ? '' : 's') + '</strong> short of the target.';
+            } else {
+              var rrr = need / remDec;
+              document.getElementById('out-rrr').textContent = rrr.toFixed(2);
+              document.getElementById('out-need').textContent = need + ' runs off ' + remBalls + ' balls';
+              note.innerHTML = '<strong>Chase Outlook:</strong> Needs <strong>' + (need / remBalls).toFixed(2) + ' runs per ball</strong> (' + rrr.toFixed(2) + ' RPO) across the remaining <strong>' + ballsToOvStr(remBalls) + ' overs</strong>.';
+            }
+          }
+        }
+
+        document.querySelectorAll('[data-overs]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('[data-overs]').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            cTotal.value = btn.getAttribute('data-overs');
+            updateChase();
+          });
+        });
+        [cTotal, cTarget, cRuns, cBowled].forEach(function (el) { el.addEventListener('input', updateChase); });
+
+        // NRR calculator
+        var nQuota = document.getElementById('n-quota');
+        var nMatches = document.getElementById('n-matches');
+        var nRf = document.getElementById('n-rf');
+        var nOf = document.getElementById('n-of');
+        var nRa = document.getElementById('n-ra');
+        var nOa = document.getElementById('n-oa');
+        var nForAll = document.getElementById('n-for-allout');
+        var nAgAll = document.getElementById('n-ag-allout');
+        var nErr = document.getElementById('nrr-error');
+
+        function updateNRR() {
+          var quota = Math.max(1, parseInt(nQuota.value || '20', 10));
+          var matches = Math.max(1, parseInt(nMatches.value || '1', 10));
+          var rf = Math.max(0, parseInt(nRf.value || '0', 10));
+          var ra = Math.max(0, parseInt(nRa.value || '0', 10));
+          var pOf = parseOvers(nOf.value);
+          var pOa = parseOvers(nOa.value);
+
+          if (!pOf.ok) { nErr.textContent = 'Overs Faced: ' + pOf.msg; nErr.classList.add('visible'); return; }
+          if (!pOa.ok) { nErr.textContent = 'Overs Bowled: ' + pOa.msg; nErr.classList.add('visible'); return; }
+          var ofDec = nForAll.checked ? quota * matches : pOf.dec;
+          var oaDec = nAgAll.checked ? quota * matches : pOa.dec;
+          if (ofDec <= 0 || oaDec <= 0) { nErr.textContent = 'Overs faced and overs bowled must be greater than zero.'; nErr.classList.add('visible'); return; }
+          nErr.classList.remove('visible');
+
+          var rateFor = rf / ofDec;
+          var rateAg = ra / oaDec;
+          var nrr = rateFor - rateAg;
+          var sign = nrr >= 0 ? '+' : '';
+
+          document.getElementById('out-nrr').textContent = sign + nrr.toFixed(3);
+          document.getElementById('out-nrr-detail').textContent = rateFor.toFixed(3) + ' runs/over scored minus ' + rateAg.toFixed(3) + ' runs/over conceded';
+          document.getElementById('out-nrr-for').textContent = rateFor.toFixed(3);
+          document.getElementById('out-nrr-of-dec').textContent = ofDec.toFixed(3) + ' decimal overs' + (nForAll.checked ? ' (full quota)' : '');
+          document.getElementById('out-nrr-ag').textContent = rateAg.toFixed(3);
+          document.getElementById('out-nrr-oa-dec').textContent = oaDec.toFixed(3) + ' decimal overs' + (nAgAll.checked ? ' (full quota)' : '');
+        }
+
+        [nQuota, nMatches, nRf, nOf, nRa, nOa, nForAll, nAgAll].forEach(function (el) {
+          el.addEventListener('input', updateNRR);
+          el.addEventListener('change', updateNRR);
+        });
+
+        updateChase();
+        updateNRR();
+      })();
+    </script>
+  </body>
+</html>

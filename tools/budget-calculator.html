@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <title>50/30/20 Monthly Budget &amp; Savings Calculator (Free, Offline) | B47 Tech</title>
+    <meta name="description" content="Plan your monthly budget privately using the 50/30/20 rule or custom ratios. Compare actual spending vs targets, estimate 12-month savings &amp; emergency fund progress, and export to CSV." />
+    <meta name="author" content="Bharath Pandi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://b47tech.com/tools/budget-calculator.html" />
+
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:site_name" content="B47 Tech" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://b47tech.com/tools/budget-calculator.html" />
+    <meta property="og:title" content="50/30/20 Monthly Budget &amp; Savings Calculator | B47 Tech" />
+    <meta property="og:description" content="Free client-side monthly budget calculator with custom Needs/Wants/Savings ratios, INR/USD/EUR/GBP support, and CSV export." />
+    <meta property="og:image" content="https://b47tech.com/assets/apps/money-manager/app-logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2828717457589648" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828717457589648" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "50/30/20 Monthly Budget & Savings Calculator",
+      "url": "https://b47tech.com/tools/budget-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my income data uploaded anywhere when I use this calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every calculation runs locally inside your browser tab using plain JavaScript. B47 Tech does not store, transmit, or log the numbers you enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I enter gross salary or take-home income?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Always enter net (take-home) monthly income after taxes and mandatory paycheck deductions so your Needs, Wants, and Savings percentages match actual cash hitting your bank account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my essential bills exceed 50% of my income?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is very common in high-rent cities or early careers. Use the 60/25/15 or 70/20/10 presets (or adjust the sliders manually) so your target stays realistic while protecting at least a modest monthly savings habit."
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="site-wrapper">
+      <header class="site-header" id="site-header">
+        <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" aria-hidden="true" />
+        <div class="container header-container">
+          <a href="../index.html" class="header-brand">
+            <div class="brand-logo-wrapper">
+              <img src="../assets/branding/B47_Developer_Icon_512x512.png" alt="B47 Tech Logo" class="brand-logo-img" width="36" height="36" />
+            </div>
+            <span class="brand-name">B47 Tech</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Tools</a></li>
+              <li class="nav-item"><a href="../guides/" class="nav-link">Guides</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="../moneymanager/" class="btn btn-outline btn-sm header-cta">Money Manager App</a>
+            <label for="mobile-nav-toggle" class="mobile-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </label>
+          </div>
+        </div>
+        <div class="mobile-drawer" id="mobile-drawer">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+              <li class="mobile-nav-item"><a href="../index.html" class="mobile-nav-link">Home</a></li>
+              <li class="mobile-nav-item"><a href="./" class="mobile-nav-link">Tools</a></li>
+              <li class="mobile-nav-item"><a href="../guides/" class="mobile-nav-link">Guides</a></li>
+              <li class="mobile-nav-item"><a href="../about.html" class="mobile-nav-link">About</a></li>
+              <li class="mobile-nav-item"><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <section class="policy-hero">
+        <div class="container">
+          <a href="./" class="policy-breadcrumb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>All Free Tools</span>
+          </a>
+          <div class="section-header" style="text-align: left; margin: 0;">
+            <span class="section-tag accent">Personal Finance Tool</span>
+            <h1 class="policy-title" style="font-size: clamp(26px, 4vw, 40px);">50/30/20 Monthly Budget &amp; Savings Calculator</h1>
+            <p class="product-hero-desc">
+              Turn your monthly take-home income into clear spending caps for <strong>Needs</strong>, <strong>Wants</strong>, and <strong>Savings</strong>. Optionally enter your actual monthly expenses to see exactly where you stand—then export your plan as a CSV spreadsheet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main class="section">
+        <div class="container">
+          <div class="tool-workspace">
+            <!-- Inputs -->
+            <div class="tool-panel">
+              <h2 class="tool-panel-title">1. Income &amp; Split Ratio</h2>
+              <p class="tool-panel-subtitle">Choose a preset rule or customize percentages. All values stay private in your browser.</p>
+
+              <div class="tool-preset-row" role="group" aria-label="Budget Rule Presets">
+                <button type="button" class="tool-preset-btn active" data-preset="50,30,20">50 / 30 / 20 Classic</button>
+                <button type="button" class="tool-preset-btn" data-preset="60,20,20">60 / 20 / 20 High Rent</button>
+                <button type="button" class="tool-preset-btn" data-preset="50,20,30">50 / 20 / 30 Fast Saver</button>
+                <button type="button" class="tool-preset-btn" data-preset="70,20,10">70 / 20 / 10 Starter</button>
+              </div>
+
+              <div id="budget-error" class="tool-error" role="alert"></div>
+
+              <div class="tool-form-grid">
+                <div class="tool-field">
+                  <label for="currency">Currency</label>
+                  <select id="currency" class="tool-select">
+                    <option value="INR" data-symbol="₹">INR (₹)</option>
+                    <option value="USD" data-symbol="$" selected>USD ($)</option>
+                    <option value="EUR" data-symbol="€">EUR (€)</option>
+                    <option value="GBP" data-symbol="£">GBP (£)</option>
+                  </select>
+                </div>
+
+                <div class="tool-field">
+                  <label for="monthly-income">Monthly Take-Home Income</label>
+                  <input id="monthly-income" type="number" min="0" step="any" value="4000" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="pct-needs">Needs (%)</label>
+                  <input id="pct-needs" type="number" min="0" max="100" step="1" value="50" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="pct-wants">Wants (%)</label>
+                  <input id="pct-wants" type="number" min="0" max="100" step="1" value="30" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="pct-savings">Savings &amp; Debt (%)</label>
+                  <input id="pct-savings" type="number" min="0" max="100" step="1" value="20" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="ef-months">Emergency Fund Target (Months)</label>
+                  <input id="ef-months" type="number" min="1" max="24" step="1" value="6" class="tool-input" />
+                </div>
+
+                <div class="tool-field full" style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 4px;">
+                  <strong style="font-size: 14px; color: var(--text-primary);">Optional: Compare With Current Monthly Spending</strong>
+                  <span class="tool-hint">Enter what you actually spend right now to measure variance against your plan.</span>
+                </div>
+
+                <div class="tool-field">
+                  <label for="actual-needs">Actual Needs (Rent, Food, Bills)</label>
+                  <input id="actual-needs" type="number" min="0" step="any" value="1850" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="actual-wants">Actual Wants (Dining, Fun)</label>
+                  <input id="actual-wants" type="number" min="0" step="any" value="1100" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="actual-savings">Actual Monthly Savings</label>
+                  <input id="actual-savings" type="number" min="0" step="any" value="1050" class="tool-input" />
+                </div>
+
+                <div class="tool-field">
+                  <label for="current-ef">Current Emergency Fund Saved</label>
+                  <input id="current-ef" type="number" min="0" step="any" value="3000" class="tool-input" />
+                </div>
+              </div>
+
+              <div class="tool-actions-row">
+                <button type="button" id="download-csv-btn" class="btn btn-primary btn-sm">Download CSV Plan</button>
+                <button type="button" id="reset-budget-btn" class="btn btn-secondary btn-sm">Reset Defaults</button>
+              </div>
+            </div>
+
+            <!-- Output -->
+            <div class="tool-panel">
+              <h2 class="tool-panel-title">2. Recommended Monthly Allocation</h2>
+              <p class="tool-panel-subtitle">Live target amounts, spending variance, and emergency-fund runway.</p>
+
+              <div class="tool-results-grid">
+                <div class="tool-stat-box accent">
+                  <div class="tool-stat-label">Needs Target</div>
+                  <div class="tool-stat-value" id="out-needs">$2,000</div>
+                  <div class="tool-stat-sub" id="out-needs-var">Under target by $150</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Wants Target</div>
+                  <div class="tool-stat-value" id="out-wants">$1,200</div>
+                  <div class="tool-stat-sub" id="out-wants-var">Under target by $100</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Savings &amp; Debt Target</div>
+                  <div class="tool-stat-value" id="out-savings">$800</div>
+                  <div class="tool-stat-sub" id="out-savings-var">Above target by $250</div>
+                </div>
+
+                <div class="tool-stat-box">
+                  <div class="tool-stat-label">Projected 12-Month Savings</div>
+                  <div class="tool-stat-value" id="out-annual">$9,600</div>
+                  <div class="tool-stat-sub" id="out-weekly">≈ $185 / week</div>
+                </div>
+              </div>
+
+              <div class="tool-bar-group">
+                <div>
+                  <div class="tool-bar-label">
+                    <span>Actual Needs vs Target</span>
+                    <span id="bar-needs-lbl">92.5%</span>
+                  </div>
+                  <div class="tool-bar-track"><div id="bar-needs" class="tool-bar-fill" style="width: 92.5%;"></div></div>
+                </div>
+
+                <div>
+                  <div class="tool-bar-label">
+                    <span>Actual Wants vs Target</span>
+                    <span id="bar-wants-lbl">91.7%</span>
+                  </div>
+                  <div class="tool-bar-track"><div id="bar-wants" class="tool-bar-fill secondary" style="width: 91.7%;"></div></div>
+                </div>
+
+                <div>
+                  <div class="tool-bar-label">
+                    <span>Actual Savings vs Target</span>
+                    <span id="bar-savings-lbl">131.3%</span>
+                  </div>
+                  <div class="tool-bar-track"><div id="bar-savings" class="tool-bar-fill" style="width: 100%;"></div></div>
+                </div>
+              </div>
+
+              <div class="tool-note-box" id="out-ef-summary">
+                <strong>Emergency Fund Roadmap:</strong> Based on your monthly essential costs, a 6-month buffer equals <strong>$11,100</strong>. Saving <strong>$1,050/month</strong> reaches that goal in about <strong>8 months</strong>.
+              </div>
+
+              <div class="tool-note-box" style="border-left-color: var(--border-light);">
+                <strong>Actual Cash Flow Check:</strong> <span id="out-cashflow">Total allocated = $4,000 ($0 unallocated remainder).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Guide & FAQ -->
+          <section class="section" style="padding-bottom: 0;">
+            <div class="rich-prose-section">
+              <div class="section-header" style="text-align: left; margin-bottom: 18px;">
+                <span class="section-tag">How to Use This Plan</span>
+                <h2 class="section-title">Understanding the 50/30/20 Budget Formula</h2>
+              </div>
+
+              <p>
+                Popularized as a low-friction budgeting baseline, the <strong>50/30/20 rule</strong> splits net monthly income (after taxes) into three broad buckets instead of forcing you to micromanage 30 tiny sub-categories on day one:
+              </p>
+
+              <ul>
+                <li><strong>Needs (50%):</strong> Expenses you must pay to maintain housing, food, health, and employment—rent or mortgage, basic groceries, utilities, mobile/internet service, minimum loan payments, insurance, and essential commuting costs.</li>
+                <li><strong>Wants (30%):</strong> Flexible lifestyle spending you could pause temporarily during an emergency—dining out, takeout, streaming subscriptions, hobbies, travel, gadgets, and upgraded clothing.</li>
+                <li><strong>Savings &amp; Extra Debt Repayment (20%):</strong> Building your emergency fund, long-term investments, retirement contributions, sinking funds for predictable annual bills, and principal payments above required minimums.</li>
+              </ul>
+
+              <h3>Emergency Fund Formula Used Above</h3>
+              <p>
+                The emergency fund estimate multiplies your <strong>monthly Needs figure</strong> (actual Needs if entered, otherwise your Needs target) by your chosen runway (typically 3 to 6 months for salaried roles, or 6 to 12 months for variable freelance income). Subtracting your current emergency savings yields the remaining gap, divided by your monthly savings amount to estimate months to completion.
+              </p>
+
+              <h3>Worked Example: Variable Income Freelancer</h3>
+              <p>
+                Suppose a freelance developer earns between ₹55,000 and ₹95,000 per month. Instead of budgeting around ₹75,000, enter the reliable baseline of <strong>₹55,000</strong> with the <strong>50/30/20</strong> split (₹27,500 Needs / ₹16,500 Wants / ₹11,000 Savings). During higher-earning months, route surplus income into the emergency fund first before raising discretionary Wants spending.
+              </p>
+
+              <p><em>Disclaimer: This calculator is an educational planning tool and does not constitute certified financial, tax, or investment advice.</em></p>
+
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Is my income data uploaded anywhere when I use this calculator?</summary>
+                  <div class="faq-answer">No. Every calculation runs locally inside your browser tab using plain JavaScript. B47 Tech does not store, transmit, or log the numbers you enter.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Should I enter gross salary or take-home income?</summary>
+                  <div class="faq-answer">Always enter <strong>net (take-home) monthly income</strong> after taxes and mandatory paycheck deductions so your Needs, Wants, and Savings percentages match actual cash hitting your bank account.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>What if my essential bills exceed 50% of my income?</summary>
+                  <div class="faq-answer">That is very common in high-rent cities or early careers. Use the <strong>60/20/20</strong> or <strong>70/20/10</strong> presets (or adjust the percentages manually) so your plan stays realistic while still preserving a consistent savings habit.</div>
+                </details>
+              </div>
+
+              <div class="related-resources-grid" style="margin-top: 28px;">
+                <a href="../guides/offline-first-personal-budgeting-guide.html" class="related-resource-card">
+                  <span>Related Guide</span>
+                  <strong>How to Build a Monthly Budget Offline Without Linking Bank Accounts</strong>
+                  <small>Step-by-step account setup, transfer tracking, and 10-minute end-of-month review checklist.</small>
+                </a>
+                <a href="../moneymanager/" class="related-resource-card">
+                  <span>Android App</span>
+                  <strong>Money Manager Expense &amp; Budget</strong>
+                  <small>Track daily expenses offline in Room SQLite with multi-account transfers, budgets, and PDF/CSV export.</small>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+            <div class="copyright-group">
+              <p class="copyright-text">&copy; <span id="current-year">2026</span> <strong>B47 Tech</strong> · Founded by <strong>Bharath Pandi</strong>. All rights reserved.</p>
+              <div class="footer-legal-links">
+                <a href="../index.html" class="footer-nav-link">Home</a><span class="sep">·</span>
+                <a href="./" class="footer-nav-link">Tools</a><span class="sep">·</span>
+                <a href="../guides/" class="footer-nav-link">Guides</a><span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a><span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a><span class="sep">·</span>
+                <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a><span class="sep">·</span>
+                <a href="../terms.html" class="footer-nav-link">Terms</a>
+              </div>
+            </div>
+            <a href="#top" class="back-to-top-btn" aria-label="Back to top"><span>Back to top</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var y = document.getElementById('current-year'); if (y) y.textContent = new Date().getFullYear();
+        var h = document.getElementById('site-header');
+        window.addEventListener('scroll', function () { if (h) h.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+        var navC = document.getElementById('mobile-nav-toggle'), navL = document.querySelector('label[for="mobile-nav-toggle"]');
+        if (navC && navL) { navC.addEventListener('change', function () { navL.setAttribute('aria-expanded', navC.checked ? 'true' : 'false'); }); }
+
+        var currencyEl = document.getElementById('currency');
+        var incomeEl = document.getElementById('monthly-income');
+        var pNeedsEl = document.getElementById('pct-needs');
+        var pWantsEl = document.getElementById('pct-wants');
+        var pSaveEl = document.getElementById('pct-savings');
+        var efMonthsEl = document.getElementById('ef-months');
+        var aNeedsEl = document.getElementById('actual-needs');
+        var aWantsEl = document.getElementById('actual-wants');
+        var aSaveEl = document.getElementById('actual-savings');
+        var curEfEl = document.getElementById('current-ef');
+        var errBox = document.getElementById('budget-error');
+
+        function fmt(amount) {
+          var opt = currencyEl.options[currencyEl.selectedIndex];
+          var sym = opt.getAttribute('data-symbol') || '$';
+          var locale = currencyEl.value === 'INR' ? 'en-IN' : 'en-US';
+          var abs = Math.abs(Math.round(amount));
+          return (amount < 0 ? '-' : '') + sym + abs.toLocaleString(locale);
+        }
+
+        function num(el) {
+          var v = parseFloat(el.value);
+          return isFinite(v) && v >= 0 ? v : 0;
+        }
+
+        function setBar(barId, lblId, actual, target, isSavings) {
+          var bar = document.getElementById(barId);
+          var lbl = document.getElementById(lblId);
+          var pct = target > 0 ? (actual / target) * 100 : (actual > 0 ? 100 : 0);
+          bar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + '%';
+          lbl.textContent = pct.toFixed(1) + '%';
+          bar.classList.remove('warning', 'danger');
+          if (!isSavings) {
+            if (pct > 105) bar.classList.add('danger');
+            else if (pct > 95) bar.classList.add('warning');
+          } else {
+            if (pct < 60) bar.classList.add('warning');
+          }
+        }
+
+        function update() {
+          var income = num(incomeEl);
+          var pn = num(pNeedsEl), pw = num(pWantsEl), ps = num(pSaveEl);
+          var sum = Math.round((pn + pw + ps) * 100) / 100;
+
+          if (Math.abs(sum - 100) > 0.01) {
+            errBox.textContent = 'Your split percentages add up to ' + sum + '%. Adjust Needs, Wants, and Savings so they total 100%.';
+            errBox.classList.add('visible');
+          } else {
+            errBox.classList.remove('visible');
+          }
+
+          var tNeeds = income * (pn / 100);
+          var tWants = income * (pw / 100);
+          var tSave = income * (ps / 100);
+
+          var aNeeds = num(aNeedsEl), aWants = num(aWantsEl), aSave = num(aSaveEl);
+          var curEf = num(curEfEl);
+          var efMonths = Math.max(1, Math.min(24, Math.round(num(efMonthsEl) || 6)));
+
+          document.getElementById('out-needs').textContent = fmt(tNeeds);
+          document.getElementById('out-wants').textContent = fmt(tWants);
+          document.getElementById('out-savings').textContent = fmt(tSave);
+          document.getElementById('out-annual').textContent = fmt(tSave * 12);
+          document.getElementById('out-weekly').textContent = '≈ ' + fmt((tSave * 12) / 52) + ' / week';
+
+          var dn = tNeeds - aNeeds;
+          var dw = tWants - aWants;
+          var ds = aSave - tSave;
+
+          document.getElementById('out-needs-var').textContent = dn >= 0 ? 'Under target by ' + fmt(dn) : 'Over target by ' + fmt(Math.abs(dn));
+          document.getElementById('out-wants-var').textContent = dw >= 0 ? 'Under target by ' + fmt(dw) : 'Over target by ' + fmt(Math.abs(dw));
+          document.getElementById('out-savings-var').textContent = ds >= 0 ? 'Above target by ' + fmt(ds) : 'Short of target by ' + fmt(Math.abs(ds));
+
+          setBar('bar-needs', 'bar-needs-lbl', aNeeds, tNeeds, false);
+          setBar('bar-wants', 'bar-wants-lbl', aWants, tWants, false);
+          setBar('bar-savings', 'bar-savings-lbl', aSave, tSave, true);
+
+          var baseNeed = aNeeds > 0 ? aNeeds : tNeeds;
+          var efGoal = baseNeed * efMonths;
+          var monthlySave = aSave > 0 ? aSave : tSave;
+          var gap = Math.max(0, efGoal - curEf);
+          var efEl = document.getElementById('out-ef-summary');
+
+          if (gap === 0 && efGoal > 0) {
+            efEl.innerHTML = '<strong>Emergency Fund Roadmap:</strong> You have already reached your ' + efMonths + '-month target of <strong>' + fmt(efGoal) + '</strong>!';
+          } else if (monthlySave > 0 && efGoal > 0) {
+            var mos = Math.ceil(gap / monthlySave);
+            efEl.innerHTML = '<strong>Emergency Fund Roadmap:</strong> A ' + efMonths + '-month buffer equals <strong>' + fmt(efGoal) + '</strong> (' + fmt(gap) + ' remaining). Saving <strong>' + fmt(monthlySave) + '/month</strong> reaches that goal in about <strong>' + mos + ' month' + (mos === 1 ? '' : 's') + '</strong>.';
+          } else {
+            efEl.innerHTML = '<strong>Emergency Fund Roadmap:</strong> Enter a positive income and savings target to compute your emergency fund timeline.';
+          }
+
+          var actualTotal = aNeeds + aWants + aSave;
+          var rem = income - actualTotal;
+          var cfEl = document.getElementById('out-cashflow');
+          if (rem >= 0) {
+            cfEl.textContent = 'Actual entries total ' + fmt(actualTotal) + ' (' + fmt(rem) + ' unallocated buffer remaining).';
+          } else {
+            cfEl.textContent = 'Actual entries total ' + fmt(actualTotal) + ' (' + fmt(Math.abs(rem)) + ' above monthly income — trim Wants or review fixed bills).';
+          }
+        }
+
+        document.querySelectorAll('.tool-preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.tool-preset-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var parts = btn.getAttribute('data-preset').split(',');
+            pNeedsEl.value = parts[0]; pWantsEl.value = parts[1]; pSaveEl.value = parts[2];
+            update();
+          });
+        });
+
+        [currencyEl, incomeEl, pNeedsEl, pWantsEl, pSaveEl, efMonthsEl, aNeedsEl, aWantsEl, aSaveEl, curEfEl].forEach(function (el) {
+          el.addEventListener('input', update);
+          el.addEventListener('change', update);
+        });
+
+        document.getElementById('reset-budget-btn').addEventListener('click', function () {
+          currencyEl.value = 'USD';
+          incomeEl.value = '4000';
+          pNeedsEl.value = '50'; pWantsEl.value = '30'; pSaveEl.value = '20';
+          efMonthsEl.value = '6';
+          aNeedsEl.value = '1850'; aWantsEl.value = '1100'; aSaveEl.value = '1050';
+          curEfEl.value = '3000';
+          document.querySelectorAll('.tool-preset-btn').forEach(function (b, idx) { b.classList.toggle('active', idx === 0); });
+          update();
+        });
+
+        document.getElementById('download-csv-btn').addEventListener('click', function () {
+          var income = num(incomeEl);
+          var pn = num(pNeedsEl), pw = num(pWantsEl), ps = num(pSaveEl);
+          var rows = [
+            ['Category', 'Target %', 'Target Amount (' + currencyEl.value + ')', 'Actual Amount (' + currencyEl.value + ')', 'Difference'],
+            ['Needs', pn + '%', (income * pn / 100).toFixed(2), num(aNeedsEl).toFixed(2), (income * pn / 100 - num(aNeedsEl)).toFixed(2)],
+            ['Wants', pw + '%', (income * pw / 100).toFixed(2), num(aWantsEl).toFixed(2), (income * pw / 100 - num(aWantsEl)).toFixed(2)],
+            ['Savings & Debt', ps + '%', (income * ps / 100).toFixed(2), num(aSaveEl).toFixed(2), (num(aSaveEl) - income * ps / 100).toFixed(2)],
+            ['Total', (pn + pw + ps) + '%', income.toFixed(2), (num(aNeedsEl) + num(aWantsEl) + num(aSaveEl)).toFixed(2), (income - (num(aNeedsEl) + num(aWantsEl) + num(aSaveEl))).toFixed(2)]
+          ];
+          var csv = rows.map(function (r) { return r.join(','); }).join('\n');
+          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'b47-monthly-budget-plan.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(a.href);
+        });
+
+        update();
+      })();
+    </script>
+  </body>
+</html>

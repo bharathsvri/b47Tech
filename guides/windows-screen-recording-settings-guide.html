@@ -45,7 +45,7 @@
       "author": { "@type": "Person", "name": "Bharath Pandi" },
       "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-26",
       "mainEntityOfPage": "https://b47tech.com/guides/windows-screen-recording-settings-guide.html",
       "image": "https://b47tech.com/assets/apps/screen-recorder/app-logo.png"
     }
@@ -67,9 +67,10 @@
             <ul class="nav-list">
               <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
               <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
               <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
-              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
-              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
             </ul>
           </nav>
           <div class="header-actions">
@@ -184,6 +185,48 @@
               <p>
                 If you are uploading tutorials to YouTube or sharing product walkthroughs on LinkedIn, keeping a consistent 1080p aspect ratio (16:9) prevents awkward black borders and ensures crisp playback right after processing.
               </p>
+
+              <h2>6. Recommended Bitrates &amp; File Size Estimates</h2>
+              <p>
+                Picking an excessive bitrate bloats MP4 files without making static code or UI text any sharper. Use these balanced H.264 baseline targets, or estimate exact storage and upload durations in our <a href="../tools/screen-recording-size-calculator.html">Screen Recording File Size &amp; Bitrate Estimator</a>:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Resolution &amp; FPS</th>
+                      <th>Recommended Video Bitrate</th>
+                      <th>Approx. Size / 15 min</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>720p @ 30 FPS</strong> (Bug reports)</td><td>2.5 – 4 Mbps</td><td>~290 – 460 MB</td></tr>
+                    <tr><td><strong>1080p @ 30 FPS</strong> (Tutorials / Slides)</td><td>4 – 6 Mbps</td><td>~460 – 690 MB</td></tr>
+                    <tr><td><strong>1080p @ 60 FPS</strong> (Smooth UI Demos)</td><td>8 – 12 Mbps</td><td>~920 MB – 1.35 GB</td></tr>
+                    <tr><td><strong>1440p @ 30 FPS</strong> (Detailed IDE work)</td><td>8 – 11 Mbps</td><td>~920 MB – 1.25 GB</td></tr>
+                    <tr><td><strong>4K @ 60 FPS</strong> (H.265 / HEVC)</td><td>20 – 30 Mbps</td><td>~2.3 – 3.4 GB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>7. Troubleshooting Common Windows Capture Issues</h2>
+              <ul>
+                <li><strong>Black screen when recording a browser or video player:</strong> Some DRM-protected streaming tabs block screen capture at the OS level, or dual-GPU laptops assign the recorder to the wrong adapter. Switch Windows Graphics Settings for your recorder app to match your active GPU.</li>
+                <li><strong>Audio drifts out of sync on long recordings:</strong> Make sure your microphone sample rate matches system playback (both set to <code>48000 Hz</code> in Windows Sound Control Panel) and avoid variable-frame-rate capture if you plan to edit in Premiere or DaVinci Resolve.</li>
+                <li><strong>Blurry code text on YouTube:</strong> Upload at 1080p minimum (or 1440p) so YouTube assigns a higher-quality VP9/AV1 re-encode, and boost editor font size to 16–18 pt before filming.</li>
+              </ul>
+
+              <h2>Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Should I record in H.264 or H.265 (HEVC)?</summary>
+                  <div class="faq-answer">Choose <strong>H.264</strong> whenever you want instant playback on every phone, browser, Slack, or GitHub issue tracker. Choose <strong>H.265</strong> when recording long 1440p/4K local archives and your laptop supports hardware HEVC encoding.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Is 60 FPS always better than 30 FPS for software demos?</summary>
+                  <div class="faq-answer">Not necessarily. If you are mostly explaining code, slides, or forms, <strong>30 FPS</strong> looks virtually identical while saving CPU overhead and cutting file size and upload times substantially. Reserve 60 FPS for fast-scrolling mobile emulator demos and animations.</div>
+                </details>
+              </div>
             </article>
 
             <div class="article-cta-card">
@@ -191,7 +234,7 @@
                 <h3>Record Clean Desktop Videos on Windows</h3>
                 <p>B47 Screen Recorder offers full screen, window, and custom region capture with synchronized system audio, microphone toggle, and hardware acceleration.</p>
               </div>
-              <a href="https://apps.microsoft.com/detail/9p7pll4xnm4v" target="_blank" rel="noopener noreferrer" class="btn btn-microsoft btn-sm">Get on Microsoft Store →</a>
+              <a href="../screenrecorder/" class="btn btn-primary btn-sm">Explore Screen Recorder →</a>
             </div>
           </div>
         </div>
@@ -205,7 +248,13 @@
               <div class="footer-legal-links">
                 <a href="../index.html" class="footer-nav-link">Home</a>
                 <span class="sep">·</span>
+                <a href="../tools/" class="footer-nav-link">Tools</a>
+                <span class="sep">·</span>
                 <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a>
+                <span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a>
                 <span class="sep">·</span>
                 <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
                 <span class="sep">·</span>

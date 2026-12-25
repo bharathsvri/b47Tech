@@ -45,7 +45,7 @@
       "author": { "@type": "Person", "name": "Bharath Pandi" },
       "publisher": { "@type": "Organization", "name": "B47 Tech", "url": "https://b47tech.com/" },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-26",
       "mainEntityOfPage": "https://b47tech.com/guides/offline-first-personal-budgeting-guide.html",
       "image": "https://b47tech.com/assets/apps/money-manager/app-logo.png"
     }
@@ -67,9 +67,10 @@
             <ul class="nav-list">
               <li class="nav-item"><a href="../index.html#home" class="nav-link">Home</a></li>
               <li class="nav-item"><a href="../index.html#apps" class="nav-link">Apps</a></li>
+              <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
               <li class="nav-item"><a href="./" class="nav-link" style="color: var(--accent-light);">Guides</a></li>
-              <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
-              <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+              <li class="nav-item"><a href="../about.html" class="nav-link">About</a></li>
+              <li class="nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
             </ul>
           </nav>
           <div class="header-actions">
@@ -202,7 +203,56 @@
                 Offline storage keeps your financial history strictly off remote servers, which eliminates cloud breaches and third-party data brokering. The trade-off is simple: <strong>you are responsible for your own backup copy</strong>. Once a month, export a CSV or PDF statement (or database backup) to an encrypted folder on your laptop or a trusted external drive. That way, even if you lose or upgrade your phone, years of clean financial records stay intact and completely under your control.
               </p>
 
+              <h2>Sample Worked Monthly Budget (Take-Home: ₹45,000)</h2>
               <p>
+                To make these steps concrete, here is how a single salaried earner in a metro city might distribute <strong>₹45,000/month</strong> across the 50/30/20 framework using separate offline accounts:
+              </p>
+              <div class="policy-table-wrap">
+                <table class="policy-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Bucket</th>
+                      <th>Planned Limit</th>
+                      <th>Account Used</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Rent &amp; Maintenance</td><td>Needs</td><td>₹12,000</td><td>Primary Bank</td></tr>
+                    <tr><td>Groceries &amp; Household Supplies</td><td>Needs</td><td>₹6,500</td><td>Bank / UPI + Cash</td></tr>
+                    <tr><td>Utilities, Fiber &amp; Mobile</td><td>Needs</td><td>₹2,000</td><td>Primary Bank</td></tr>
+                    <tr><td>Commute / Metro Pass / Fuel</td><td>Needs</td><td>₹2,000</td><td>Cash Wallet</td></tr>
+                    <tr><td>Dining Out &amp; Coffee</td><td>Wants</td><td>₹5,000</td><td>Bank / UPI</td></tr>
+                    <tr><td>Entertainment &amp; Subscriptions</td><td>Wants</td><td>₹2,500</td><td>Primary Bank</td></tr>
+                    <tr><td>Shopping, Gifts &amp; Weekend Trips</td><td>Wants</td><td>₹6,000</td><td>Bank / UPI</td></tr>
+                    <tr><td>Emergency Fund &amp; Investments</td><td>Savings</td><td>₹9,000</td><td>Savings Vault (Transfer)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Notice that moving ₹9,000 into the <em>Savings Vault</em> is logged as a <strong>Transfer</strong>—so your real monthly outflow reads ₹36,000 rather than ₹45,000, and your true savings rate stays clearly visible at <strong>20%</strong>. You can model your own income in INR, USD, EUR, or GBP using our free <a href="../tools/budget-calculator.html">50/30/20 Monthly Budget Calculator</a>.
+              </p>
+
+              <h2>Common Budgeting Traps to Avoid</h2>
+              <ul>
+                <li><strong>Forgetting irregular annual bills:</strong> Vehicle insurance, festival travel, laptop repairs, and domain renewals break otherwise healthy budgets. Divide annual costs by 12 and park a monthly "sinking fund" slice aside.</li>
+                <li><strong>Adjusting targets mid-month after overspending:</strong> If you exceed Dining Out by ₹1,200, log the overage honestly and pull ₹1,200 from Shopping or Entertainment—never raise the budget ceiling retroactively just to turn a red bar green.</li>
+                <li><strong>Leaving uncategorized "Misc" above 5% of spending:</strong> Whenever "Miscellaneous" grows past 5% of monthly expenses, review those notes and spin off a dedicated category so hidden leaks stand out.</li>
+              </ul>
+
+              <h2>Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>How long does manual expense tracking actually take each day?</summary>
+                  <div class="faq-answer">With a short list of 8–12 categories, logging 4–6 daily transactions takes under <strong>60 seconds total</strong>—usually faster than fixing broken bank-sync duplicates once a week.</div>
+                </details>
+                <details class="faq-item">
+                  <summary>Should I track credit card purchases on the purchase date or bill payment date?</summary>
+                  <div class="faq-answer">Log each purchase under its real expense category (e.g., Groceries) on the day you swipe, charged to a <strong>Credit Card account</strong>. When you pay the monthly bill from your bank account, log a <strong>Transfer</strong> from Bank → Credit Card so the spending is never counted twice.</div>
+                </details>
+              </div>
+
+              <p style="margin-top: 18px;">
                 <em>Disclaimer: This guide shares general personal budgeting workflows for educational purposes and is not certified financial, investment, or tax advice.</em>
               </p>
             </article>
@@ -226,7 +276,13 @@
               <div class="footer-legal-links">
                 <a href="../index.html" class="footer-nav-link">Home</a>
                 <span class="sep">·</span>
+                <a href="../tools/" class="footer-nav-link">Tools</a>
+                <span class="sep">·</span>
                 <a href="./" class="footer-nav-link">Guides</a>
+                <span class="sep">·</span>
+                <a href="../about.html" class="footer-nav-link">About</a>
+                <span class="sep">·</span>
+                <a href="../contact.html" class="footer-nav-link">Contact</a>
                 <span class="sep">·</span>
                 <a href="../privacy-policy.html" class="footer-nav-link">Privacy Policy</a>
                 <span class="sep">·</span>
