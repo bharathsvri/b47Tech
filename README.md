@@ -42,7 +42,7 @@ All design tokens are centralized in [`css/variables.css`](css/variables.css), a
 2. **Distance Alarm**
    - **Package ID:** `com.b47tech.distancealarm`
    - **Category:** Travel & Navigation (Android)
-   - **Status:** Closed Testing (Google Play)
+   - **Status:** Production (Google Play)
    - **Screenshots:** 2 verified screenshots included
 
 3. **Cricket Score – Match Tracker**
